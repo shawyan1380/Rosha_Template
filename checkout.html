@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسویه حساب و ثبت سفارش | روشا دیجیتال</title>
+<meta name="description" content="تکمیل اطلاعات ارسال و آدرس و ورود به درگاه پرداخت در فروشگاه روشا دیجیتال.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/iconsax.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<!-- اعلان بالای صفحه -->
+<div class="announce-bar">
+  <div class="container announce-bar__inner">
+    <p style="display:flex;align-items:center;gap:8px;justify-content:center;"><span style="width:16px;height:16px;color:var(--primary);display:inline-block;"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M6 10V8C6 4.69 7 2 12 2C17 2 18 4.69 18 8V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M17 22H7C3 22 2 21 2 17V15C2 11 3 10 7 10H17C21 10 22 11 22 15V17C22 21 21 22 17 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M15.9965 16H16.0054" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/> <path d="M11.9955 16H12.0045" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/> <path d="M7.99451 16H8.00349" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/> </svg></span> پرداخت امن از طریق کلیه کارت‌های عضو شبکه شتاب با رمز پویا در درگاه شاپرک</p>
+    <div class="announce-bar__actions">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="تغییر حالت نمایش"></button>
+    </div>
+  </div>
+</div>
+
+<!-- هدر -->
+<header class="site-header" id="site-header">
+  <div class="container site-header__inner">
+    <a href="index.html" class="logo">
+      <span class="logo__mark" aria-hidden="true"></span>
+      <span class="logo__text">روشا</span>
+    </a>
+    <div style="font-weight:700;color:var(--primary);font-size:1.05rem;">مرحله نهایی ثبت سفارش</div>
+    <div>
+      <a href="cart.html" class="btn btn--outline btn--sm">بازگشت به سبد خرید</a>
+    </div>
+  </div>
+</header>
+
+<main id="main-content">
+  <div class="container" style="margin-top:30px;margin-bottom:80px;">
+    <!-- مسیر راهنما -->
+    <nav class="breadcrumbs" aria-label="مسیر راهنما">
+      <a href="index.html">خانه</a>
+      <span class="breadcrumbs__sep">/</span>
+      <a href="cart.html">سبد خرید</a>
+      <span class="breadcrumbs__sep">/</span>
+      <span class="breadcrumbs__current">اطلاعات ارسال و پرداخت</span>
+    </nav>
+
+    <!-- مراحل خرید -->
+    <div class="checkout-steps-bar" style="margin-bottom:34px;background:var(--surface);padding:18px 24px;border-radius:var(--radius-md);border:1px solid var(--border);">
+      <div class="step-indicator is-done">
+        <span class="step-num" style="display:flex;align-items:center;justify-content:center;padding:3px;"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M7.75 11.9999L10.58 14.8299L16.25 9.16992" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></span>
+        <span>۱. سبد خرید</span>
+      </div>
+      <div class="step-sep"></div>
+      <div class="step-indicator is-active">
+        <span class="step-num">۲</span>
+        <span>۲. آدرس و مشخصات تحویل</span>
+      </div>
+      <div class="step-sep"></div>
+      <div class="step-indicator">
+        <span class="step-num">۳</span>
+        <span>۳. درگاه پرداخت شاپرک</span>
+      </div>
+    </div>
+
+    <form id="checkout-form" class="checkout-grid">
+      <!-- ستون فرم اطلاعات -->
+      <div class="checkout-card">
+        <h2 style="font-size:1.25rem;margin-bottom:20px;border-bottom:1px solid var(--border);padding-bottom:12px;">اطلاعات تحویل‌گیرنده سفارش</h2>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="chk-name">نام و نام خانوادگی تحویل‌گیرنده *</label>
+            <input type="text" id="chk-name" placeholder="مثال: کیان رادپور" required>
+          </div>
+          <div class="form-group">
+            <label for="chk-phone">شماره تلفن همراه (جهت هماهنگی و پیامک رهگیری) *</label>
+            <input type="tel" id="chk-phone" placeholder="۰۹۱۲۳۴۵۶۷۸۹" pattern="09[0-9]{9}" required>
+          </div>
+        </div>
+
+        <div class="form-row" style="margin-top:14px;">
+          <div class="form-group">
+            <label for="chk-province">استان *</label>
+            <select id="chk-province" required>
+              <option value="">انتخاب استان…</option>
+              <option value="تهران" selected>تهران</option>
+              <option value="اصفهان">اصفهان</option>
+              <option value="فارس">فارس</option>
+              <option value="خراسان رضوی">خراسان رضوی</option>
+              <option value="آذربایجان شرقی">آذربایجان شرقی</option>
+              <option value="البرز">البرز</option>
+              <option value="خوزستان">خوزستان</option>
+              <option value="مازندران">مازندران</option>
+              <option value="گیلان">گیلان</option>
+              <option value="کرمان">کرمان</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="chk-city">شهر *</label>
+            <input type="text" id="chk-city" value="تهران" placeholder="نام شهر" required>
+          </div>
+        </div>
+
+        <div class="form-row" style="margin-top:14px;">
+          <div class="form-group">
+            <label for="chk-postal">کد پستی ۱۰ رقمی *</label>
+            <input type="text" id="chk-postal" placeholder="۱۹۹۸۷۶۵۴۳۲" maxlength="10" required>
+          </div>
+          <div class="form-group">
+            <label for="chk-time">بازه زمانی تحویل پیشنهادی</label>
+            <select id="chk-time">
+              <option value="morning">صبح (۹ الی ۱۳)</option>
+              <option value="evening" selected>عصر (۱۴ الی ۱۹)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:14px;">
+          <label for="chk-address">نشانی دقیق پستی (خیابان، کوچه، پلاک، واحد) *</label>
+          <textarea id="chk-address" rows="3" placeholder="مثال: خیابان ولیعصر، بالاتر از میدان ونک، پلاک ۲۴، واحد ۶" required></textarea>
+        </div>
+
+        <div class="form-group" style="margin-top:14px;">
+          <label for="chk-note">توضیحات تکمیلی یا یادداشت سفارش (اختیاری):</label>
+          <input type="text" id="chk-note" placeholder="مثال: لطفا قبل از تحویل تماس بگیرید">
+        </div>
+
+        <!-- انتخاب روش پرداخت -->
+        <h3 style="font-size:1.15rem;margin-top:30px;margin-bottom:16px;border-top:1px solid var(--border);padding-top:20px;">روش پرداخت</h3>
+        <div class="payment-selection-box">
+          <label class="payment-option is-active" style="display:flex;align-items:center;gap:14px;padding:16px;border:2px solid var(--primary);border-radius:var(--radius-md);cursor:pointer;background:var(--surface-2);">
+            <input type="radio" name="pay-method" value="online" checked style="accent-color:var(--primary);width:18px;height:18px;">
+            <div>
+              <strong style="display:block;font-size:.95rem;">پرداخت اینترنتی امن شاپرک (کلیه کارت‌های بانکی شتاب)</strong>
+              <small class="text-muted">سرعت در پردازش + تخفیف ویژه تراکنش آنلاین</small>
+            </div>
+          </label>
+          <label class="payment-option" style="display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--border);border-radius:var(--radius-md);cursor:pointer;">
+            <input type="radio" name="pay-method" value="cod" style="accent-color:var(--primary);width:18px;height:18px;">
+            <div>
+              <strong style="display:block;font-size:.95rem;">پرداخت در محل (کارتخوان سیار یا نقدی)</strong>
+              <small class="text-muted">مخصوص سفارش‌های داخل استان‌های تهران و البرز</small>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- ستون پیش‌نمایش اقلام و دکمه پرداخت -->
+      <aside class="cart-summary-card">
+        <h3 style="font-size:1.15rem;border-bottom:1px solid var(--border);padding-bottom:14px;">اقلام فاکتور نهایی</h3>
+        
+        <div id="checkout-items-preview" style="display:flex;flex-direction:column;gap:10px;max-height:220px;overflow-y:auto;"></div>
+
+        <div class="order-cost-breakdown" style="margin-top:10px;">
+          <div class="cost-row">
+            <span>مبلغ کالاها:</span>
+            <strong id="chk-subtotal">۰ تومان</strong>
+          </div>
+          <div class="cost-row cost-row--discount" id="chk-discount-row" hidden>
+            <span>تخفیف:</span>
+            <strong id="chk-discount">۰ تومان</strong>
+          </div>
+          <div class="cost-row">
+            <span>هزینه ارسال:</span>
+            <strong id="chk-shipping">رایگان</strong>
+          </div>
+          <div class="cost-row cost-row--total">
+            <span>مبلغ نهایی پرداخت:</span>
+            <strong id="chk-total">۰ تومان</strong>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--lg btn--block" id="chk-submit-btn">
+          تایید و انتقال به درگاه پرداخت
+        </button>
+
+        <div style="font-size:.8rem;color:var(--muted);text-align:center;line-height:1.7;">
+          با کلیک روی دکمه بالا، قوانین و شرایط خرید از روشا را می‌پذیرید.
+        </div>
+      </aside>
+    </form>
+  </div>
+</main>
+
+<div class="toast-host" id="toast-host" aria-live="polite"></div>
+
+<!-- اسکریپت‌ها -->
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/ui.js"></script>
+
+<script>
+(() => {
+  const R = window.Rosha;
+  if (!R) return;
+
+  const items = R.cart.getItems();
+  if (items.length === 0) {
+    window.location.href = 'cart.html';
+    return;
+  }
+
+  // پر کردن فرم اگر کاربر وارد شده باشد
+  const user = R.getUser ? R.getUser() : null;
+  if (user) {
+    if (user.name) document.getElementById('chk-name').value = user.name;
+    if (user.phone) document.getElementById('chk-phone').value = user.phone;
+  }
+
+  // پیش‌نمایش اقلام
+  const previewBox = document.getElementById('checkout-items-preview');
+  previewBox.innerHTML = items.map(item => {
+    const p = R.getProductById(item.id);
+    if (!p) return '';
+    return `
+      <div style="display:flex;align-items:center;gap:12px;padding:8px;background:var(--surface-2);border-radius:var(--radius-sm);">
+        <img src="${R.getProductImage(p)}" alt="${p.title}" style="width:48px;height:48px;border-radius:6px;object-fit:cover;">
+        <div style="flex:1;overflow:hidden;">
+          <strong style="display:block;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.title}</strong>
+          <small class="text-muted">${R.toPersianDigits(item.quantity)} عدد × ${R.formatPrice(p.price)}</small>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // محاسبه هزینه‌ها
+  const subtotal = R.cart.getSubtotal();
+  document.getElementById('chk-subtotal').textContent = R.formatPrice(subtotal);
+
+  const coupon = R.cart.getCoupon();
+  let discountAmount = 0;
+  if (coupon) {
+    discountAmount = Math.round((subtotal * coupon.percent) / 100);
+    document.getElementById('chk-discount-row').hidden = false;
+    document.getElementById('chk-discount').textContent = `٪${R.toPersianDigits(coupon.percent)}- (${R.formatPrice(discountAmount)})`;
+  }
+
+  const shippingCost = subtotal >= 2000000 ? 0 : 45000;
+  document.getElementById('chk-shipping').textContent = shippingCost === 0 ? 'رایگان' : R.formatPrice(shippingCost);
+
+  const finalTotal = Math.max(0, subtotal - discountAmount + shippingCost);
+  document.getElementById('chk-total').textContent = R.formatPrice(finalTotal);
+
+  // ثبت و هدایت به درگاه
+  document.getElementById('checkout-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById('chk-name').value.trim();
+    const phone = document.getElementById('chk-phone').value.trim();
+    const province = document.getElementById('chk-province').value;
+    const city = document.getElementById('chk-city').value.trim();
+    const postal = document.getElementById('chk-postal').value.trim();
+    const address = document.getElementById('chk-address').value.trim();
+    const note = document.getElementById('chk-note').value.trim();
+    const method = document.querySelector('input[name="pay-method"]:checked').value;
+
+    // ایجاد شناسه سفارش رندوم یکتا
+    const orderId = 'ROSHA-' + Math.floor(100000 + Math.random() * 900000);
+
+    const orderData = {
+      orderId,
+      name,
+      phone,
+      province,
+      city,
+      postal,
+      address,
+      note,
+      paymentMethod: method,
+      items: items.map(i => ({ id: i.id, quantity: i.quantity, price: R.getProductById(i.id)?.price || 0 })),
+      subtotal,
+      discountAmount,
+      shippingCost,
+      finalTotal,
+      status: method === 'online' ? 'waiting_payment' : 'verified',
+      date: new Date().toLocaleDateString('fa-IR')
+    };
+
+    // ذخیره موقت در LocalStorage
+    sessionStorage.setItem('rosha_pending_order', JSON.stringify(orderData));
+
+    if (method === 'online') {
+      window.location.href = `gateway.html?orderId=${orderId}&amount=${finalTotal}`;
+    } else {
+      // پرداخت در محل -> مستقیما به پیگیری سفارش
+      const orders = JSON.parse(localStorage.getItem('rosha_orders_v1') || '[]');
+      orders.unshift(orderData);
+      localStorage.setItem('rosha_orders_v1', JSON.stringify(orders));
+      R.cart.clear();
+      window.location.href = `tracking.html?orderId=${orderId}&status=success`;
+    }
+  });
+})();
+</script>
+</body>
+</html>

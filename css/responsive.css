@@ -1,0 +1,175 @@
+/* =========================================================
+   روشا | فروشگاه دیجیتال — responsive.css
+   بریک‌پوینت‌ها: 1440 / 1200 / 992 / 768 / 576 / موبایل ۳۲۰+
+   ========================================================= */
+
+/* ---------------- 1440px و بزرگ‌تر: کانتینر عریض‌تر ---------------- */
+@media (min-width:1440px){
+  :root{--container:1320px;}
+  .hero__inner{gap:80px;}
+}
+
+/* ---------------- تا 1200px ---------------- */
+@media (max-width:1200px){
+  .container{padding-inline:20px;}
+  .main-nav ul{gap:22px;}
+  .header-search-desktop{width:190px;}
+  .product-grid,.product-grid--best{grid-template-columns:repeat(3,1fr);}
+}
+
+/* ---------------- تا 992px: تبلت ---------------- */
+@media (max-width:992px){
+  .main-nav{display:none;}
+  .hamburger{display:inline-flex;}
+  .header-search-desktop{display:none;}
+  #search-toggle-mobile{display:inline-flex;}
+
+  .site-header__inner{gap:14px;}
+
+  .hero{min-height:auto;padding-block:64px 48px;}
+  .hero__inner{grid-template-columns:1fr;text-align:center;gap:40px;}
+  .hero__content{order:1;display:flex;flex-direction:column;align-items:center;}
+  .hero__desc{margin-inline:auto;}
+  .hero__actions{justify-content:center;}
+  .hero__stats{justify-content:center;}
+  .hero__visual{order:0;}
+  .hero__frame{max-width:280px;}
+
+  .categories__track{grid-template-columns:repeat(6,160px);}
+
+  .product-grid,.product-grid--best{grid-template-columns:repeat(2,1fr);gap:20px;}
+
+  .promo-banner__inner{grid-template-columns:1fr;text-align:center;padding:40px 28px;}
+  .promo-banner__frame{max-width:260px;margin-inline:auto;}
+  .promo-banner__content p{margin-inline:auto;}
+
+  .feature-grid{grid-template-columns:repeat(2,1fr);}
+
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px 24px;}
+  .footer-brand{grid-column:1/-1;}
+
+  .quickview{grid-template-columns:1fr;}
+  .quickview__media{max-height:280px;}
+}
+
+/* ---------------- تا 768px: موبایل بزرگ / فبلت ---------------- */
+@media (max-width:768px){
+  .section{padding:64px 0;}
+  .section-head{margin-bottom:34px;}
+
+  .announce-bar__inner{font-size:.76rem;}
+  .announce-bar__inner p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+  .hero__title{font-size:clamp(2rem,7vw,2.6rem);}
+  .hero__stats{gap:24px;flex-wrap:wrap;}
+
+  .filters-bar{flex-direction:column;align-items:stretch;}
+  .filters-bar__group select{width:100%;}
+  .filters-bar .btn--outline{margin-inline-start:0;}
+
+  .offer{margin-inline:14px;}
+  .offer__inner{padding:48px 20px;}
+  .countdown{gap:10px;}
+  .countdown__box{min-width:66px;padding:12px 6px;}
+  .countdown__box span{font-size:1.4rem;}
+
+  .testimonial{padding:32px 22px;}
+  .testimonial p{font-size:1rem;}
+
+  .newsletter__form{flex-direction:column;}
+
+  .cart-drawer{width:100%;}
+}
+
+/* ---------------- تا 576px: موبایل ---------------- */
+@media (max-width:576px){
+  .container{padding-inline:16px;}
+
+  .site-header__inner{height:66px;}
+  .logo__text{font-size:1.15rem;}
+
+  .hero{padding-block:44px 36px;}
+  .hero__desc{font-size:1rem;}
+  .hero__actions{flex-direction:column;width:100%;}
+  .hero__actions .btn{width:100%;}
+  .hero__discount-badge{width:76px;height:76px;}
+  .hero__discount-badge strong{font-size:1.15rem;}
+
+  .categories__track{grid-template-columns:repeat(6,132px);gap:14px;}
+  .category-card{padding:20px 10px;}
+  .category-card__icon{width:46px;height:46px;}
+
+  .product-grid,.product-grid--best{grid-template-columns:repeat(2,1fr);gap:14px;}
+  .product-card__media-wrap{padding:14px;}
+  .product-card__body{padding:0 14px 16px;gap:6px;}
+  .product-card__title{font-size:.92rem;}
+  .product-card__desc{display:none;}
+  .price-current{font-size:.98rem;}
+  .product-card .btn{padding:10px 16px;font-size:.85rem;}
+
+  .feature-grid{grid-template-columns:1fr;}
+
+  .contact-grid{grid-template-columns:1fr;}
+  .tracking-card{flex-direction:column;text-align:center;padding:32px 20px;}
+  .tracking-card__content{max-width:100%;}
+  .tracking-form__group{flex-direction:column;}
+
+  .promo-banner{padding-inline:16px;}
+  .promo-banner__inner{padding:32px 18px;}
+
+  .footer-grid{grid-template-columns:1fr;text-align:center;}
+  .footer-brand p{margin-inline:auto;}
+  .social-links{justify-content:center;}
+  .footer-col ul{align-items:center;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+
+  .modal{width:94vw;max-height:92vh;}
+  .quickview__info{padding:30px 22px;}
+  .checkout-container{padding:24px 16px;}
+  .checkout-footer-nav{flex-direction:column-reverse;gap:10px;}
+  .checkout-footer-nav .btn{width:100%;}
+  .form-row{grid-template-columns:1fr;gap:12px;}
+  .invoice-paper{padding:20px 16px;}
+  .invoice-head{flex-direction:column;gap:14px;}
+  .invoice-customer-bar{grid-template-columns:1fr;}
+  .invoice-foot-actions{flex-direction:column;}
+  .invoice-foot-actions .btn{width:100%;}
+  .gateway-container{padding:20px 16px;}
+  .gateway-row{grid-template-columns:1fr;}
+  .tracking-content{padding:22px 16px;}
+
+  .toast-host{bottom:16px;width:94vw;}
+}
+
+/* ---------------- موبایل کوچک ۳۲۰px+ ---------------- */
+@media (max-width:380px){
+  .hero__stats{gap:16px;}
+  .hero__stats dt{font-size:1.15rem;}
+  .categories__track{grid-template-columns:repeat(6,116px);}
+  .countdown__box{min-width:58px;}
+  .step-title{display:none;}
+}
+
+/* ---------------- استایل‌های ریسپانسیو صفحات مجزا ---------------- */
+@media (max-width:992px){
+  .catalog-layout{grid-template-columns:1fr;}
+  .catalog-sidebar{position:static;}
+  .pdp-grid{grid-template-columns:1fr;}
+  .pdp-gallery{position:static;}
+  .cart-page-grid{grid-template-columns:1fr;}
+  .cart-summary-card{position:static;}
+  .checkout-grid{grid-template-columns:1fr;}
+  .profile-grid{grid-template-columns:1fr;}
+  .about-values-grid{grid-template-columns:repeat(2,1fr);}
+}
+
+@media (max-width:768px){
+  .timeline-horizontal{grid-template-columns:1fr;gap:20px;}
+  .timeline-horizontal::before{display:none;}
+  .timeline-h-step{flex-direction:row;text-align:right;}
+  .pdp-trust-grid{grid-template-columns:repeat(2,1fr);}
+  .cart-table th:nth-child(2),.cart-table td:nth-child(2){display:none;}
+  .about-values-grid{grid-template-columns:1fr;}
+  .pan-input-group input{font-size:.95rem;}
+}
+

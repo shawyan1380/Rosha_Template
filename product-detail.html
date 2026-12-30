@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="page-title">مشخصات و خرید محصول | روشا دیجیتال</title>
+<meta name="description" content="مشخصات فنی کامل، نقد و بررسی تخصصی، نظرات خریداران و خرید آنلاین با بهترین قیمت در روشا دیجیتال.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/iconsax.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<!-- اعلان بالای صفحه -->
+<div class="announce-bar">
+  <div class="container announce-bar__inner">
+    <p>⚡ گارانتی ۱۸ ماهه طلایی روشا + ارسال فوق سریع و رایگان برای این سفارش</p>
+    <div class="announce-bar__actions">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="تغییر حالت نمایش"></button>
+    </div>
+  </div>
+</div>
+
+<!-- هدر سایت -->
+<header class="site-header" id="site-header">
+  <div class="container site-header__inner">
+    <button type="button" class="hamburger" id="hamburger" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobile-nav">
+      <span class="hamburger__icon"></span>
+    </button>
+    <a href="index.html" class="logo">
+      <span class="logo__mark" aria-hidden="true"></span>
+      <span class="logo__text">روشا</span>
+    </a>
+    <nav class="main-nav" aria-label="منوی اصلی">
+      <ul>
+        <li><a href="index.html">خانه</a></li>
+        <li><a href="products.html">فروشگاه</a></li>
+        <li><a href="products.html?category=mobile">موبایل</a></li>
+        <li><a href="products.html?category=laptop">لپ‌تاپ</a></li>
+        <li><a href="cart.html">سبد خرید</a></li>
+        <li><a href="tracking.html">پیگیری سفارش</a></li>
+        <li><a href="about.html">درباره ما</a></li>
+        <li><a href="contact.html">تماس با ما</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div class="header-search-desktop" role="search">
+        <span class="header-search-desktop__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M11 20C15.9706 20 20 15.9706 20 11C20 6.02944 15.9706 2 11 2C6.02944 2 2 6.02944 2 11C2 15.9706 6.02944 20 11 20Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M18.8978 20.4629C19.1822 22.1242 20.3546 22.4637 21.4838 21.2188C22.5159 20.0805 22.1195 18.9585 20.5969 18.7278C19.4713 18.5472 18.7052 19.3313 18.8978 20.4629Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+        </span>
+        <input type="search" id="search-input" placeholder="جستجوی محصول…" aria-label="جستجوی محصول" autocomplete="off">
+        <div class="search-dropdown" id="search-dropdown-desktop" hidden></div>
+      </div>
+      <button type="button" class="icon-btn wishlist-trigger" id="wishlist-trigger" data-open-wishlist aria-label="مشاهده علاقه‌مندی‌ها">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12.62 20.8096C12.28 20.9296 11.72 20.9296 11.38 20.8096C8.48 19.8196 2 15.6896 2 8.68961C2 5.59961 4.49 3.09961 7.56 3.09961C9.38 3.09961 10.99 3.97961 12 5.33961C13.01 3.97961 14.63 3.09961 16.44 3.09961C19.51 3.09961 22 5.59961 22 8.68961C22 15.6896 15.52 19.8196 12.62 20.8096Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+        <span class="badge-count wishlist-count" id="wishlist-count" aria-hidden="true">۰</span>
+      </button>
+      <a href="profile.html" class="icon-btn user-trigger" aria-label="حساب کاربری">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12.1202 12.7805C12.0502 12.7705 11.9602 12.7705 11.8802 12.7805C10.1202 12.7205 8.72021 11.2805 8.72021 9.51047C8.72021 7.70047 10.1802 6.23047 12.0002 6.23047C13.8102 6.23047 15.2802 7.70047 15.2802 9.51047C15.2702 11.2805 13.8802 12.7205 12.1202 12.7805Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M18.7398 19.3796C16.9598 21.0096 14.5998 21.9996 11.9998 21.9996C9.39977 21.9996 7.03977 21.0096 5.25977 19.3796C5.35977 18.4396 5.95977 17.5196 7.02977 16.7996C9.76977 14.9796 14.2498 14.9796 16.9698 16.7996C18.0398 17.5196 18.6398 18.4396 18.7398 19.3796Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+        <span class="user-active-dot" id="user-active-dot" hidden></span>
+      </a>
+      <a href="cart.html" class="icon-btn cart-trigger" aria-label="مشاهده سبد خرید">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M2 2H3.74001C4.82001 2 5.67 2.93 5.58 4L4.75 13.96C4.61 15.59 5.89999 16.99 7.53999 16.99H18.19C19.63 16.99 20.89 15.81 21 14.38L21.54 6.88C21.66 5.22 20.4 3.87 18.73 3.87H5.82001" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M16.25 22C16.9404 22 17.5 21.4404 17.5 20.75C17.5 20.0596 16.9404 19.5 16.25 19.5C15.5596 19.5 15 20.0596 15 20.75C15 21.4404 15.5596 22 16.25 22Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M8.25 22C8.94036 22 9.5 21.4404 9.5 20.75C9.5 20.0596 8.94036 19.5 8.25 19.5C7.55964 19.5 7 20.0596 7 20.75C7 21.4404 7.55964 22 8.25 22Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9 8H21" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+        <span class="cart-count" aria-hidden="true">۰</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- منوی موبایل -->
+<div class="mobile-nav-overlay" id="mobile-nav-overlay"></div>
+<nav class="mobile-nav" id="mobile-nav" aria-label="منوی موبایل">
+  <div class="mobile-nav__head">
+    <span class="logo__text">روشا</span>
+    <button type="button" id="mobile-nav-close" class="icon-btn" aria-label="بستن منو">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9.17004 14.8299L14.83 9.16992" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M14.83 14.8299L9.17004 9.16992" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+    </button>
+  </div>
+  <ul>
+    <li><a href="index.html">خانه</a></li>
+    <li><a href="products.html">فروشگاه محصولات</a></li>
+    <li><a href="cart.html">سبد خرید اختصاصی</a></li>
+    <li><a href="tracking.html">پیگیری سفارش</a></li>
+    <li><a href="about.html">درباره ما</a></li>
+    <li><a href="contact.html">تماس با ما</a></li>
+  </ul>
+</nav>
+
+<main id="main-content">
+  <div class="container">
+    <!-- مسیر راهنما (Breadcrumbs) -->
+    <nav class="breadcrumbs" aria-label="مسیر راهنما" id="pdp-breadcrumbs">
+      <a href="index.html">خانه</a>
+      <span class="breadcrumbs__sep">/</span>
+      <a href="products.html">فروشگاه</a>
+      <span class="breadcrumbs__sep">/</span>
+      <a href="products.html" id="breadcrumb-category">دسته‌بندی</a>
+      <span class="breadcrumbs__sep">/</span>
+      <span class="breadcrumbs__current" id="breadcrumb-title">نام کالا</span>
+    </nav>
+
+    <!-- کانتینر اصلی مشخصات و گالری -->
+    <div class="pdp-grid" id="pdp-container">
+      <!-- ستون گالری عکس باکیفیت -->
+      <div class="pdp-gallery">
+        <div class="pdp-main-image-wrap">
+          <img src="" alt="" id="pdp-main-img" class="pdp-main-image" loading="eager">
+          <span class="badge badge--danger badge--corner" id="pdp-discount-badge" hidden></span>
+          <span class="badge badge--tag" id="pdp-tag-badge" hidden></span>
+        </div>
+        <div class="pdp-thumbs" id="pdp-thumbs"></div>
+      </div>
+
+      <!-- ستون مشخصات، قیمت و سفارش -->
+      <div class="pdp-info">
+        <div class="pdp-meta-row">
+          <span class="eyebrow" id="pdp-category-name">دسته‌بندی</span>
+          <span class="rating-count" id="pdp-sku">شناسه: ROSHA-00</span>
+          <span class="badge badge--gold" id="pdp-stock-status">موجود در انبار روشا</span>
+        </div>
+
+        <h1 class="pdp-title" id="pdp-title">عنوان محصول</h1>
+
+        <div class="product-rating">
+          <span class="stars" id="pdp-stars"></span>
+          <span class="rating-num" id="pdp-rating-val">۴.۸</span>
+          <span class="rating-count" id="pdp-reviews-count">(۲۴ نظر خریداران)</span>
+          <span class="sales-count" id="pdp-sales-count">۱۴۰ فروش موفق</span>
+        </div>
+
+        <p class="product-card__desc" id="pdp-desc" style="font-size:.95rem;line-height:1.8;display:block;">توضیحات محصول</p>
+
+        <!-- باکس قیمت و تخفیف -->
+        <div class="pdp-price-box">
+          <div class="price-row" style="align-items:baseline;">
+            <span class="price-old" id="pdp-old-price" style="font-size:1.05rem;" hidden></span>
+            <span class="price-current" id="pdp-current-price" style="font-size:1.6rem;color:var(--primary);"></span>
+          </div>
+          <span class="pdp-saving-tag" id="pdp-saving-amount" hidden></span>
+        </div>
+
+        <!-- انتخاب رنگ / مدل -->
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <span style="font-size:.85rem;font-weight:700;">رنگ و تریم انتخابی:</span>
+          <div style="display:flex;gap:10px;">
+            <button type="button" class="btn btn--outline btn--sm is-active" style="border-color:var(--primary);color:var(--primary);">فیروزه‌ای روشا (پیش‌فرض)</button>
+            <button type="button" class="btn btn--ghost btn--sm">خاکستری تیتانیومی</button>
+            <button type="button" class="btn btn--ghost btn--sm">مشکی فانتوم</button>
+          </div>
+        </div>
+
+        <!-- کنترل تعداد و دکمه‌های خرید -->
+        <div style="display:flex;align-items:center;gap:18px;margin-top:10px;">
+          <div class="qty-control" role="group" aria-label="تعداد خرید">
+            <button type="button" class="qty-btn" id="pdp-qty-dec" aria-label="کاهش تعداد">${window.Rosha ? window.Rosha.icon('minus') : '-'}</button>
+            <span class="qty-value" id="pdp-qty-val" style="min-width:38px;font-size:1.05rem;">۱</span>
+            <button type="button" class="qty-btn" id="pdp-qty-inc" aria-label="افزایش تعداد">${window.Rosha ? window.Rosha.icon('plus') : '+'}</button>
+          </div>
+          <button type="button" class="btn btn--primary btn--lg" id="pdp-add-cart" style="flex:1;">
+            افزودن به سبد خرید
+          </button>
+          <button type="button" class="btn btn--gold btn--lg" id="pdp-direct-buy">
+            خرید سریع
+          </button>
+          <button type="button" class="icon-btn icon-btn--outline wishlist-btn" id="pdp-wishlist-btn" aria-label="علاقه‌مندی‌ها">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12.62 20.8096C12.28 20.9296 11.72 20.9296 11.38 20.8096C8.48 19.8196 2 15.6896 2 8.68961C2 5.59961 4.49 3.09961 7.56 3.09961C9.38 3.09961 10.99 3.97961 12 5.33961C13.01 3.97961 14.63 3.09961 16.44 3.09961C19.51 3.09961 22 5.59961 22 8.68961C22 15.6896 15.52 19.8196 12.62 20.8096Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+          </button>
+        </div>
+
+        <!-- نشان‌های اعتماد و ضمانت -->
+        <div class="pdp-trust-grid">
+          <div class="pdp-trust-item">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M10.49 2.23055L5.50003 4.11055C4.35003 4.54055 3.41003 5.90055 3.41003 7.12055V14.5505C3.41003 15.7305 4.19003 17.2805 5.14003 17.9905L9.44003 21.2005C10.85 22.2605 13.17 22.2605 14.58 21.2005L18.88 17.9905C19.83 17.2805 20.61 15.7305 20.61 14.5505V7.12055C20.61 5.89055 19.67 4.53055 18.52 4.10055L13.53 2.23055C12.68 1.92055 11.32 1.92055 10.49 2.23055Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9.05005 11.8697L10.66 13.4797L14.96 9.17969" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+            <span>۱۸ ماه گارانتی طلایی</span>
+          </div>
+          <div class="pdp-trust-item">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M7.75 11.9999L10.58 14.8299L16.25 9.16992" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+            <span>ضمانت ۱۰۰٪ اصالت کالا</span>
+          </div>
+          <div class="pdp-trust-item">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 14H13C14.1 14 15 13.1 15 12V2H6C4.5 2 3.19001 2.82999 2.51001 4.04999" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M2 17C2 18.66 3.34 20 5 20H6C6 18.9 6.9 18 8 18C9.1 18 10 18.9 10 20H14C14 18.9 14.9 18 16 18C17.1 18 18 18.9 18 20H19C20.66 20 22 18.66 22 17V14H19C18.45 14 18 13.55 18 13V10C18 9.45 18.45 9 19 9H20.29L18.58 6.01001C18.22 5.39001 17.56 5 16.84 5H15V12C15 13.1 14.1 14 13 14H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M8 22C9.10457 22 10 21.1046 10 20C10 18.8954 9.10457 18 8 18C6.89543 18 6 18.8954 6 20C6 21.1046 6.89543 22 8 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M16 22C17.1046 22 18 21.1046 18 20C18 18.8954 17.1046 18 16 18C14.8954 18 14 18.8954 14 20C14 21.1046 14.8954 22 16 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M22 12V14H19C18.45 14 18 13.55 18 13V10C18 9.45 18.45 9 19 9H20.29L22 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M2 8H8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M2 11H6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M2 14H4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+            <span>ارسال فوق سریع اکسپرس</span>
+          </div>
+          <div class="pdp-trust-item">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M18.04 13.55C17.62 13.96 17.38 14.55 17.44 15.18C17.53 16.26 18.52 17.05 19.6 17.05H21.5V18.24C21.5 20.31 19.81 22 17.74 22H6.26C4.19 22 2.5 20.31 2.5 18.24V11.51C2.5 9.44001 4.19 7.75 6.26 7.75H17.74C19.81 7.75 21.5 9.44001 21.5 11.51V12.95H19.48C18.92 12.95 18.41 13.17 18.04 13.55Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M2.5 12.4103V7.84035C2.5 6.65035 3.23 5.5903 4.34 5.1703L12.28 2.1703C13.52 1.7003 14.85 2.62033 14.85 3.95033V7.75032" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M22.5588 13.9702V16.0302C22.5588 16.5802 22.1188 17.0302 21.5588 17.0502H19.5988C18.5188 17.0502 17.5288 16.2602 17.4388 15.1802C17.3788 14.5502 17.6188 13.9602 18.0388 13.5502C18.4088 13.1702 18.9188 12.9502 19.4788 12.9502H21.5588C22.1188 12.9702 22.5588 13.4202 22.5588 13.9702Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M7 12H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+            <span>۷ روز مهلت تست و بازگشت</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- تب‌های مشخصات، نقد و بررسی و نظرات -->
+    <div class="pdp-tabs-nav" id="pdp-tabs-nav">
+      <button type="button" class="pdp-tab-btn is-active" data-pdp-tab="specs">مشخصات فنی کامل</button>
+      <button type="button" class="pdp-tab-btn" data-pdp-tab="review-text">نقد و بررسی کارشناسی</button>
+      <button type="button" class="pdp-tab-btn" data-pdp-tab="reviews-tab">نظرات خریداران (<span id="pdp-tab-reviews-count">۰</span>)</button>
+    </div>
+
+    <div class="pdp-tab-content">
+      <!-- تب ۱: مشخصات فنی -->
+      <div class="tab-pane is-active" id="pane-specs">
+        <table class="specs-table-detailed" id="pdp-detailed-specs"></table>
+      </div>
+
+      <!-- تب ۲: نقد و بررسی تخصصی -->
+      <div class="tab-pane" id="pane-review-text" style="line-height:2;color:var(--ink);">
+        <h3 style="margin-bottom:14px;color:var(--primary);">بررسی تخصصی تیم مهندسی روشا</h3>
+        <p id="pdp-deep-review">این محصول یکی از کامل‌ترین گجت‌های حال حاضر در بازار است که با به‌کارگیری برترین تکنولوژی‌های مهندسی و متریال لوکس، استانداردهای جدیدی از ارگونومی و بازدهی را به نمایش می‌گذارد. تست‌های کنترل کیفی آزمایشگاه روشا صحت عملکرد تمامی سنسورها و قطعات سخت‌افزاری را تایید نموده است.</p>
+        <div style="margin-top:20px;padding:20px;background:var(--surface-2);border-radius:var(--radius-md);border-right:4px solid var(--primary);">
+          <strong>مزایای اصلی کالا:</strong>
+          <ul style="margin-top:8px;padding-right:20px;">
+            <li>طراحی مدرن با متریال پریمیوم و مقاوم در برابر خط و خش</li>
+            <li>بازدهی انرژی عالی و دوام بالای باتری در استفاده مداوم</li>
+            <li>سازگاری کامل با تمامی سیستم‌عامل‌ها و پلتفرم‌های رایج</li>
+            <li>پشتیبانی از نرم‌افزار اختصاصی و آپدیت‌های مداوم فریم‌ور</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- تب ۳: نظرات خریداران + فرم ارسال نظر -->
+      <div class="tab-pane" id="pane-reviews-tab">
+        <div id="pdp-reviews-list" class="reviews-container" style="max-height:none;margin-bottom:30px;"></div>
+
+        <div class="add-review-box" style="background:var(--surface-2);border-radius:var(--radius-md);padding:24px;">
+          <h4 style="font-size:1.1rem;margin-bottom:12px;">ثبت نظر و تجربه شما از این محصول</h4>
+          <form id="pdp-add-review-form" style="display:flex;flex-direction:column;gap:14px;">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="rev-author">نام و نام خانوادگی:</label>
+                <input type="text" id="rev-author" placeholder="مثال: آرش کیانی" required>
+              </div>
+              <div class="form-group">
+                <label>امتیاز شما به کالا:</label>
+                <div class="stars-picker" id="pdp-star-picker">
+                  <span class="star-pick-btn is-active" data-val="1">★</span>
+                  <span class="star-pick-btn is-active" data-val="2">★</span>
+                  <span class="star-pick-btn is-active" data-val="3">★</span>
+                  <span class="star-pick-btn is-active" data-val="4">★</span>
+                  <span class="star-pick-btn is-active" data-val="5">★</span>
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="rev-comment">متن نظر شما:</label>
+              <textarea id="rev-comment" rows="4" placeholder="کیفیت ساخت، ارزش خرید، نقاط قوت و ضعف محصول را برای دیگر خریداران بنویسید…" required></textarea>
+            </div>
+            <button type="submit" class="btn btn--primary" style="align-self:flex-start;">ثبت و انتشار نظر</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- بخش محصولات پیشنهادی و مشابه -->
+    <div style="margin-top:60px;margin-bottom:80px;">
+      <div class="section-head">
+        <h2>محصولات پیشنهادی و مشابه</h2>
+        <p>شاید به این محصولات دیجیتال برتر نیز علاقه‌مند باشید</p>
+      </div>
+      <div class="product-grid" id="related-products-grid"></div>
+    </div>
+  </div>
+</main>
+
+<!-- فوتر سایت -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <span class="logo__mark" aria-hidden="true"></span>
+        <span class="logo__text">روشا</span>
+      </a>
+      <p>فروشگاه آنلاین برتر محصولات دیجیتال با تمرکز بر اصالت کالا، سرعت تحویل و تجربه خریدی لوکس و مطمئن.</p>
+    </div>
+    <nav class="footer-col" aria-label="لینک‌های مفید">
+      <h3>فروشگاه</h3>
+      <ul>
+        <li><a href="products.html">همه محصولات</a></li>
+        <li><a href="cart.html">سبد خرید</a></li>
+        <li><a href="tracking.html">پیگیری سفارش</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="پشتیبانی">
+      <h3>پشتیبانی</h3>
+      <ul>
+        <li><a href="contact.html">تماس با ما</a></li>
+        <li><a href="faq.html">سوالات متداول</a></li>
+        <li><a href="about.html">درباره ما</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <p>© روشا دیجیتال. تمامی حقوق محفوظ است.</p>
+  </div>
+</footer>
+
+<div class="toast-host" id="toast-host" aria-live="polite"></div>
+
+<!-- اسکریپت‌ها -->
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+(async () => {
+  const R = window.Rosha;
+  if (!R) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const productId = params.get('id') || 'p01';
+  let product = R.getProductById(productId);
+  if (!product && R.getProductAsync) {
+    product = await R.getProductAsync(productId);
+  }
+  if (!product) product = R.products[0];
+
+  // عنوان صفحه و متادیتا
+  document.getElementById('page-title').textContent = `${product.title} | فروشگاه روشا`;
+  document.getElementById('breadcrumb-title').textContent = product.title;
+  const catName = R.getCategoryName(product.category);
+  const breadCat = document.getElementById('breadcrumb-category');
+  breadCat.textContent = catName;
+  breadCat.href = `products.html?category=${product.category}`;
+
+  // گالری عکس
+  const mainImg = document.getElementById('pdp-main-img');
+  const imgSrc = R.getProductImage(product);
+  mainImg.src = imgSrc;
+  mainImg.alt = product.title;
+
+  const thumbsContainer = document.getElementById('pdp-thumbs');
+  // ایجاد تصاویر بندانگشتی
+  thumbsContainer.innerHTML = `
+    <div class="pdp-thumb-item is-active"><img src="${imgSrc}" alt="${product.title}"></div>
+    <div class="pdp-thumb-item"><img src="${imgSrc}" alt="نمای زاویه دوم" style="filter:contrast(1.05) brightness(1.03);"></div>
+    <div class="pdp-thumb-item"><img src="${imgSrc}" alt="جزئیات قطعات" style="filter:saturate(1.1);"></div>
+  `;
+  thumbsContainer.querySelectorAll('.pdp-thumb-item').forEach(thumb => {
+    thumb.addEventListener('click', () => {
+      thumbsContainer.querySelectorAll('.pdp-thumb-item').forEach(t => t.classList.remove('is-active'));
+      thumb.classList.add('is-active');
+      mainImg.src = thumb.querySelector('img').src;
+    });
+  });
+
+  // بج‌ها
+  const discount = R.calcDiscount(product.price, product.oldPrice);
+  if (discount) {
+    const discBadge = document.getElementById('pdp-discount-badge');
+    discBadge.textContent = `٪${R.toPersianDigits(discount)}-`;
+    discBadge.hidden = false;
+  }
+  if (product.badge) {
+    const tagBadge = document.getElementById('pdp-tag-badge');
+    tagBadge.textContent = product.badge;
+    tagBadge.hidden = false;
+  }
+
+  // اطلاعات محصول
+  document.getElementById('pdp-category-name').textContent = catName;
+  document.getElementById('pdp-sku').textContent = `شناسه: ${product.id.toUpperCase()}-ROSHA`;
+  document.getElementById('pdp-title').textContent = product.title;
+  document.getElementById('pdp-stars').innerHTML = R.renderStars(product.rating);
+  document.getElementById('pdp-rating-val').textContent = R.toPersianDigits(product.rating);
+  const reviews = R.getProductReviews(product.id);
+  document.getElementById('pdp-reviews-count').textContent = `(${R.toPersianDigits(reviews.length || product.reviews)} نظر خریداران)`;
+  document.getElementById('pdp-tab-reviews-count').textContent = R.toPersianDigits(reviews.length || product.reviews);
+  document.getElementById('pdp-sales-count').textContent = `${R.toPersianDigits(product.sales || 112)} فروش موفق`;
+  document.getElementById('pdp-desc').textContent = product.description;
+
+  // قیمت‌ها
+  document.getElementById('pdp-current-price').textContent = R.formatPrice(product.price);
+  if (product.oldPrice && product.oldPrice > product.price) {
+    const oldPriceEl = document.getElementById('pdp-old-price');
+    oldPriceEl.textContent = R.formatPrice(product.oldPrice);
+    oldPriceEl.hidden = false;
+
+    const savingEl = document.getElementById('pdp-saving-amount');
+    const saving = product.oldPrice - product.price;
+    savingEl.textContent = `سود شما از این خرید: ${R.formatPrice(saving)}`;
+    savingEl.hidden = false;
+  }
+
+  // وضعیت علاقه‌مندی
+  const wishBtn = document.getElementById('pdp-wishlist-btn');
+  const updateWishState = () => {
+    const isW = R.cart.isWished(product.id);
+    wishBtn.classList.toggle('is-active', isW);
+    wishBtn.setAttribute('aria-pressed', String(isW));
+  };
+  updateWishState();
+  wishBtn.addEventListener('click', () => {
+    const added = R.cart.toggleWishlist(product.id);
+    updateWishState();
+    R.UI.toast(added ? 'به لیست علاقه‌مندی‌ها اضافه شد' : 'از لیست علاقه‌مندی‌ها حذف شد', 'info');
+  });
+
+  // تعداد خرید
+  let qty = 1;
+  const qtyVal = document.getElementById('pdp-qty-val');
+  document.getElementById('pdp-qty-inc').addEventListener('click', () => {
+    qty++;
+    qtyVal.textContent = R.toPersianDigits(qty);
+  });
+  document.getElementById('pdp-qty-dec').addEventListener('click', () => {
+    if (qty > 1) {
+      qty--;
+      qtyVal.textContent = R.toPersianDigits(qty);
+    }
+  });
+
+  // افزودن به سبد
+  document.getElementById('pdp-add-cart').addEventListener('click', () => {
+    R.cart.add(product.id, qty);
+    R.UI.toast(`تعداد ${R.toPersianDigits(qty)} عدد ${product.title} به سبد اضافه شد`, 'success');
+  });
+
+  // خرید سریع
+  document.getElementById('pdp-direct-buy').addEventListener('click', () => {
+    R.cart.add(product.id, qty);
+    window.location.href = 'cart.html';
+  });
+
+  // تب‌ها
+  const tabBtns = document.querySelectorAll('.pdp-tab-btn');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('is-active'));
+      const targetPane = document.getElementById(btn.dataset.pdpTab === 'specs' ? 'pane-specs' : btn.dataset.pdpTab === 'review-text' ? 'pane-review-text' : 'pane-reviews-tab');
+      if (targetPane) targetPane.classList.add('is-active');
+    });
+  });
+
+  // رندر جدول مشخصات
+  const specsTable = document.getElementById('pdp-detailed-specs');
+  if (product.specs) {
+    specsTable.innerHTML = Object.entries(product.specs).map(([key, val]) => `
+      <tr>
+        <td>${key}</td>
+        <td>${val}</td>
+      </tr>
+    `).join('');
+  }
+
+  // رندر نظرات
+  const renderReviews = () => {
+    const listEl = document.getElementById('pdp-reviews-list');
+    const revs = R.getProductReviews(product.id);
+    if (!revs.length) {
+      listEl.innerHTML = '<p class="text-muted">هنوز نظری برای این کالا ثبت نشده است. اولین نظر را شما ثبت کنید!</p>';
+    } else {
+      listEl.innerHTML = revs.map(r => `
+        <div class="review-item" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px 20px;">
+          <div class="review-head" style="margin-bottom:6px;">
+            <strong>${r.author || 'کاربر روشا'}</strong>
+            <span class="stars">${R.renderStars(r.rating || 5)}</span>
+            <small class="text-muted">${r.date || 'به تازگی'}</small>
+          </div>
+          <p class="review-comment" style="color:var(--ink);">${r.comment}</p>
+        </div>
+      `).join('');
+    }
+  };
+  renderReviews();
+
+  // ثبت نظر
+  let selectedRating = 5;
+  const starBtns = document.querySelectorAll('#pdp-star-picker .star-pick-btn');
+  starBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectedRating = parseInt(btn.dataset.val, 10);
+      starBtns.forEach((b, idx) => {
+        b.classList.toggle('is-active', idx < selectedRating);
+      });
+    });
+  });
+
+  document.getElementById('pdp-add-review-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const author = document.getElementById('rev-author').value.trim();
+    const comment = document.getElementById('rev-comment').value.trim();
+    if (!author || !comment) return;
+
+    R.addProductReview(product.id, {
+      author,
+      rating: selectedRating,
+      comment,
+      date: 'امروز'
+    });
+    R.UI.toast('نظر شما با موفقیت ثبت و تایید شد', 'success');
+    document.getElementById('rev-comment').value = '';
+    renderReviews();
+  });
+
+  // محصولات مشابه
+  const relatedGrid = document.getElementById('related-products-grid');
+  const related = R.products.filter(p => p.id !== product.id && (p.category === product.category || Math.random() > 0.5)).slice(0, 4);
+  relatedGrid.innerHTML = related.map(p => R.productCard(p)).join('');
+  // همگام‌سازی زنده با تغییرات پنل ادمین
+  window.addEventListener('rosha:products-synced', (e) => {
+    const updated = R.getProductById(productId);
+    if (updated) {
+      document.getElementById('page-title').textContent = `${updated.title} | فروشگاه روشا`;
+      document.getElementById('breadcrumb-title').textContent = updated.title;
+      document.getElementById('pdp-title').textContent = updated.title;
+      document.getElementById('pdp-current-price').textContent = R.formatPrice(updated.price);
+      if (updated.oldPrice && updated.oldPrice > updated.price) {
+        const oldPriceEl = document.getElementById('pdp-old-price');
+        oldPriceEl.textContent = R.formatPrice(updated.oldPrice);
+        oldPriceEl.hidden = false;
+        const savingEl = document.getElementById('pdp-saving-amount');
+        if (savingEl) {
+          savingEl.textContent = `سود شما از این خرید: ${R.formatPrice(updated.oldPrice - updated.price)}`;
+          savingEl.hidden = false;
+        }
+      }
+      if (updated.description) {
+        document.getElementById('pdp-desc').textContent = updated.description;
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

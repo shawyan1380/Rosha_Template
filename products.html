@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فروشگاه و آرشیو محصولات | روشا دیجیتال</title>
+<meta name="description" content="خرید جدیدترین گوشی‌های هوشمند، لپ‌تاپ، ساعت هوشمند و تجهیزات دیجیتال با اصالت تضمینی در روشا.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/iconsax.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<!-- اعلان بالای صفحه -->
+<div class="announce-bar">
+  <div class="container announce-bar__inner">
+    <p>⚡ جشنواره خرید دیجیتال روشا: ارسال رایگان خریدهای بالای ۲ میلیون تومان + ضمانت ۷ روزه مهلت تست</p>
+    <div class="announce-bar__actions">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="تغییر حالت نمایش"></button>
+    </div>
+  </div>
+</div>
+
+<!-- هدر سایت -->
+<header class="site-header" id="site-header">
+  <div class="container site-header__inner">
+    <button type="button" class="hamburger" id="hamburger" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobile-nav">
+      <span class="hamburger__icon"></span>
+    </button>
+    <a href="index.html" class="logo">
+      <span class="logo__mark" aria-hidden="true"></span>
+      <span class="logo__text">روشا</span>
+    </a>
+    <nav class="main-nav" aria-label="منوی اصلی">
+      <ul>
+        <li><a href="index.html">خانه</a></li>
+        <li><a href="products.html" class="is-active" style="color:var(--primary);font-weight:700;">فروشگاه</a></li>
+        <li><a href="products.html?category=mobile">موبایل</a></li>
+        <li><a href="products.html?category=laptop">لپ‌تاپ</a></li>
+        <li><a href="cart.html">سبد خرید</a></li>
+        <li><a href="tracking.html">پیگیری سفارش</a></li>
+        <li><a href="about.html">درباره ما</a></li>
+        <li><a href="contact.html">تماس با ما</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div class="header-search-desktop" role="search">
+        <span class="header-search-desktop__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M11 20C15.9706 20 20 15.9706 20 11C20 6.02944 15.9706 2 11 2C6.02944 2 2 6.02944 2 11C2 15.9706 6.02944 20 11 20Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M18.8978 20.4629C19.1822 22.1242 20.3546 22.4637 21.4838 21.2188C22.5159 20.0805 22.1195 18.9585 20.5969 18.7278C19.4713 18.5472 18.7052 19.3313 18.8978 20.4629Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+        </span>
+        <input type="search" id="search-input" placeholder="جستجوی محصول، برند…" aria-label="جستجوی محصول" autocomplete="off">
+        <div class="search-dropdown" id="search-dropdown-desktop" hidden></div>
+      </div>
+      <button type="button" class="icon-btn" id="search-toggle-mobile" aria-label="جستجو">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M11 20C15.9706 20 20 15.9706 20 11C20 6.02944 15.9706 2 11 2C6.02944 2 2 6.02944 2 11C2 15.9706 6.02944 20 11 20Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M18.8978 20.4629C19.1822 22.1242 20.3546 22.4637 21.4838 21.2188C22.5159 20.0805 22.1195 18.9585 20.5969 18.7278C19.4713 18.5472 18.7052 19.3313 18.8978 20.4629Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+      </button>
+      <button type="button" class="icon-btn wishlist-trigger" id="wishlist-trigger" data-open-wishlist aria-label="مشاهده علاقه‌مندی‌ها">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12.62 20.8096C12.28 20.9296 11.72 20.9296 11.38 20.8096C8.48 19.8196 2 15.6896 2 8.68961C2 5.59961 4.49 3.09961 7.56 3.09961C9.38 3.09961 10.99 3.97961 12 5.33961C13.01 3.97961 14.63 3.09961 16.44 3.09961C19.51 3.09961 22 5.59961 22 8.68961C22 15.6896 15.52 19.8196 12.62 20.8096Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+        <span class="badge-count wishlist-count" id="wishlist-count" aria-hidden="true">۰</span>
+      </button>
+      <a href="profile.html" class="icon-btn user-trigger" id="user-trigger" aria-label="حساب کاربری">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12.1202 12.7805C12.0502 12.7705 11.9602 12.7705 11.8802 12.7805C10.1202 12.7205 8.72021 11.2805 8.72021 9.51047C8.72021 7.70047 10.1802 6.23047 12.0002 6.23047C13.8102 6.23047 15.2802 7.70047 15.2802 9.51047C15.2702 11.2805 13.8802 12.7205 12.1202 12.7805Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M18.7398 19.3796C16.9598 21.0096 14.5998 21.9996 11.9998 21.9996C9.39977 21.9996 7.03977 21.0096 5.25977 19.3796C5.35977 18.4396 5.95977 17.5196 7.02977 16.7996C9.76977 14.9796 14.2498 14.9796 16.9698 16.7996C18.0398 17.5196 18.6398 18.4396 18.7398 19.3796Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+        <span class="user-active-dot" id="user-active-dot" hidden></span>
+      </a>
+      <a href="cart.html" class="icon-btn cart-trigger" aria-label="مشاهده سبد خرید">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M2 2H3.74001C4.82001 2 5.67 2.93 5.58 4L4.75 13.96C4.61 15.59 5.89999 16.99 7.53999 16.99H18.19C19.63 16.99 20.89 15.81 21 14.38L21.54 6.88C21.66 5.22 20.4 3.87 18.73 3.87H5.82001" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M16.25 22C16.9404 22 17.5 21.4404 17.5 20.75C17.5 20.0596 16.9404 19.5 16.25 19.5C15.5596 19.5 15 20.0596 15 20.75C15 21.4404 15.5596 22 16.25 22Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M8.25 22C8.94036 22 9.5 21.4404 9.5 20.75C9.5 20.0596 8.94036 19.5 8.25 19.5C7.55964 19.5 7 20.0596 7 20.75C7 21.4404 7.55964 22 8.25 22Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9 8H21" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+        <span class="cart-count" aria-hidden="true">۰</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- منوی موبایل -->
+<div class="mobile-nav-overlay" id="mobile-nav-overlay"></div>
+<nav class="mobile-nav" id="mobile-nav" aria-label="منوی موبایل">
+  <div class="mobile-nav__head">
+    <span class="logo__text">روشا</span>
+    <button type="button" id="mobile-nav-close" class="icon-btn" aria-label="بستن منو">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9.17004 14.8299L14.83 9.16992" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M14.83 14.8299L9.17004 9.16992" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+    </button>
+  </div>
+  <ul>
+    <li><a href="index.html">خانه</a></li>
+    <li><a href="products.html">فروشگاه محصولات</a></li>
+    <li><a href="cart.html">سبد خرید اختصاصی</a></li>
+    <li><a href="tracking.html">پیگیری سفارش</a></li>
+    <li><a href="about.html">درباره ما</a></li>
+    <li><a href="contact.html">تماس با ما</a></li>
+    <li><a href="faq.html">سوالات متداول</a></li>
+  </ul>
+  <div class="mobile-nav__foot">
+    <a href="profile.html" class="btn btn--outline btn--block">ورود / حساب کاربری</a>
+  </div>
+</nav>
+
+<main id="main-content">
+  <!-- بنر بالای صفحه -->
+  <div class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="مسیر راهنما">
+        <a href="index.html">خانه</a>
+        <span class="breadcrumbs__sep">/</span>
+        <span class="breadcrumbs__current">فروشگاه و آرشیو محصولات</span>
+      </nav>
+      <h1>فروشگاه محصولات دیجیتال روشا</h1>
+      <p>برترین تجهیزات روز دنیا با ضمانت اصالت ۱۰۰٪، گارانتی معتبر و ارسال سریع به تمام نقاط ایران</p>
+    </div>
+  </div>
+
+  <div class="container" style="margin-bottom:70px;">
+    <div class="catalog-layout">
+      <!-- سایدبار فیلترها -->
+      <aside class="catalog-sidebar">
+        <h3>
+          <span>فیلترهای پیشرفته</span>
+          <button type="button" class="btn btn--ghost btn--sm" id="reset-filters-btn" style="padding:4px 8px;font-size:.78rem;">پاکسازی</button>
+        </h3>
+
+        <!-- دسته‌بندی‌ها -->
+        <div class="filter-widget">
+          <span class="filter-widget__title">دسته‌بندی کالاها</span>
+          <ul class="category-filter-list" id="category-filter-list">
+            <li class="category-filter-item is-active" data-cat="all">
+              <span>همه محصولات</span>
+              <span class="category-filter-count" id="count-all">۱۴</span>
+            </li>
+            <li class="category-filter-item" data-cat="mobile">
+              <span>گوشی‌های هوشمند</span>
+              <span class="category-filter-count" id="count-mobile">۲</span>
+            </li>
+            <li class="category-filter-item" data-cat="laptop">
+              <span>لپ‌تاپ و اولترابوک</span>
+              <span class="category-filter-count" id="count-laptop">۲</span>
+            </li>
+            <li class="category-filter-item" data-cat="watch">
+              <span>ساعت و مچ‌بند هوشمند</span>
+              <span class="category-filter-count" id="count-watch">۲</span>
+            </li>
+            <li class="category-filter-item" data-cat="audio">
+              <span>هدفون و اسپیکر صوتی</span>
+              <span class="category-filter-count" id="count-audio">۴</span>
+            </li>
+            <li class="category-filter-item" data-cat="camera">
+              <span>دوربین و خانه هوشمند</span>
+              <span class="category-filter-count" id="count-camera">۲</span>
+            </li>
+            <li class="category-filter-item" data-cat="accessory">
+              <span>کیبورد و لوازم جانبی</span>
+              <span class="category-filter-count" id="count-accessory">۲</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- فیلتر قیمت -->
+        <div class="filter-widget">
+          <span class="filter-widget__title">محدوده قیمت</span>
+          <div class="filters-bar__group" style="width:100%;">
+            <select id="price-filter-select" style="width:100%;padding:10px 12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface-2);font-size:.88rem;">
+              <option value="all">همه قیمت‌ها</option>
+              <option value="under2">کمتر از ۲ میلیون تومان</option>
+              <option value="2to10">۲ تا ۱۰ میلیون تومان</option>
+              <option value="10to30">۱۰ تا ۳۰ میلیون تومان</option>
+              <option value="over30">بیشتر از ۳۰ میلیون تومان</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- فقط تخفیف‌دارها -->
+        <div class="filter-widget" style="padding-top:10px;border-top:1px solid var(--border);">
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:.88rem;color:var(--ink);">
+            <input type="checkbox" id="only-discounts" style="width:18px;height:18px;accent-color:var(--primary);">
+            <span>فقط کالاهای تخفیف‌دار</span>
+          </label>
+        </div>
+      </aside>
+
+      <!-- بخش اصلی محصولات -->
+      <section class="catalog-main">
+        <!-- تولبار مرتب‌سازی و آمار -->
+        <div class="catalog-toolbar">
+          <span class="catalog-toolbar__count" id="products-count-label">نمایش ۱۴ کالا</span>
+          <div class="catalog-toolbar__sort">
+            <label for="catalog-sort">مرتب‌سازی براساس:</label>
+            <select id="catalog-sort">
+              <option value="popularity">محبوب‌ترین و پرفروش</option>
+              <option value="newest">جدیدترین‌ها</option>
+              <option value="cheapest">ارزان‌ترین</option>
+              <option value="expensive">گران‌ترین</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- گرید محصولات -->
+        <div class="product-grid" id="catalog-products-grid"></div>
+
+        <!-- حالت بدون نتیجه -->
+        <div class="empty-state" id="catalog-empty" hidden>
+          <p>متأسفانه کالایی با مشخصات انتخابی یافت نشد.</p>
+          <button type="button" class="btn btn--outline mt-2" id="catalog-reset-empty">نمایش همه محصولات</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- فوتر سایت -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <span class="logo__mark" aria-hidden="true"></span>
+        <span class="logo__text">روشا</span>
+      </a>
+      <p>فروشگاه آنلاین برتر محصولات دیجیتال با تمرکز بر اصالت کالا، سرعت تحویل و تجربه خریدی لوکس و مطمئن.</p>
+      <div class="social-links">
+        <a href="#" aria-label="اینستاگرام روشا"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M9 22H15C20 22 22 20 22 15V9C22 4 20 2 15 2H9C4 2 2 4 2 9V15C2 20 4 22 9 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M12 15.5C13.933 15.5 15.5 13.933 15.5 12C15.5 10.067 13.933 8.5 12 8.5C10.067 8.5 8.5 10.067 8.5 12C8.5 13.933 10.067 15.5 12 15.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M17.6361 7H17.6477" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/> </svg></a>
+        <a href="#" aria-label="تلگرام روشا"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M7.40005 6.32015L15.8901 3.49015C19.7001 2.22015 21.7701 4.30015 20.5101 8.11015L17.6801 16.6002C15.7801 22.3102 12.6601 22.3102 10.7601 16.6002L9.92005 14.0802L7.40005 13.2402C1.69005 11.3402 1.69005 8.23015 7.40005 6.32015Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M10.11 13.6505L13.69 10.0605" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></a>
+        <a href="#" aria-label="واتس‌اپ روشا"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M6.9 20.6C8.4 21.5 10.2 22 12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 13.8 2.5 15.5 3.3 17L2.44044 20.306C2.24572 21.0549 2.93892 21.7317 3.68299 21.5191L6.9 20.6Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M16.5 14.8485C16.5 15.0105 16.4639 15.177 16.3873 15.339C16.3107 15.501 16.2116 15.654 16.0809 15.798C15.86 16.041 15.6167 16.2165 15.3418 16.329C15.0714 16.4415 14.7784 16.5 14.4629 16.5C14.0033 16.5 13.512 16.392 12.9937 16.1715C12.4755 15.951 11.9572 15.654 11.4434 15.2805C10.9251 14.9025 10.4339 14.484 9.9652 14.0205C9.501 13.5525 9.08187 13.062 8.70781 12.549C8.33826 12.036 8.04081 11.523 7.82449 11.0145C7.60816 10.5015 7.5 10.011 7.5 9.543C7.5 9.237 7.55408 8.9445 7.66224 8.6745C7.77041 8.4 7.94166 8.148 8.18052 7.923C8.46895 7.6395 8.78443 7.5 9.11793 7.5C9.24412 7.5 9.37031 7.527 9.48297 7.581C9.60015 7.635 9.70381 7.716 9.78493 7.833L10.8305 9.3045C10.9116 9.417 10.9702 9.5205 11.0108 9.6195C11.0513 9.714 11.0739 9.8085 11.0739 9.894C11.0739 10.002 11.0423 10.11 10.9792 10.2135C10.9206 10.317 10.835 10.425 10.7268 10.533L10.3843 10.8885C10.3348 10.938 10.3122 10.9965 10.3122 11.0685C10.3122 11.1045 10.3167 11.136 10.3257 11.172C10.3393 11.208 10.3528 11.235 10.3618 11.262C10.4429 11.4105 10.5826 11.604 10.7809 11.838C10.9837 12.072 11.2 12.3105 11.4344 12.549C11.6778 12.7875 11.9121 13.008 12.151 13.2105C12.3853 13.4085 12.5791 13.5435 12.7323 13.6245C12.7549 13.6335 12.7819 13.647 12.8135 13.6605C12.8495 13.674 12.8856 13.6785 12.9261 13.6785C13.0028 13.6785 13.0613 13.6515 13.1109 13.602L13.4534 13.2645C13.5661 13.152 13.6743 13.0665 13.7779 13.0125C13.8816 12.9495 13.9852 12.918 14.0979 12.918C14.1835 12.918 14.2737 12.936 14.3728 12.9765C14.472 13.017 14.5756 13.0755 14.6883 13.152L16.18 14.2095C16.2972 14.2905 16.3783 14.385 16.4279 14.4975C16.473 14.61 16.5 14.7225 16.5 14.8485Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"/> </svg></a>
+      </div>
+    </div>
+    <nav class="footer-col" aria-label="فروشگاه">
+      <h3>فروشگاه</h3>
+      <ul>
+        <li><a href="products.html">همه محصولات</a></li>
+        <li><a href="products.html?category=mobile">گوشی‌های موبایل</a></li>
+        <li><a href="products.html?category=laptop">لپ‌تاپ‌ها</a></li>
+        <li><a href="products.html?category=audio">هدفون و صوتی</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="خدمات مشتریان">
+      <h3>خدمات مشتریان</h3>
+      <ul>
+        <li><a href="tracking.html">پیگیری سفارش</a></li>
+        <li><a href="cart.html">سبد خرید</a></li>
+        <li><a href="faq.html">سوالات متداول</a></li>
+        <li><a href="contact.html">تماس با پشتیبانی</a></li>
+        <li><a href="about.html">درباره ما</a></li>
+        <li><a href="admin.html" target="_blank" style="color:var(--gold);"><i class="isax isax-setting-2" style="vertical-align:middle;margin-left:4px;"></i>پنل مدیریت فروشگاه</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="کدهای تخفیف">
+      <h3>کدهای تخفیف فعال</h3>
+      <ul class="coupon-badges-list">
+        <li><code>ROSHA40</code> <small>۴۰٪ تخفیف</small></li>
+        <li><code>DIGITAL</code> <small>۱۵٪ تخفیف</small></li>
+        <li><code>FIRST</code> <small>۱۰٪ تخفیف اول</small></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <p>© روشا دیجیتال. تمامی حقوق محفوظ است.</p>
+    <div class="payment-badges" aria-label="درگاه‌های معتبر">
+      <span>شبکه شاپرک</span><span>بانک سامان</span><span>بانک ملت</span>
+    </div>
+  </div>
+</footer>
+
+<!-- دراور علاقه‌مندی‌ها -->
+<div class="overlay" id="wishlist-overlay"></div>
+<aside class="wishlist-drawer" id="wishlist-drawer" role="dialog" aria-modal="true" aria-label="علاقه‌مندی‌ها">
+  <div class="wishlist-drawer__head">
+    <h2>لیست علاقه‌مندی‌ها</h2>
+    <button type="button" class="icon-btn" id="wishlist-close" aria-label="بستن">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9.17004 14.8299L14.83 9.16992" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M14.83 14.8299L9.17004 9.16992" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+    </button>
+  </div>
+  <ul class="wishlist-items" id="wishlist-items"></ul>
+  <div class="wishlist-empty" id="wishlist-empty">
+    <p>هنوز کالایی به علاقه‌مندی‌ها اضافه نکرده‌اید.</p>
+  </div>
+</aside>
+
+<!-- مودال پیش‌نمایش سریع -->
+<div class="overlay" id="quickview-overlay"></div>
+<div class="modal" id="quickview-modal" role="dialog" aria-modal="true" aria-label="پیش‌نمایش سریع محصول">
+  <button type="button" class="modal__close" id="quickview-close" aria-label="بستن">${window.Rosha ? window.Rosha.icon('close') : '×'}</button>
+  <div class="quickview" id="quickview-body"></div>
+</div>
+
+<div class="toast-host" id="toast-host" aria-live="polite"></div>
+
+<!-- اسکریپت‌ها -->
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+(() => {
+  const R = window.Rosha;
+  if (!R) return;
+
+  const grid = document.getElementById('catalog-products-grid');
+  const empty = document.getElementById('catalog-empty');
+  const countLabel = document.getElementById('products-count-label');
+  const sortSelect = document.getElementById('catalog-sort');
+  const priceSelect = document.getElementById('price-filter-select');
+  const discountCheckbox = document.getElementById('only-discounts');
+  const catItems = document.querySelectorAll('.category-filter-item');
+
+  // خواندن پارامتر category از URL
+  const params = new URLSearchParams(window.location.search);
+  let activeCategory = params.get('category') || 'all';
+
+  // علامت‌گذاری آیتم فعال سایدبار بر اساس پارامتر URL
+  catItems.forEach(item => {
+    if (item.dataset.cat === activeCategory) {
+      catItems.forEach(i => i.classList.remove('is-active'));
+      item.classList.add('is-active');
+    }
+  });
+
+  const renderCatalog = () => {
+    let list = [...R.products];
+
+    // فیلتر دسته
+    if (activeCategory !== 'all') {
+      list = list.filter(p => p.category === activeCategory);
+    }
+
+    // فیلتر قیمت
+    const priceVal = priceSelect.value;
+    if (priceVal === 'under2') list = list.filter(p => p.price < 2000000);
+    if (priceVal === '2to10') list = list.filter(p => p.price >= 2000000 && p.price <= 10000000);
+    if (priceVal === '10to30') list = list.filter(p => p.price > 10000000 && p.price <= 30000000);
+    if (priceVal === 'over30') list = list.filter(p => p.price > 30000000);
+
+    // فقط تخفیف‌دار
+    if (discountCheckbox.checked) {
+      list = list.filter(p => p.oldPrice && p.oldPrice > p.price);
+    }
+
+    // جستجوی متنی هدر
+    const searchVal = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+    if (searchVal) {
+      list = list.filter(p => p.title.toLowerCase().includes(searchVal) || p.description.toLowerCase().includes(searchVal));
+    }
+
+    // مرتب‌سازی
+    const sortVal = sortSelect.value;
+    if (sortVal === 'newest') list.sort((a, b) => Number(b.isNew) - Number(a.isNew));
+    else if (sortVal === 'cheapest') list.sort((a, b) => a.price - b.price);
+    else if (sortVal === 'expensive') list.sort((a, b) => b.price - a.price);
+    else list.sort((a, b) => (b.sales || 0) - (a.sales || 0));
+
+    // نمایش
+    countLabel.textContent = `نمایش ${R.toPersianDigits(list.length)} کالا`;
+    if (list.length === 0) {
+      grid.hidden = true;
+      empty.hidden = false;
+    } else {
+      grid.hidden = false;
+      empty.hidden = true;
+      grid.innerHTML = list.map(p => R.productCard(p)).join('');
+      if (R.UI && R.UI.initScrollReveal) R.UI.initScrollReveal();
+    }
+  };
+
+  // تفویض رویداد کلیک گرید
+  if (R.bindGridEvents) R.bindGridEvents(grid);
+
+  // رویدادهای فیلتر دسته‌بندی
+  catItems.forEach(item => {
+    item.addEventListener('click', () => {
+      catItems.forEach(i => i.classList.remove('is-active'));
+      item.classList.add('is-active');
+      activeCategory = item.dataset.cat;
+      // به‌روزرسانی URL بدون رفرش
+      const newUrl = new URL(window.location);
+      if (activeCategory === 'all') newUrl.searchParams.delete('category');
+      else newUrl.searchParams.set('category', activeCategory);
+      window.history.pushState({}, '', newUrl);
+      renderCatalog();
+    });
+  });
+
+  priceSelect.addEventListener('change', renderCatalog);
+  discountCheckbox.addEventListener('change', renderCatalog);
+  sortSelect.addEventListener('change', renderCatalog);
+
+  document.getElementById('reset-filters-btn').addEventListener('click', () => {
+    activeCategory = 'all';
+    catItems.forEach(i => i.classList.toggle('is-active', i.dataset.cat === 'all'));
+    priceSelect.value = 'all';
+    discountCheckbox.checked = false;
+    sortSelect.value = 'popularity';
+    renderCatalog();
+  });
+
+  document.getElementById('catalog-reset-empty')?.addEventListener('click', () => {
+    document.getElementById('reset-filters-btn').click();
+  });
+
+  // گوش دادن به سرچ هدر
+  document.getElementById('search-input')?.addEventListener('input', renderCatalog);
+
+  // گوش دادن به همگام‌سازی محصولات با دیتابیس بک‌اند
+  window.addEventListener('rosha:products-synced', () => {
+    renderCatalog();
+  });
+
+  // اولین رندر
+  renderCatalog();
+})();
+</script>
+</body>
+</html>

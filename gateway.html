@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>درگاه پرداخت اینترنتی شاپرک | روشا دیجیتال</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/iconsax.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body{background:#E9ECEF;min-height:100vh;display:flex;flex-direction:column;font-family:'Vazirmatn',sans-serif;}
+  .shaparak-header{background:#FFFFFF;border-bottom:2px solid #0E7C74;padding:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.05);}
+  .shaparak-logo-group{display:flex;align-items:center;justify-content:space-between;gap:20px;}
+  .gateway-panel{background:#FFFFFF;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.08);margin:36px auto;max-width:760px;overflow:hidden;border:1px solid #DEE2E6;}
+  .gateway-banner{background:linear-gradient(135deg,#0E7C74,#074B46);color:#fff;padding:24px 30px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+  .gateway-content{padding:32px 30px;display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:start;}
+  @media(max-width:768px){.gateway-content{grid-template-columns:1fr;}}
+  .card-mockup{background:linear-gradient(135deg,#1F2937,#111827);color:#F9FAFB;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:18px;box-shadow:0 12px 24px rgba(0,0,0,.25);direction:ltr;}
+  .card-chip{width:42px;height:32px;background:linear-gradient(135deg,#F59E0B,#B45309);border-radius:6px;}
+  .card-pan-display{font-family:monospace;font-size:1.35rem;letter-spacing:3px;text-align:center;}
+  .card-foot-display{display:flex;justify-content:space-between;font-size:.85rem;color:#9CA3AF;}
+  .bank-badge-text{font-size:.85rem;font-weight:700;color:#FBBF24;}
+</style>
+</head>
+<body>
+
+<!-- هدر رسمی شاپرک -->
+<header class="shaparak-header">
+  <div class="container shaparak-logo-group">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div style="width:40px;height:40px;background:#0E7C74;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.2rem;">ش</div>
+      <div>
+        <strong style="display:block;font-size:1.05rem;color:#1F2937;">سامانه پرداخت الکترونیکی شاپرک</strong>
+        <small style="color:#6B7280;font-size:.78rem;">اتصال امن به درگاه پرداخت بانک مرکزی جمهوری اسلامی ایران</small>
+      </div>
+    </div>
+    <div style="text-align:left;font-size:.84rem;color:#4B5563;">
+      <span>پذیرنده: <strong>فروشگاه دیجیتال روشا</strong></span>
+      <span style="display:block;color:#9CA3AF;font-size:.76rem;">ترمینال: ۹۸۷۲۳۴۱۸</span>
+    </div>
+  </div>
+</header>
+
+<main class="container" style="flex:1;">
+  <div class="gateway-panel">
+    <!-- بنر مبلغ قابل پرداخت -->
+    <div class="gateway-banner">
+      <div>
+        <span style="font-size:.85rem;opacity:.9;">مبلغ قابل پرداخت:</span>
+        <div style="font-size:1.6rem;font-weight:900;margin-top:2px;">
+          <span id="gw-amount-toman">۰</span> تومان
+        </div>
+      </div>
+      <div style="text-align:left;">
+        <span style="font-size:.85rem;opacity:.9;">شماره سفارش:</span>
+        <strong id="gw-order-id" style="font-family:monospace;font-size:1.1rem;display:block;margin-top:2px;">ROSHA-000000</strong>
+      </div>
+    </div>
+
+    <!-- فرم و ماک‌آپ کارت -->
+    <div class="gateway-content">
+      <!-- ستون فرم -->
+      <form id="gateway-form" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="form-group">
+          <label style="font-size:.85rem;font-weight:700;color:#374151;">شماره ۱۶ رقمی کارت بانکی:</label>
+          <div class="pan-input-group">
+            <input type="text" id="pan-4" maxlength="4" placeholder="XXXX" required autocomplete="off">
+            <input type="text" id="pan-3" maxlength="4" placeholder="XXXX" required autocomplete="off">
+            <input type="text" id="pan-2" maxlength="4" placeholder="XXXX" required autocomplete="off">
+            <input type="text" id="pan-1" maxlength="4" placeholder="۶۰۳۷" required autocomplete="off" autofocus>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="gw-cvv2" style="font-size:.85rem;font-weight:700;color:#374151;">شماره شناسایی دوم (CVV2):</label>
+            <input type="password" id="gw-cvv2" maxlength="4" placeholder="۳ یا ۴ رقم" required style="letter-spacing:3px;text-align:center;">
+          </div>
+          <div class="form-group">
+            <label style="font-size:.85rem;font-weight:700;color:#374151;">تاریخ انقضای کارت:</label>
+            <div style="display:flex;gap:6px;direction:ltr;">
+              <input type="text" id="exp-month" maxlength="2" placeholder="ماه (۰۸)" required style="width:50%;text-align:center;">
+              <input type="text" id="exp-year" maxlength="2" placeholder="سال (۰۵)" required style="width:50%;text-align:center;">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label style="font-size:.85rem;font-weight:700;color:#374151;">رمز دوم پویا (یکبار مصرف):</label>
+          <div style="display:flex;gap:8px;">
+            <input type="password" id="gw-otp" maxlength="8" placeholder="رمز پویای پیامک‌شده" required style="flex:1;text-align:center;letter-spacing:4px;">
+            <button type="button" class="btn btn--outline" id="request-otp-btn" style="white-space:nowrap;font-size:.82rem;">
+              دریافت رمز پویا
+            </button>
+          </div>
+          <small id="otp-timer-text" style="color:#0E7C74;font-size:.8rem;font-weight:600;" hidden>رمز پیامک شد (اعتبار: <span id="otp-countdown">۱۲۰</span> ثانیه)</small>
+        </div>
+
+        <!-- دکمه تست سریع کارت بانکی -->
+        <div style="background:#F3F4F6;padding:10px 14px;border-radius:8px;font-size:.8rem;color:#4B5563;display:flex;justify-content:space-between;align-items:center;">
+          <span>کارت تستی جهت شبیه‌سازی:</span>
+          <button type="button" class="btn btn--ghost btn--sm" id="quick-fill-card" style="padding:4px 8px;font-size:.78rem;color:#0E7C74;font-weight:bold;">پر کردن خودکار</button>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:14px;">
+          <button type="submit" class="btn btn--primary btn--lg" style="flex:1;" id="pay-btn">
+            پرداخت و تکمیل خرید
+          </button>
+          <a href="checkout.html" class="btn btn--outline btn--lg" style="color:#DC2626;border-color:#FCA5A5;">
+            انصراف
+          </a>
+        </div>
+      </form>
+
+      <!-- ستون پیش‌نمایش کارت بانکی -->
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="card-mockup">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="card-chip"></div>
+            <span class="bank-badge-text" id="detected-bank-name">بانک سامان</span>
+          </div>
+          <div class="card-pan-display" id="card-preview-pan">
+            •••• •••• •••• ••••
+          </div>
+          <div class="card-foot-display">
+            <span>CVV2: <strong id="card-preview-cvv2">•••</strong></span>
+            <span>EXP: <strong id="card-preview-exp">••/••</strong></span>
+          </div>
+        </div>
+
+        <div style="background:#FEF3C7;border:1px solid #FDE68A;border-radius:10px;padding:14px;font-size:.8rem;color:#92400E;line-height:1.7;">
+          <strong>راهنمای پرداخت:</strong>
+          <br>جهت تست عملکرد، روی گزینه <strong>«پر کردن خودکار»</strong> کلیک نمایید تا اطلاعات کارت تستی عضو شتاب درج گردد و سپس روی «پرداخت» بزنید.
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="toast-host" id="toast-host" aria-live="polite"></div>
+
+<!-- اسکریپت‌ها -->
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/ui.js"></script>
+
+<script>
+(() => {
+  const R = window.Rosha;
+  if (!R) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const orderId = params.get('orderId') || 'ROSHA-' + Math.floor(100000 + Math.random() * 900000);
+  const amount = parseInt(params.get('amount') || '0', 10);
+
+  document.getElementById('gw-order-id').textContent = orderId;
+  document.getElementById('gw-amount-toman').textContent = R.toPersianDigits(amount.toLocaleString('fa-IR'));
+
+  // ورودی‌های ۴ گانه کارت بانکی
+  const p1 = document.getElementById('pan-1');
+  const p2 = document.getElementById('pan-2');
+  const p3 = document.getElementById('pan-3');
+  const p4 = document.getElementById('pan-4');
+  const panPreview = document.getElementById('card-preview-pan');
+  const bankNameEl = document.getElementById('detected-bank-name');
+
+  const updateCardPreview = () => {
+    const v1 = p1.value.padEnd(4, '•');
+    const v2 = p2.value.padEnd(4, '•');
+    const v3 = p3.value.padEnd(4, '•');
+    const v4 = p4.value.padEnd(4, '•');
+    panPreview.textContent = `${v1} ${v2} ${v3} ${v4}`;
+
+    const prefix = p1.value + p2.value.slice(0, 2);
+    if (R.detectBank) {
+      const bank = R.detectBank(prefix);
+      bankNameEl.textContent = bank ? bank.name : 'شبکه شتاب';
+    }
+  };
+
+  [p1, p2, p3, p4].forEach((input, index, arr) => {
+    input.addEventListener('input', (e) => {
+      input.value = input.value.replace(/[^0-9]/g, '');
+      if (input.value.length >= 4 && index < arr.length - 1) {
+        arr[index + 1].focus();
+      }
+      updateCardPreview();
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Backspace' && !input.value && index > 0) {
+        arr[index - 1].focus();
+      }
+    });
+  });
+
+  // پر کردن تستی کارت
+  document.getElementById('quick-fill-card').addEventListener('click', () => {
+    p1.value = '6219';
+    p2.value = '8610';
+    p3.value = '4321';
+    p4.value = '9876';
+    document.getElementById('gw-cvv2').value = '742';
+    document.getElementById('exp-month').value = '11';
+    document.getElementById('exp-year').value = '06';
+    document.getElementById('gw-otp').value = '582914';
+    document.getElementById('card-preview-cvv2').textContent = '742';
+    document.getElementById('card-preview-exp').textContent = '11/06';
+    updateCardPreview();
+    R.UI.toast('اطلاعات کارت تستی با موفقیت درج شد', 'info');
+  });
+
+  // درخواست رمز پویا
+  const otpBtn = document.getElementById('request-otp-btn');
+  const otpTimerText = document.getElementById('otp-timer-text');
+  const otpCountdown = document.getElementById('otp-countdown');
+  let timerInterval = null;
+
+  otpBtn.addEventListener('click', () => {
+    otpBtn.disabled = true;
+    otpTimerText.hidden = false;
+    let sec = 120;
+    otpCountdown.textContent = R.toPersianDigits(sec);
+    document.getElementById('gw-otp').value = '482910';
+    R.UI.toast('رمز یکبار مصرف پویا به شماره همراه شما پیامک شد', 'success');
+
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+      sec--;
+      otpCountdown.textContent = R.toPersianDigits(sec);
+      if (sec <= 0) {
+        clearInterval(timerInterval);
+        otpBtn.disabled = false;
+        otpTimerText.hidden = true;
+      }
+    }, 1000);
+  });
+
+  // پرداخت موفق
+  document.getElementById('gateway-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const payBtn = document.getElementById('pay-btn');
+    payBtn.disabled = true;
+    payBtn.innerHTML = 'در حال ارتباط با شاپرک و تایید تراکنش…';
+
+    setTimeout(() => {
+      // ذخیره سفارش در سفارش‌های کاربر
+      const rawPending = sessionStorage.getItem('rosha_pending_order');
+      let order = rawPending ? JSON.parse(rawPending) : {
+        orderId,
+        finalTotal: amount,
+        name: 'خریدار روشا',
+        date: new Date().toLocaleDateString('fa-IR'),
+        items: R.cart.getItems()
+      };
+
+      order.status = 'verified';
+      order.trackingCode = orderId;
+      order.refNumber = 'TRX-' + Math.floor(10000000 + Math.random() * 90000000);
+
+      const orders = JSON.parse(localStorage.getItem('rosha_orders_v1') || '[]');
+      orders.unshift(order);
+      localStorage.setItem('rosha_orders_v1', JSON.stringify(orders));
+
+      // پاک کردن سبد خرید
+      R.cart.clear();
+      sessionStorage.removeItem('rosha_pending_order');
+
+      window.location.href = `tracking.html?orderId=${orderId}&status=success`;
+    }, 1200);
+  });
+})();
+</script>
+</body>
+</html>

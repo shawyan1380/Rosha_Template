@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پنل کاربری و سوابق سفارشات | روشا دیجیتال</title>
+<meta name="description" content="مشاهده سوابق خرید، وضعیت سفارش‌ها، لیست علاقه‌مندی‌ها و مدیریت حساب کاربری در روشا.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/iconsax.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<!-- اعلان بالای صفحه -->
+<div class="announce-bar">
+  <div class="container announce-bar__inner">
+    <p>⚡ باشگاه مشتریان روشا: با هر خرید امتیاز کسب کنید و از تخفیف‌های ویژه بهره‌مند شوید</p>
+    <div class="announce-bar__actions">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="تغییر حالت نمایش"></button>
+    </div>
+  </div>
+</div>
+
+<!-- هدر سایت -->
+<header class="site-header" id="site-header">
+  <div class="container site-header__inner">
+    <button type="button" class="hamburger" id="hamburger" aria-label="منو">
+      <span class="hamburger__icon"></span>
+    </button>
+    <a href="index.html" class="logo">
+      <span class="logo__mark" aria-hidden="true"></span>
+      <span class="logo__text">روشا</span>
+    </a>
+    <nav class="main-nav" aria-label="منوی اصلی">
+      <ul>
+        <li><a href="index.html">خانه</a></li>
+        <li><a href="products.html">فروشگاه</a></li>
+        <li><a href="cart.html">سبد خرید</a></li>
+        <li><a href="tracking.html">پیگیری سفارش</a></li>
+        <li><a href="about.html">درباره ما</a></li>
+        <li><a href="contact.html">تماس با ما</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a href="products.html" class="btn btn--outline btn--sm">فروشگاه</a>
+      <a href="cart.html" class="icon-btn cart-trigger" aria-label="سبد خرید">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M2 2H3.74001C4.82001 2 5.67 2.93 5.58 4L4.75 13.96C4.61 15.59 5.89999 16.99 7.53999 16.99H18.19C19.63 16.99 20.89 15.81 21 14.38L21.54 6.88C21.66 5.22 20.4 3.87 18.73 3.87H5.82001" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M16.25 22C16.9404 22 17.5 21.4404 17.5 20.75C17.5 20.0596 16.9404 19.5 16.25 19.5C15.5596 19.5 15 20.0596 15 20.75C15 21.4404 15.5596 22 16.25 22Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M8.25 22C8.94036 22 9.5 21.4404 9.5 20.75C9.5 20.0596 8.94036 19.5 8.25 19.5C7.55964 19.5 7 20.0596 7 20.75C7 21.4404 7.55964 22 8.25 22Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9 8H21" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main-content">
+  <!-- بنر بالای صفحه -->
+  <div class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="مسیر راهنما">
+        <a href="index.html">خانه</a>
+        <span class="breadcrumbs__sep">/</span>
+        <span class="breadcrumbs__current">حساب کاربری</span>
+      </nav>
+      <h1>پنل کاربری و مدیریت سفارش‌ها</h1>
+      <p>مدیریت اطلاعات فردی، پیگیری سفارشات ثبت شده و دسترسی به لیست کالاهای مورد علاقه</p>
+    </div>
+  </div>
+
+  <div class="container" style="margin-bottom:80px;">
+    <!-- بخش ورود به حساب اگر وارد نشده باشد -->
+    <div id="auth-box" style="max-width:480px;margin:30px auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px 30px;box-shadow:var(--shadow-sm);display:none;">
+      <div style="text-align:center;margin-bottom:24px;">
+        <div style="width:56px;height:56px;border-radius:50%;background:var(--primary-tint);color:var(--primary);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;padding:12px;"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12.1202 12.7805C12.0502 12.7705 11.9602 12.7705 11.8802 12.7805C10.1202 12.7205 8.72021 11.2805 8.72021 9.51047C8.72021 7.70047 10.1802 6.23047 12.0002 6.23047C13.8102 6.23047 15.2802 7.70047 15.2802 9.51047C15.2702 11.2805 13.8802 12.7205 12.1202 12.7805Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M18.7398 19.3796C16.9598 21.0096 14.5998 21.9996 11.9998 21.9996C9.39977 21.9996 7.03977 21.0096 5.25977 19.3796C5.35977 18.4396 5.95977 17.5196 7.02977 16.7996C9.76977 14.9796 14.2498 14.9796 16.9698 16.7996C18.0398 17.5196 18.6398 18.4396 18.7398 19.3796Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></div>
+        <h2 style="font-size:1.3rem;margin-bottom:6px;">ورود یا ثبت‌نام در روشا</h2>
+        <p class="text-muted" style="font-size:.85rem;">شماره موبایل و نام خود را وارد کنید تا به پنل سفارشات دسترسی یابید.</p>
+      </div>
+
+      <form id="login-form" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="form-group">
+          <label for="user-login-name">نام و نام خانوادگی:</label>
+          <input type="text" id="user-login-name" placeholder="مثال: امید رحمانی" required>
+        </div>
+        <div class="form-group">
+          <label for="user-login-phone">شماره تلفن همراه:</label>
+          <input type="tel" id="user-login-phone" placeholder="۰۹۱۲۳۴۵۶۷۸۹" required>
+        </div>
+        <button type="submit" class="btn btn--primary btn--lg btn--block" style="margin-top:8px;">
+          ورود به پنل کاربری
+        </button>
+      </form>
+    </div>
+
+    <!-- گرید اصلی داشبورد کاربری در صورت ورود -->
+    <div id="dashboard-box" class="profile-grid" style="display:none;">
+      <!-- سایدبار منوی پروفایل -->
+      <aside class="profile-nav">
+        <div style="display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--border);padding-bottom:18px;margin-bottom:12px;">
+          <div style="width:52px;height:52px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:bold;" id="user-avatar-text">
+            ر
+          </div>
+          <div style="overflow:hidden;">
+            <strong id="user-display-name" style="display:block;font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">کاربر گرامی</strong>
+            <small id="user-display-phone" class="text-muted" style="font-family:monospace;font-size:.82rem;">۰۹۱۲۳۴۵۶۷۸۹</small>
+          </div>
+        </div>
+
+        <button type="button" class="profile-nav-btn is-active" data-profile-tab="orders">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M17 13.4V16.4C17 20.4 15.4 22 11.4 22H7.6C3.6 22 2 20.4 2 16.4V12.6C2 8.6 3.6 7 7.6 7H10.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M17 13.4H13.8C11.4 13.4 10.6 12.6 10.6 10.2V7L17 13.4Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M11.6 2H15.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M7 5C7 3.34 8.34 2 10 2H12.62" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M21.9999 8V14.19C21.9999 15.74 20.7399 17 19.1899 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M22 8H19C16.75 8 16 7.25 16 5V2L22 8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+          <span>سفارش‌های من</span>
+        </button>
+
+        <button type="button" class="profile-nav-btn" data-profile-tab="wishlist">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12.62 20.8096C12.28 20.9296 11.72 20.9296 11.38 20.8096C8.48 19.8196 2 15.6896 2 8.68961C2 5.59961 4.49 3.09961 7.56 3.09961C9.38 3.09961 10.99 3.97961 12 5.33961C13.01 3.97961 14.63 3.09961 16.44 3.09961C19.51 3.09961 22 5.59961 22 8.68961C22 15.6896 15.52 19.8196 12.62 20.8096Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+          <span>لیست علاقه‌مندی‌ها</span>
+        </button>
+
+        <button type="button" class="profile-nav-btn" data-profile-tab="addresses">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 13.4295C13.7231 13.4295 15.12 12.0326 15.12 10.3095C15.12 8.58633 13.7231 7.18945 12 7.18945C10.2769 7.18945 8.88 8.58633 8.88 10.3095C8.88 12.0326 10.2769 13.4295 12 13.4295Z" stroke="currentColor" stroke-width="1.5"/> <path d="M3.61995 8.49C5.58995 -0.169998 18.42 -0.159997 20.38 8.5C21.53 13.58 18.37 17.88 15.6 20.54C13.59 22.48 10.41 22.48 8.38995 20.54C5.62995 17.88 2.46995 13.57 3.61995 8.49Z" stroke="currentColor" stroke-width="1.5"/> </svg>
+          <span>آدرس‌های تحویل من</span>
+        </button>
+
+        <button type="button" class="profile-nav-btn" id="logout-btn" style="color:var(--danger);margin-top:14px;border-top:1px solid var(--border);padding-top:14px;">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M17.4399 14.62L19.9999 12.06L17.4399 9.5" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9.75977 12.0596H19.9298" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M11.7598 20C7.33977 20 3.75977 17 3.75977 12C3.75977 7 7.33977 4 11.7598 4" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+          <span>خروج از حساب</span>
+        </button>
+      </aside>
+
+      <!-- محتوای اصلی تب‌ها -->
+      <section style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;">
+        <!-- تب ۱: سفارش‌های من -->
+        <div id="tab-orders" class="profile-tab-content">
+          <h2 style="font-size:1.25rem;margin-bottom:20px;border-bottom:1px solid var(--border);padding-bottom:12px;">تاریخچه سفارش‌های شما</h2>
+          <div id="orders-list-container" style="display:flex;flex-direction:column;gap:14px;"></div>
+        </div>
+
+        <!-- تب ۲: علاقه‌مندی‌ها -->
+        <div id="tab-wishlist" class="profile-tab-content" style="display:none;">
+          <h2 style="font-size:1.25rem;margin-bottom:20px;border-bottom:1px solid var(--border);padding-bottom:12px;">کالاهای مورد علاقه شما</h2>
+          <div id="profile-wishlist-grid" class="product-grid" style="grid-template-columns:repeat(3,1fr);"></div>
+        </div>
+
+        <!-- تب ۳: آدرس‌ها -->
+        <div id="tab-addresses" class="profile-tab-content" style="display:none;">
+          <h2 style="font-size:1.25rem;margin-bottom:20px;border-bottom:1px solid var(--border);padding-bottom:12px;">نشانی‌های ثبت شده</h2>
+          <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:20px;border:1px solid var(--border);">
+            <strong style="display:block;font-size:1rem;margin-bottom:6px;">آدرس پیش‌فرض تحویل کالا:</strong>
+            <p id="profile-address-text" style="color:var(--muted);font-size:.92rem;line-height:1.7;">تهران، خیابان ولیعصر، بالاتر از میدان ونک، پلاک ۲۴، واحد ۶</p>
+            <span style="display:inline-block;margin-top:10px;font-size:.8rem;color:var(--primary);font-weight:600;">کد پستی: ۱۹۹۸۷۶۵۴۳۲</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- فوتر -->
+<footer class="site-footer">
+  <div class="container footer-bottom">
+    <p>© روشا دیجیتال. تمامی حقوق محفوظ است.</p>
+  </div>
+</footer>
+
+<div class="toast-host" id="toast-host" aria-live="polite"></div>
+
+<!-- اسکریپت‌ها -->
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+(() => {
+  const R = window.Rosha;
+  if (!R) return;
+
+  const authBox = document.getElementById('auth-box');
+  const dashboardBox = document.getElementById('dashboard-box');
+
+  const checkUserStatus = () => {
+    const rawUser = localStorage.getItem('rosha_user_v1');
+    if (!rawUser) {
+      authBox.style.display = 'block';
+      dashboardBox.style.display = 'none';
+      return;
+    }
+
+    const user = JSON.parse(rawUser);
+    authBox.style.display = 'none';
+    dashboardBox.style.display = 'grid';
+
+    document.getElementById('user-display-name').textContent = user.name || 'کاربر گرامی';
+    document.getElementById('user-display-phone').textContent = user.phone || '۰۹۱۲۳۴۵۶۷۸۹';
+    document.getElementById('user-avatar-text').textContent = (user.name ? user.name[0] : 'ر');
+
+    renderOrders();
+    renderWishlist();
+  };
+
+  // فرم ورود
+  document.getElementById('login-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('user-login-name').value.trim();
+    const phone = document.getElementById('user-login-phone').value.trim();
+    if (!name || !phone) return;
+
+    localStorage.setItem('rosha_user_v1', JSON.stringify({ name, phone }));
+    R.UI.toast(`خوش آمدید، ${name}`, 'success');
+    checkUserStatus();
+  });
+
+  // خروج
+  document.getElementById('logout-btn').addEventListener('click', () => {
+    localStorage.removeItem('rosha_user_v1');
+    R.UI.toast('از حساب کاربری خارج شدید', 'info');
+    checkUserStatus();
+  });
+
+  // تغییر تب‌ها
+  const navBtns = document.querySelectorAll('.profile-nav-btn[data-profile-tab]');
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      navBtns.forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+
+      document.querySelectorAll('.profile-tab-content').forEach(tc => tc.style.display = 'none');
+      const target = document.getElementById(`tab-${btn.dataset.profileTab}`);
+      if (target) target.style.display = 'block';
+    });
+  });
+
+  // رندر سفارش‌ها
+  const renderOrders = () => {
+    const ordersHost = document.getElementById('orders-list-container');
+    const orders = JSON.parse(localStorage.getItem('rosha_orders_v1') || '[]');
+
+    if (orders.length === 0) {
+      // اگر هنوز سفارشی ثبت نکرده باشد، یک سفارش نمونه از پیش ثبت شده نشان می‌دهیم
+      ordersHost.innerHTML = `
+        <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:24px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+              <strong style="font-size:1.05rem;font-family:monospace;color:var(--primary);">ROSHA-849201</strong>
+              <span class="badge badge--gold">در حال بسته‌بندی انبار</span>
+            </div>
+            <small class="text-muted">ثبت شده در: امروز | مبلغ: ۱۸,۹۰۰,۰۰۰ تومان</small>
+          </div>
+          <a href="tracking.html?orderId=ROSHA-849201" class="btn btn--outline btn--sm">
+            پیگیری آنلاین وضعیت مرسوله
+          </a>
+        </div>
+      `;
+      return;
+    }
+
+    ordersHost.innerHTML = orders.map(o => `
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:20px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+            <strong style="font-size:1.05rem;font-family:monospace;color:var(--primary);">${o.orderId || 'ROSHA-100234'}</strong>
+            <span class="badge ${o.status === 'delivered' ? 'badge--primary' : 'badge--gold'}">
+              ${o.status === 'delivered' ? 'تحویل شده' : 'تایید شده و در حال پردازش'}
+            </span>
+          </div>
+          <small class="text-muted">تاریخ: ${o.date || 'امروز'} | مبلغ کل: ${R.formatPrice(o.finalTotal || o.subtotal || 0)}</small>
+        </div>
+        <a href="tracking.html?orderId=${o.orderId}" class="btn btn--outline btn--sm">
+          مشاهده فاکتور و رهگیری
+        </a>
+      </div>
+    `).join('');
+  };
+
+  // رندر علاقه‌مندی‌ها
+  const renderWishlist = () => {
+    const wishGrid = document.getElementById('profile-wishlist-grid');
+    const wishedIds = R.cart.getWishlist();
+    const wishedProducts = R.products.filter(p => wishedIds.includes(p.id));
+
+    if (wishedProducts.length === 0) {
+      wishGrid.innerHTML = '<p class="text-muted" style="grid-column:1/-1;">هنوز کالایی در لیست علاقه‌مندی‌های شما قرار ندارد.</p>';
+      return;
+    }
+
+    wishGrid.innerHTML = wishedProducts.map(p => R.productCard(p)).join('');
+    if (R.bindGridEvents) R.bindGridEvents(wishGrid);
+  };
+
+  checkUserStatus();
+})();
+</script>
+</body>
+</html>

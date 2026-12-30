@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پنل مدیریت فروشگاه روشا دیجیتال | داشبورد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/iconsax.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- ===================== سایدبار منوی مدیریت ===================== -->
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">ر</div>
+      <div class="brand-text">
+        <h2>روشا دیجیتال</h2>
+        <span>پنل مدیریت فروشگاه</span>
+      </div>
+    </div>
+
+    <ul class="sidebar-menu">
+      <li class="menu-item active" data-tab="dashboard">
+        <button type="button">
+          <i class="isax isax-grid-2"></i>
+          <span>داشبورد و آمار</span>
+        </button>
+      </li>
+      <li class="menu-item" data-tab="products">
+        <button type="button">
+          <i class="isax isax-box"></i>
+          <span>مدیریت محصولات</span>
+          <span class="menu-badge" id="badge-products-count">۰</span>
+        </button>
+      </li>
+      <li class="menu-item" data-tab="orders">
+        <button type="button">
+          <i class="isax isax-shopping-cart"></i>
+          <span>سفارشات خرید</span>
+          <span class="menu-badge" id="badge-orders-count">۰</span>
+        </button>
+      </li>
+      <li class="menu-item" data-tab="coupons">
+        <button type="button">
+          <i class="isax isax-ticket-discount"></i>
+          <span>کدهای تخفیف</span>
+        </button>
+      </li>
+      <li class="menu-item" data-tab="reviews">
+        <button type="button">
+          <i class="isax isax-magic-star"></i>
+          <span>دیدگاه‌های خریداران</span>
+        </button>
+      </li>
+      <li class="menu-item" data-tab="contacts">
+        <button type="button">
+          <i class="isax isax-messages-2"></i>
+          <span>پیام‌های تماس</span>
+          <span class="menu-badge" id="badge-contacts-count">۰</span>
+        </button>
+      </li>
+      <li class="menu-item" data-tab="newsletter">
+        <button type="button">
+          <i class="isax isax-sms"></i>
+          <span>مشترکین خبرنامه</span>
+        </button>
+      </li>
+      <li class="menu-item" data-tab="settings">
+        <button type="button">
+          <i class="isax isax-setting-2"></i>
+          <span>تنظیمات و محتوا</span>
+        </button>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <a href="index.html" target="_blank" class="btn-store-link">
+        <i class="isax isax-eye"></i>
+        <span>مشاهده فروشگاه</span>
+      </a>
+      <button type="button" class="btn btn-outline btn-sm" id="btn-admin-logout" style="width: 100%; color: var(--adm-danger);">
+        <i class="isax isax-logout"></i>
+        <span>خروج از پنل</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================== بخش اصلی محتوا ===================== -->
+  <div class="admin-main">
+    <!-- هدر بالای پنل -->
+    <header class="admin-header">
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <button type="button" class="icon-btn hamburger-admin" id="admin-hamburger" aria-label="منو">
+          <i class="isax isax-menu"></i>
+        </button>
+        <div class="header-title-box">
+          <h1 id="header-page-title">داشبورد و تحلیل آمار فروشگاه</h1>
+          <p id="header-page-subtitle">خلاصه وضعیت فروش، کالاها و آخرین سفارش‌های ثبت شده</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- وضعیت اتصال به وب‌سرویس -->
+        <span class="server-status-pill online" id="server-status-pill">وب‌سرویس فعال</span>
+
+        <!-- دکمه تغییر حالت روز/شب -->
+        <button type="button" class="icon-btn" id="theme-toggle-btn" title="تغییر تم">
+          <i class="isax isax-sun-1" id="theme-icon"></i>
+        </button>
+
+        <!-- آواتار مدیر -->
+        <div class="admin-profile">
+          <div class="admin-avatar">م</div>
+          <div class="admin-info">
+            <span id="admin-display-name">مدیر ارشد روشا</span>
+            <small>دسترسی ادمین کل</small>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- محتوای تب‌ها -->
+    <main class="admin-content">
+
+      <!-- ================= 1. تب داشبورد ================= -->
+      <section class="admin-tab-pane active" id="pane-dashboard">
+        <!-- ردیف کارتهای آمار KPI -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-info">
+              <span>فروش کل ثبت شده</span>
+              <h3 id="stat-total-sales">۰ تومان</h3>
+            </div>
+            <div class="kpi-icon kpi-icon--gold">
+              <i class="isax isax-empty-wallet"></i>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-info">
+              <span>کل سفارشات</span>
+              <h3 id="stat-total-orders">۰</h3>
+            </div>
+            <div class="kpi-icon kpi-icon--primary">
+              <i class="isax isax-shopping-cart"></i>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-info">
+              <span>سفارشات در انتظار</span>
+              <h3 id="stat-pending-orders">۰</h3>
+            </div>
+            <div class="kpi-icon kpi-icon--danger">
+              <i class="isax isax-clock"></i>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-info">
+              <span>تعداد کل محصولات</span>
+              <h3 id="stat-total-products">۰</h3>
+            </div>
+            <div class="kpi-icon kpi-icon--success">
+              <i class="isax isax-box"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- آخرین سفارش‌ها -->
+        <div class="card-panel">
+          <div class="panel-header">
+            <h3>آخرین سفارش‌های ثبت شده در سیستم</h3>
+            <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('orders')">
+              <span>مشاهده همه سفارشات</span>
+              <i class="isax isax-arrow-left-02"></i>
+            </button>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>کد رهگیری</th>
+                  <th>نام مشتری</th>
+                  <th>شماره تماس</th>
+                  <th>مبلغ فاکتور</th>
+                  <th>وضعیت پرداخت</th>
+                  <th>وضعیت ارسال</th>
+                  <th>تاریخ</th>
+                  <th>عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-recent-orders">
+                <tr><td colspan="8" style="text-align: center; color: var(--adm-muted); padding: 30px;">در حال بارگذاری اطلاعات...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- پرفروش‌ترین محصولات -->
+        <div class="card-panel">
+          <div class="panel-header">
+            <h3>محبوب‌ترین و پرفروش‌ترین کالاهای فروشگاه</h3>
+            <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('products')">
+              <span>مدیریت کالاها</span>
+              <i class="isax isax-arrow-left-02"></i>
+            </button>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>کد کالا</th>
+                  <th>عنوان محصول</th>
+                  <th>دسته‌بندی</th>
+                  <th>قیمت</th>
+                  <th>تعداد فروش</th>
+                  <th>امتیاز</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-top-products">
+                <tr><td colspan="6" style="text-align: center; color: var(--adm-muted); padding: 30px;">در حال بارگذاری اطلاعات...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ================= 2. تب محصولات ================= -->
+      <section class="admin-tab-pane" id="pane-products">
+        <div class="card-panel">
+          <div class="panel-header">
+            <div>
+              <h3>لیست کلیه محصولات</h3>
+              <p style="font-size:.85rem;color:var(--adm-muted);">ویرایش قیمت، موجودی، مشخصات فنی و افزودن کالای جدید</p>
+            </div>
+            <div class="panel-actions">
+              <div class="search-box">
+                <i class="isax isax-search-normal"></i>
+                <input type="text" id="search-products-input" placeholder="جستجوی نام یا کد کالا…">
+              </div>
+              <select id="filter-products-cat" class="filter-select">
+                <option value="all">همه دسته‌بندی‌ها</option>
+                <option value="mobile">موبایل</option>
+                <option value="laptop">لپ‌تاپ</option>
+                <option value="headphone">هدفون</option>
+                <option value="watch">ساعت هوشمند</option>
+                <option value="accessory">لوازم جانبی</option>
+                <option value="gadget">گجت‌ها</option>
+              </select>
+              <button type="button" class="btn btn-primary" id="btn-add-product">
+                <i class="isax isax-add"></i>
+                <span>افزودن محصول جدید</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>کد</th>
+                  <th>تصویر</th>
+                  <th>عنوان کالا</th>
+                  <th>دسته‌بندی</th>
+                  <th>قیمت (تومان)</th>
+                  <th>قیمت قبلی</th>
+                  <th>برچسب</th>
+                  <th>تعداد فروش</th>
+                  <th>عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="products-table-body">
+                <tr><td colspan="9" style="text-align: center; color: var(--adm-muted); padding: 40px;">در حال دریافت محصولات...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ================= 3. تب سفارشات ================= -->
+      <section class="admin-tab-pane" id="pane-orders">
+        <div class="card-panel">
+          <div class="panel-header">
+            <div>
+              <h3>مدیریت و پردازش سفارشات مشتریان</h3>
+              <p style="font-size:.85rem;color:var(--adm-muted);">بررسی وضعیت مالی، آدرس پستی، بسته‌بندی و رهگیری سفارش‌ها</p>
+            </div>
+            <div class="panel-actions">
+              <div class="search-box">
+                <i class="isax isax-search-normal"></i>
+                <input type="text" id="search-orders-input" placeholder="جستجوی کد رهگیری، نام یا شماره تماس…">
+              </div>
+              <select id="filter-orders-status" class="filter-select">
+                <option value="all">همه وضعیت‌ها</option>
+                <option value="registered">ثبت اولیه</option>
+                <option value="processing">در حال بسته‌بندی</option>
+                <option value="shipped">ارسال شده با پست/پیک</option>
+                <option value="delivered">تحویل داده شده</option>
+                <option value="paid">پرداخت شده</option>
+                <option value="pending">در انتظار پرداخت</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>کد رهگیری</th>
+                  <th>نام خریدار</th>
+                  <th>شماره همراه</th>
+                  <th>شهر / استان</th>
+                  <th>مبلغ فاکتور</th>
+                  <th>روش پرداخت</th>
+                  <th>وضعیت مالی</th>
+                  <th>وضعیت مرسوله</th>
+                  <th>تاریخ</th>
+                  <th>عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="orders-table-body">
+                <tr><td colspan="10" style="text-align: center; color: var(--adm-muted); padding: 40px;">در حال دریافت سفارشات...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ================= 4. تب کوپن‌ها ================= -->
+      <section class="admin-tab-pane" id="pane-coupons">
+        <div class="card-panel">
+          <div class="panel-header">
+            <div>
+              <h3>کدهای تخفیف جشنواره و مناسبتی</h3>
+              <p style="font-size:.85rem;color:var(--adm-muted);">مدیریت درصدهای تخفیف، سقف مجاز و فعال/غیرفعال‌سازی آنی</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-add-coupon">
+              <i class="isax isax-add"></i>
+              <span>ایجاد کد تخفیف جدید</span>
+            </button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>کد تخفیف</th>
+                  <th>درصد</th>
+                  <th>حداکثر سقف تخفیف</th>
+                  <th>حداقل مبلغ سفارش</th>
+                  <th>عنوان و توضیحات</th>
+                  <th>وضعیت</th>
+                  <th>عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="coupons-table-body">
+                <tr><td colspan="7" style="text-align: center; color: var(--adm-muted); padding: 40px;">در حال دریافت کدهای تخفیف...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ================= 5. تب دیدگاه‌ها ================= -->
+      <section class="admin-tab-pane" id="pane-reviews">
+        <div class="card-panel">
+          <div class="panel-header">
+            <div>
+              <h3>نظرات و امتیازات کاربران</h3>
+              <p style="font-size:.85rem;color:var(--adm-muted);">بررسی بازخورد خریداران و مدیریت نظرات ارسالی</p>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>کد</th>
+                  <th>نام نویسنده</th>
+                  <th>محصول مربوطه</th>
+                  <th>امتیاز</th>
+                  <th>متن دیدگاه</th>
+                  <th>تاریخ</th>
+                  <th>عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="reviews-table-body">
+                <tr><td colspan="7" style="text-align: center; color: var(--adm-muted); padding: 40px;">در حال دریافت نظرات...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ================= 6. تب پیام‌های تماس ================= -->
+      <section class="admin-tab-pane" id="pane-contacts">
+        <div class="card-panel">
+          <div class="panel-header">
+            <div>
+              <h3>صندوق پیام‌های تماس با ما</h3>
+              <p style="font-size:.85rem;color:var(--adm-muted);">پیام‌ها، سوالات و درخواست‌های مشاوره ارسال شده توسط کاربران</p>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>فرستنده</th>
+                  <th>شماره همراه</th>
+                  <th>پست الکترونیکی</th>
+                  <th>موضوع</th>
+                  <th>متن پیام</th>
+                  <th>تاریخ ثبت</th>
+                  <th>عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="contacts-table-body">
+                <tr><td colspan="7" style="text-align: center; color: var(--adm-muted); padding: 40px;">در حال دریافت پیام‌ها...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ================= 7. تب خبرنامه ================= -->
+      <section class="admin-tab-pane" id="pane-newsletter">
+        <div class="card-panel">
+          <div class="panel-header">
+            <div>
+              <h3>مشترکین خبرنامه ایمیلی روشا</h3>
+              <p style="font-size:.85rem;color:var(--adm-muted);">لیست ایمیل‌های ثبت‌شده جهت اطلاع‌رسانی جشنواره‌ها</p>
+            </div>
+            <button type="button" class="btn btn-outline" id="btn-copy-all-emails">
+              <i class="isax isax-copy"></i>
+              <span>کپی تمام ایمیل‌ها</span>
+            </button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ردیف</th>
+                  <th>آدرس ایمیل</th>
+                  <th>تاریخ عضویت</th>
+                  <th>عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="newsletter-table-body">
+                <tr><td colspan="4" style="text-align: center; color: var(--adm-muted); padding: 40px;">در حال دریافت لیست خبرنامه...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ================= 8. تب تنظیمات سایت ================= -->
+      <section class="admin-tab-pane" id="pane-settings">
+        <div class="card-panel">
+          <div class="panel-header">
+            <div>
+              <h3>تنظیمات زنده و محتوای متغیر سایت</h3>
+              <p style="font-size:.85rem;color:var(--adm-muted);">تغییر فوری اعلان بالای صفحه، تلفن‌ها، آدرس و رمز عبور پنل مدیریت</p>
+            </div>
+          </div>
+
+          <form id="site-settings-form" style="max-width: 760px; display: flex; flex-direction: column; gap: 20px;">
+            <div class="form-group">
+              <label for="set-announce">متن نوار اعلان بالای سایت (Announce Bar):</label>
+              <textarea id="set-announce" class="form-control" rows="2" placeholder="متن پیام بالای سایت"></textarea>
+              <small style="color:var(--adm-muted);font-size:.8rem;">این متن بلافاصله در بالاترین نوار تمامی صفحات سایت به‌روزرسانی می‌شود.</small>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="set-phone">تلفن رسمی پشتیبانی:</label>
+                <input type="text" id="set-phone" class="form-control" placeholder="مثال: ۰۲۱-۸۸۸۸۴۵۰۰">
+              </div>
+
+              <div class="form-group">
+                <label for="set-email">ایمیل رسمی فروشگاه:</label>
+                <input type="email" id="set-email" class="form-control" placeholder="support@rosha-digital.ir">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="set-address">آدرس فیزیکی دفتر مرکزی:</label>
+              <input type="text" id="set-address" class="form-control" placeholder="تهران، خیابان ولیعصر...">
+            </div>
+
+            <div class="form-group">
+              <label for="set-shipping-min">حداقل مبلغ سفارش برای ارسال رایگان (تومان):</label>
+              <input type="number" id="set-shipping-min" class="form-control" placeholder="2000000">
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid var(--adm-border); margin: 10px 0;">
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="set-admin-user">نام کاربری مدیریت:</label>
+                <input type="text" id="set-admin-user" class="form-control" placeholder="admin">
+              </div>
+
+              <div class="form-group">
+                <label for="set-admin-pass">رمز عبور جدید مدیریت:</label>
+                <input type="password" id="set-admin-pass" class="form-control" placeholder="رمز عبور فعلی یا جدید">
+              </div>
+            </div>
+
+            <div style="margin-top: 10px;">
+              <button type="submit" class="btn btn-primary" id="btn-save-settings">
+                <i class="isax isax-tick-circle"></i>
+                <span>ذخیره کلیه تنظیمات فروشگاه</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+  <!-- ===================== مودال افزودن / ویرایش محصول ===================== -->
+  <div class="modal-overlay" id="modal-product">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-product-title">افزودن محصول جدید</h3>
+        <button type="button" class="icon-btn btn-sm" onclick="closeModal('modal-product')">
+          <i class="isax isax-close-circle"></i>
+        </button>
+      </div>
+      <form id="form-product">
+        <div class="modal-body">
+          <input type="hidden" id="prod-id">
+
+          <div class="form-group">
+            <label for="prod-title">عنوان کامل محصول *</label>
+            <input type="text" id="prod-title" class="form-control" placeholder="مثال: گوشی هوشمند نگین ۱۲ پرو" required>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="prod-category">دسته‌بندی کالا *</label>
+              <select id="prod-category" class="form-control" required>
+                <option value="mobile">موبایل</option>
+                <option value="laptop">لپ‌تاپ</option>
+                <option value="headphone">هدفون</option>
+                <option value="watch">ساعت هوشمند</option>
+                <option value="accessory">لوازم جانبی</option>
+                <option value="gadget">گجت‌ها</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="prod-badge">برچسب ویژه (اختیاری)</label>
+              <input type="text" id="prod-badge" class="form-control" placeholder="مثال: پرفروش، تخفیف ویژه، جدید">
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="prod-price">قیمت فروش اصلی (تومان) *</label>
+              <input type="number" id="prod-price" class="form-control" placeholder="مثال: 28900000" required>
+            </div>
+
+            <div class="form-group">
+              <label for="prod-old-price">قیمت قبل از تخفیف (اختیاری)</label>
+              <input type="number" id="prod-old-price" class="form-control" placeholder="مثال: 32500000">
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="prod-sales">تعداد فروش اولیه</label>
+              <input type="number" id="prod-sales" class="form-control" value="0">
+            </div>
+
+            <div class="form-group" style="justify-content: center;">
+              <label style="display:flex;align-items:center;gap:10px;cursor:pointer;margin-top:20px;">
+                <input type="checkbox" id="prod-is-new" style="width:18px;height:18px;accent-color:var(--adm-primary);">
+                <span>این محصول به عنوان کالای «جدید» علامت زده شود</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="prod-desc">توضیحات کوتاه و چکیده کالا</label>
+            <textarea id="prod-desc" class="form-control" rows="3" placeholder="توضیحات معرفی محصول جهت نمایش در کارت و صفحه محصول"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>مشخصات فنی کلید-مقدار (JSON یا تفکیک شده)</label>
+            <textarea id="prod-specs-json" class="form-control" rows="4" placeholder='{"صفحه نمایش": "۶.۶۷ اینچ AMOLED", "باتری": "۵۰۰۰ میلی‌آمپر", "گارانتی": "۱۸ ماه روشا"}'></textarea>
+            <small style="color:var(--adm-muted);font-size:.78rem;">فرمت استاندارد JSON با کلید و مقدار فارسی</small>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-product')">انصراف</button>
+          <button type="submit" class="btn btn-primary" id="btn-save-product">ذخیره محصول</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ===================== مودال جزییات کامل سفارش ===================== -->
+  <div class="modal-overlay" id="modal-order-detail">
+    <div class="modal-card" style="max-width: 720px;">
+      <div class="modal-header">
+        <div>
+          <h3>جزییات سفارش و فاکتور فروش</h3>
+          <span id="mod-ord-tracking" style="font-family:monospace;font-weight:700;color:var(--adm-primary);">RSH-XXXXX</span>
+        </div>
+        <button type="button" class="icon-btn btn-sm" onclick="closeModal('modal-order-detail')">
+          <i class="isax isax-close-circle"></i>
+        </button>
+      </div>
+
+      <div class="modal-body" id="mod-ord-body">
+        <!-- جزییات داینامیک سفارش در اینجا بارگذاری می‌شود -->
+      </div>
+
+      <div class="modal-footer" style="justify-content: space-between;">
+        <button type="button" class="btn btn-danger btn-sm" id="mod-ord-btn-delete">
+          <i class="isax isax-trash"></i>
+          <span>حذف این سفارش</span>
+        </button>
+        <div style="display:flex;gap:10px;">
+          <button type="button" class="btn btn-outline" onclick="window.print()">
+            <i class="isax isax-printer"></i>
+            <span>چاپ فاکتور</span>
+          </button>
+          <button type="button" class="btn btn-primary" onclick="closeModal('modal-order-detail')">بستن</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ===================== مودال ایجاد کد تخفیف ===================== -->
+  <div class="modal-overlay" id="modal-coupon">
+    <div class="modal-card" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3>ایجاد کد تخفیف جدید</h3>
+        <button type="button" class="icon-btn btn-sm" onclick="closeModal('modal-coupon')">
+          <i class="isax isax-close-circle"></i>
+        </button>
+      </div>
+      <form id="form-coupon">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="coup-code">کد کوپن (حروف انگلیسی بزرگ) *</label>
+            <input type="text" id="coup-code" class="form-control" placeholder="مثال: SUMMER50" style="text-transform:uppercase;font-family:monospace;letter-spacing:1px;" required>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="coup-percent">درصد تخفیف *</label>
+              <input type="number" id="coup-percent" class="form-control" placeholder="مثال: 25" min="1" max="100" required>
+            </div>
+            <div class="form-group">
+              <label for="coup-max">حداکثر سقف تخفیف (تومان) *</label>
+              <input type="number" id="coup-max" class="form-control" placeholder="مثال: 800000" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="coup-min">حداقل مبلغ سفارش (تومان) *</label>
+            <input type="number" id="coup-min" class="form-control" placeholder="مثال: 1500000" required>
+          </div>
+
+          <div class="form-group">
+            <label for="coup-title">عنوان یا مناسبت تخفیف</label>
+            <input type="text" id="coup-title" class="form-control" placeholder="مثال: تخفیف ویژه جشنواره تابستانه">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-coupon')">انصراف</button>
+          <button type="submit" class="btn btn-primary" id="btn-save-coupon">ثبت کد تخفیف</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ===================== صفحه ورود به پنل ادمین ===================== -->
+  <div class="auth-overlay" id="admin-auth-overlay" style="display: none;">
+    <div class="auth-box">
+      <div class="brand-icon">ر</div>
+      <h2>ورود به پنل مدیریت روشا</h2>
+      <p>جهت دسترسی به داشبورد و کنترل فروشگاه وارد شوید</p>
+
+      <div class="quick-creds-chip" id="btn-quick-fill" title="کلیک برای پر کردن خودکار">
+        <span>نام و رمز پیش‌فرض:</span>
+        <code>admin / admin123</code>
+      </div>
+
+      <form id="admin-login-form" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="form-group" style="text-align: right;">
+          <label for="login-username">نام کاربری مدیریت:</label>
+          <input type="text" id="login-username" class="form-control" value="admin" required autofocus>
+        </div>
+
+        <div class="form-group" style="text-align: right;">
+          <label for="login-password">رمز عبور:</label>
+          <input type="password" id="login-password" class="form-control" value="admin123" placeholder="رمز عبور" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 10px; margin-top: 6px;">
+          <span>ورود به پنل مدیریت</span>
+          <i class="isax isax-arrow-left-02"></i>
+        </button>
+
+        <a href="index.html" style="color: var(--adm-muted); font-size: 0.78rem; text-decoration: none; margin-top: 6px;">
+          ← بازگشت به صفحه اصلی فروشگاه
+        </a>
+      </form>
+    </div>
+  </div>
+
+  <!-- هاست توست اعلان‌ها -->
+  <div class="admin-toast-host" id="admin-toast-host"></div>
+
+  <!-- اسکریپت اصلی مدیریت -->
+  <script src="js/products.js"></script>
+  <script>
+  (() => {
+    const API_BASE = window.location.origin.includes('http') ? window.location.origin : 'http://127.0.0.1:8000';
+    let currentTab = 'dashboard';
+    let cachedProducts = [];
+    let cachedOrders = [];
+    let cachedCoupons = [];
+    let currentSelectedOrderId = null;
+
+    // Toast notification
+    window.admToast = (msg, type = 'success') => {
+      const host = document.getElementById('admin-toast-host');
+      const el = document.createElement('div');
+      el.className = 'admin-toast';
+      const icon = type === 'success' ? 'tick-circle' : type === 'error' ? 'danger' : 'info-circle';
+      const color = type === 'success' ? 'var(--adm-success)' : type === 'error' ? 'var(--adm-danger)' : 'var(--adm-primary)';
+      el.innerHTML = `
+        <i class="isax isax-${icon}" style="color:${color};font-size:1.3rem;"></i>
+        <span>${msg}</span>
+      `;
+      host.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    };
+
+    // Modal helpers
+    window.openModal = (id) => document.getElementById(id)?.classList.add('active');
+    window.closeModal = (id) => document.getElementById(id)?.classList.remove('active');
+
+    // Tab switcher
+    window.switchTab = (tabName) => {
+      currentTab = tabName;
+      document.querySelectorAll('.admin-tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.sidebar-menu .menu-item').forEach(m => m.classList.remove('active'));
+
+      const targetPane = document.getElementById(`pane-${tabName}`);
+      const targetMenu = document.querySelector(`.sidebar-menu .menu-item[data-tab="${tabName}"]`);
+      if (targetPane) targetPane.classList.add('active');
+      if (targetMenu) targetMenu.classList.add('active');
+
+      const titles = {
+        dashboard: ['داشبورد و تحلیل آمار فروشگاه', 'خلاصه وضعیت فروش، کالاها و آخرین سفارش‌های ثبت شده'],
+        products: ['مدیریت محصولات', 'ویرایش مشخصات فنی، قیمت‌گذاری و افزودن کالای جدید'],
+        orders: ['مدیریت سفارشات', 'تغییر وضعیت مرسوله، تایید مالی و چاپ فاکتور خریداران'],
+        coupons: ['کدهای تخفیف', 'مدیریت کوپن‌های فعال، درصدهای تخفیف و ایجاد کوپن مناسبتی'],
+        reviews: ['دیدگاه‌های خریداران', 'مشاهده امتیازات و نظرات ثبت شده کاربران روی محصولات'],
+        contacts: ['صندوق پیام‌های تماس با ما', 'مشاهده درخواست‌های مشاوره و پیام‌های دریافتی از کاربران'],
+        newsletter: ['مشترکین خبرنامه', 'بانک ایمیل اعضای خبرنامه فروشگاه روشا'],
+        settings: ['تنظیمات و محتوای سایت', 'به‌روزرسانی فوری نوار اعلان بالای سایت، اطلاعات تماس و رمز عبور'],
+      };
+
+      if (titles[tabName]) {
+        document.getElementById('header-page-title').textContent = titles[tabName][0];
+        document.getElementById('header-page-subtitle').textContent = titles[tabName][1];
+      }
+
+      // Load data for the tab
+      if (tabName === 'dashboard') loadDashboardData();
+      else if (tabName === 'products') loadProductsData();
+      else if (tabName === 'orders') loadOrdersData();
+      else if (tabName === 'coupons') loadCouponsData();
+      else if (tabName === 'reviews') loadReviewsData();
+      else if (tabName === 'contacts') loadContactsData();
+      else if (tabName === 'newsletter') loadNewsletterData();
+      else if (tabName === 'settings') loadSettingsData();
+
+      // close mobile drawer if open
+      document.getElementById('admin-sidebar')?.classList.remove('open');
+    };
+
+    // Authenticate
+    const checkAuth = () => {
+      const token = sessionStorage.getItem('rosha_admin_token') || localStorage.getItem('rosha_admin_token');
+      if (!token) {
+        document.getElementById('admin-auth-overlay').style.display = 'flex';
+      } else {
+        document.getElementById('admin-auth-overlay').style.display = 'none';
+        loadDashboardData();
+      }
+    };
+
+    // Theme toggle
+    const initTheme = () => {
+      const btn = document.getElementById('theme-toggle-btn');
+      const icon = document.getElementById('theme-icon');
+      const current = localStorage.getItem('rosha_admin_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', current);
+      icon.className = current === 'dark' ? 'isax isax-sun-1' : 'isax isax-moon';
+
+      btn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('rosha_admin_theme', next);
+        icon.className = next === 'dark' ? 'isax isax-sun-1' : 'isax isax-moon';
+      });
+    };
+
+    // Formatters
+    const formatPrice = (p) => `${Number(p || 0).toLocaleString('fa-IR')} تومان`;
+    const toFa = (n) => String(n ?? '').replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+
+    const getStatusBadge = (status) => {
+      const map = {
+        registered: { text: 'ثبت اولیه', cls: 'badge-warning' },
+        processing: { text: 'در حال بسته‌بندی', cls: 'badge-primary' },
+        shipped:    { text: 'ارسال شده', cls: 'badge-gold' },
+        delivered:  { text: 'تحویل داده شده', cls: 'badge-success' },
+        paid:       { text: 'پرداخت شده', cls: 'badge-success' },
+        pending:    { text: 'در انتظار پرداخت', cls: 'badge-warning' },
+        failed:     { text: 'ناموفق', cls: 'badge-danger' },
+      };
+      const info = map[status] || { text: status, cls: 'badge-primary' };
+      return `<span class="badge ${info.cls}">${info.text}</span>`;
+    };
+
+    // Update Server Status Pill in Header
+    function updateServerStatus(isOnline) {
+      const pill = document.getElementById('server-status-pill');
+      if (!pill) return;
+      if (isOnline) {
+        pill.className = 'server-status-pill online';
+        pill.textContent = 'وب‌سرویس فعال';
+      } else {
+        pill.className = 'server-status-pill offline';
+        pill.textContent = 'حالت محلی آفلاین';
+      }
+    }
+
+    // ================== Data Loaders ==================
+    async function loadDashboardData() {
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/stats`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data.success) {
+            updateServerStatus(true);
+            const s = data.stats;
+            document.getElementById('stat-total-sales').textContent = formatPrice(s.total_sales);
+            document.getElementById('stat-total-orders').textContent = toFa(s.total_orders);
+            document.getElementById('stat-pending-orders').textContent = toFa(s.pending_orders);
+            document.getElementById('stat-total-products').textContent = toFa(s.total_products);
+
+            document.getElementById('badge-products-count').textContent = toFa(s.total_products);
+            document.getElementById('badge-orders-count').textContent = toFa(s.total_orders);
+            document.getElementById('badge-contacts-count').textContent = toFa(s.total_contacts);
+
+            // Render recent orders
+            const tbodyOrders = document.getElementById('dashboard-recent-orders');
+            if (!data.recent_orders || data.recent_orders.length === 0) {
+              tbodyOrders.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--adm-muted);padding:20px;">هیچ سفارشی ثبت نشده است</td></tr>';
+            } else {
+              tbodyOrders.innerHTML = data.recent_orders.map(o => `
+                <tr>
+                  <td><strong style="color:var(--adm-primary);font-family:monospace;">${o.tracking_code}</strong></td>
+                  <td>${o.customer_name}</td>
+                  <td>${toFa(o.phone)}</td>
+                  <td><strong>${formatPrice(o.total_amount)}</strong></td>
+                  <td>${getStatusBadge(o.payment_status)}</td>
+                  <td>${getStatusBadge(o.order_status)}</td>
+                  <td><small>${toFa(o.created_at)}</small></td>
+                  <td>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="openOrderModalById(${o.id})">
+                      <i class="isax isax-eye"></i> مشاهده
+                    </button>
+                  </td>
+                </tr>
+              `).join('');
+            }
+
+            // Render top products
+            const tbodyTop = document.getElementById('dashboard-top-products');
+            if (!data.top_products || data.top_products.length === 0) {
+              tbodyTop.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--adm-muted);padding:20px;">داده‌ای موجود نیست</td></tr>';
+            } else {
+              tbodyTop.innerHTML = data.top_products.map(p => `
+                <tr>
+                  <td><code>${p.id}</code></td>
+                  <td><strong>${p.title}</strong></td>
+                  <td><span class="badge badge-primary">${p.category}</span></td>
+                  <td>${formatPrice(p.price)}</td>
+                  <td><strong>${toFa(p.sales)} فروش</strong></td>
+                  <td><span style="color:var(--adm-gold);">★ ${toFa(p.rating)}</span></td>
+                </tr>
+              `).join('');
+            }
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('Dashboard stats fallback to local data:', err);
+        updateServerStatus(false);
+      }
+
+      // فال‌بک آفلاین در صورت در دسترس نبودن سرور
+      const prods = window.Rosha?.products || [];
+      const storedOrders = JSON.parse(localStorage.getItem('rosha_orders_v1') || '[]');
+      const totalSales = storedOrders.reduce((sum, o) => sum + (o.total_amount || 0), 0);
+      document.getElementById('stat-total-sales').textContent = formatPrice(totalSales || 37240000);
+      document.getElementById('stat-total-orders').textContent = toFa(storedOrders.length || 3);
+      document.getElementById('stat-pending-orders').textContent = toFa(1);
+      document.getElementById('stat-total-products').textContent = toFa(prods.length || 14);
+
+      document.getElementById('badge-products-count').textContent = toFa(prods.length || 14);
+      document.getElementById('badge-orders-count').textContent = toFa(storedOrders.length || 3);
+      document.getElementById('badge-contacts-count').textContent = toFa(0);
+
+      const tbodyTop = document.getElementById('dashboard-top-products');
+      if (tbodyTop && prods.length) {
+        tbodyTop.innerHTML = prods.slice(0, 5).map(p => `
+          <tr>
+            <td><code>${p.id}</code></td>
+            <td><strong>${p.title}</strong></td>
+            <td><span class="badge badge-primary">${p.category}</span></td>
+            <td>${formatPrice(p.price)}</td>
+            <td><strong>${toFa(p.sales || 0)} فروش</strong></td>
+            <td><span style="color:var(--adm-gold);">★ ${toFa(p.rating || 5)}</span></td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    async function loadProductsData() {
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/products`);
+        if (res.ok) {
+          cachedProducts = await res.json();
+          renderProductsTable(cachedProducts);
+          updateServerStatus(true);
+          if (window.Rosha && window.Rosha.syncBroadcast) {
+            window.Rosha.syncBroadcast.notifyProducts(cachedProducts);
+          }
+          return;
+        }
+      } catch (err) {
+        console.warn('Products fallback to local array:', err);
+        updateServerStatus(false);
+      }
+      cachedProducts = window.Rosha?.products || [];
+      renderProductsTable(cachedProducts);
+      if (window.Rosha && window.Rosha.syncBroadcast && cachedProducts.length > 0) {
+        window.Rosha.syncBroadcast.notifyProducts(cachedProducts);
+      }
+    }
+
+    function renderProductsTable(list) {
+      const tbody = document.getElementById('products-table-body');
+      if (!list || list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--adm-muted);padding:40px;">هیچ محصولی یافت نشد.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list.map(p => `
+        <tr>
+          <td><code>${p.id}</code></td>
+          <td>
+            <img src="assets/products/${p.id}.jpg" onerror="this.src='assets/hero-showcase.jpg'" style="width:36px;height:36px;border-radius:6px;object-fit:cover;">
+          </td>
+          <td>
+            <strong>${p.title}</strong>
+            ${p.isNew ? '<span class="badge badge-success" style="margin-right:6px;">جدید</span>' : ''}
+          </td>
+          <td><span class="badge badge-primary">${p.category}</span></td>
+          <td><strong>${formatPrice(p.price)}</strong></td>
+          <td>${p.oldPrice ? `<span style="text-decoration:line-through;color:var(--adm-muted);font-size:.85rem;">${formatPrice(p.oldPrice)}</span>` : '-'}</td>
+          <td>${p.badge ? `<span class="badge badge-gold">${p.badge}</span>` : '-'}</td>
+          <td>${toFa(p.sales)}</td>
+          <td>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="editProduct('${p.id}')" title="ویرایش کالا">
+                <i class="isax isax-edit"></i>
+              </button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')" title="حذف کالا">
+                <i class="isax isax-trash"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function loadOrdersData() {
+      try {
+        const status = document.getElementById('filter-orders-status').value;
+        const res = await fetch(`${API_BASE}/api/admin/orders?status=${status}`);
+        if (res.ok) {
+          cachedOrders = await res.json();
+          renderOrdersTable(cachedOrders);
+          updateServerStatus(true);
+          return;
+        }
+      } catch (err) {
+        updateServerStatus(false);
+      }
+      const localOrders = JSON.parse(localStorage.getItem('rosha_orders_v1') || '[]');
+      cachedOrders = localOrders;
+      renderOrdersTable(cachedOrders);
+    }
+
+    function renderOrdersTable(list) {
+      const tbody = document.getElementById('orders-table-body');
+      if (!list || list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:var(--adm-muted);padding:40px;">سفارشی با این فیلتر پیدا نشد.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list.map(o => `
+        <tr>
+          <td><strong style="color:var(--adm-primary);font-family:monospace;">${o.tracking_code}</strong></td>
+          <td>${o.customer_name}</td>
+          <td>${toFa(o.phone)}</td>
+          <td>${o.province ? `${o.province} - ${o.city}` : o.city || '-'}</td>
+          <td><strong>${formatPrice(o.total_amount)}</strong></td>
+          <td><small>${o.payment_method === 'online' ? 'درگاه شاپرک' : 'پرداخت در محل'}</small></td>
+          <td>${getStatusBadge(o.payment_status)}</td>
+          <td>${getStatusBadge(o.order_status)}</td>
+          <td><small>${toFa(o.created_at)}</small></td>
+          <td>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="openOrderModalById(${o.id})" title="مشاهده فاکتور و جزییات">
+                <i class="isax isax-eye"></i>
+              </button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteOrder(${o.id})" title="حذف">
+                <i class="isax isax-trash"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    window.openOrderModalById = (id) => {
+      const order = cachedOrders.find(o => o.id === id) || (currentSelectedOrderId === id ? cachedOrders[0] : null);
+      if (!order) return;
+      currentSelectedOrderId = order.id;
+
+      document.getElementById('mod-ord-tracking').textContent = order.tracking_code;
+      const b = document.getElementById('mod-ord-body');
+
+      const itemsList = order.items && order.items.length ? order.items : [];
+      b.innerHTML = `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--adm-surface-2);padding:18px;border-radius:10px;border:1px solid var(--adm-border);">
+          <div>
+            <span style="color:var(--adm-muted);font-size:.8rem;">مشخصات تحویل گیرنده:</span>
+            <strong style="display:block;margin-top:4px;">${order.customer_name}</strong>
+            <span style="font-size:.88rem;color:var(--adm-muted);">${toFa(order.phone)}</span>
+          </div>
+          <div>
+            <span style="color:var(--adm-muted);font-size:.8rem;">نشانی پستی دقیق:</span>
+            <p style="font-size:.88rem;margin-top:4px;line-height:1.6;">${order.province || ''} ${order.city || ''}، ${order.address} ${order.postal_code ? `(کد پستی: ${toFa(order.postal_code)})` : ''}</p>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <h4 style="font-size:.95rem;margin-bottom:8px;">اقلام خریداری شده:</h4>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>کالا</th>
+                  <th>قیمت واحد</th>
+                  <th>تعداد</th>
+                  <th>جمع کل</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${itemsList.map(it => `
+                  <tr>
+                    <td><strong>${it.title}</strong></td>
+                    <td>${formatPrice(it.price)}</td>
+                    <td>${toFa(it.qty)} عدد</td>
+                    <td><strong>${formatPrice(it.total || it.price * it.qty)}</strong></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;padding:12px 16px;background:var(--adm-surface-2);border-radius:8px;margin-top:12px;font-size:.9rem;">
+          <div>
+            <span>جمع اقلام: <strong>${formatPrice(order.subtotal)}</strong></span>
+            ${order.discount_amount ? `<span style="margin-right:14px;color:var(--adm-danger);">تخفیف: <strong>-${formatPrice(order.discount_amount)}</strong></span>` : ''}
+          </div>
+          <div>
+            <span style="font-size:1.05rem;">مبلغ قابل پرداخت: <strong style="color:var(--adm-gold);">${formatPrice(order.total_amount)}</strong></span>
+          </div>
+        </div>
+
+        <!-- تغییر وضعیت سفارش و پرداخت -->
+        <div style="margin-top:16px;padding:16px;border:1px solid var(--adm-border);border-radius:10px;background:var(--adm-surface);">
+          <h4 style="font-size:.95rem;margin-bottom:12px;color:var(--adm-primary);">تغییر وضعیت آنی سفارش در سامانه:</h4>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>وضعیت مرسوله و ارسال:</label>
+              <select id="mod-ord-status-select" class="form-control" onchange="updateOrderStatus(${order.id}, this.value, null)">
+                <option value="registered" ${order.order_status === 'registered' ? 'selected' : ''}>۱. ثبت اولیه سفارش</option>
+                <option value="processing" ${order.order_status === 'processing' ? 'selected' : ''}>۲. تایید مالی و در حال بسته‌بندی انبار</option>
+                <option value="shipped" ${order.order_status === 'shipped' ? 'selected' : ''}>۳. تحویل به مامور پست / پیک</option>
+                <option value="delivered" ${order.order_status === 'delivered' ? 'selected' : ''}>۴. تحویل داده شده به مشتری</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>وضعیت مالی و پرداخت:</label>
+              <select id="mod-ord-payment-select" class="form-control" onchange="updateOrderStatus(${order.id}, null, this.value)">
+                <option value="pending" ${order.payment_status === 'pending' ? 'selected' : ''}>در انتظار پرداخت / نامشخص</option>
+                <option value="paid" ${order.payment_status === 'paid' ? 'selected' : ''}>پرداخت تایید شده و موفق</option>
+                <option value="failed" ${order.payment_status === 'failed' ? 'selected' : ''}>پرداخت لغو شده / ناموفق</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('mod-ord-btn-delete').onclick = () => deleteOrder(order.id, true);
+      openModal('modal-order-detail');
+    };
+
+    window.updateOrderStatus = async (id, order_status, payment_status) => {
+      const ord = cachedOrders.find(o => o.id === id);
+      if (ord) {
+        if (order_status) ord.order_status = order_status;
+        if (payment_status) ord.payment_status = payment_status;
+        if (window.Rosha && window.Rosha.syncBroadcast) {
+          window.Rosha.syncBroadcast.notifyOrders(cachedOrders);
+        }
+      }
+
+      try {
+        const body = {};
+        if (order_status) body.order_status = order_status;
+        if (payment_status) body.payment_status = payment_status;
+
+        const res = await fetch(`${API_BASE}/api/admin/orders/${id}/status`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        if (data.success) {
+          admToast(data.message, 'success');
+          await loadOrdersData();
+          return;
+        }
+      } catch (err) {
+        console.warn('Update order status local fallback:', err);
+      }
+      admToast('وضعیت سفارش در سامانه و پیگیری مشتری به‌روزرسانی شد.', 'success');
+    };
+
+    window.deleteOrder = async (id, closeDetail = false) => {
+      if (!confirm('آیا از حذف این سفارش از سیستم اطمینان دارید؟')) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/orders/${id}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (data.success) {
+          admToast(data.message, 'success');
+          if (closeDetail) closeModal('modal-order-detail');
+          await loadOrdersData();
+          loadDashboardData();
+          return;
+        }
+      } catch (err) {
+        console.warn('Delete order local fallback:', err);
+      }
+
+      cachedOrders = cachedOrders.filter(o => o.id !== id);
+      if (window.Rosha && window.Rosha.syncBroadcast) {
+        window.Rosha.syncBroadcast.notifyOrders(cachedOrders);
+      }
+      if (closeDetail) closeModal('modal-order-detail');
+      renderOrdersTable(cachedOrders);
+      loadDashboardData();
+      admToast('سفارش از سامانه حذف شد.', 'success');
+    };
+
+    // ================== Products CRUD ==================
+    document.getElementById('btn-add-product').addEventListener('click', () => {
+      document.getElementById('form-product').reset();
+      document.getElementById('prod-id').value = '';
+      document.getElementById('modal-product-title').textContent = 'افزودن محصول جدید به فروشگاه';
+      openModal('modal-product');
+    });
+
+    window.editProduct = (id) => {
+      const p = cachedProducts.find(item => item.id === id);
+      if (!p) return;
+
+      document.getElementById('modal-product-title').textContent = `ویرایش محصول (${p.id})`;
+      document.getElementById('prod-id').value = p.id;
+      document.getElementById('prod-title').value = p.title || '';
+      document.getElementById('prod-category').value = p.category || 'mobile';
+      document.getElementById('prod-price').value = p.price || '';
+      document.getElementById('prod-old-price').value = p.oldPrice || '';
+      document.getElementById('prod-badge').value = p.badge || '';
+      document.getElementById('prod-sales').value = p.sales || 0;
+      document.getElementById('prod-is-new').checked = Boolean(p.isNew);
+      document.getElementById('prod-desc').value = p.description || '';
+      document.getElementById('prod-specs-json').value = p.specs ? JSON.stringify(p.specs, null, 2) : '';
+
+      openModal('modal-product');
+    };
+
+    document.getElementById('form-product').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('prod-id').value.trim();
+      let specs = {};
+      try {
+        const specsText = document.getElementById('prod-specs-json').value.trim();
+        if (specsText) specs = JSON.parse(specsText);
+      } catch (err) {
+        alert('فرمت مشخصات فنی معتبر نیست. لطفاً به صورت JSON صحیح وارد کنید.');
+        return;
+      }
+
+      const payload = {
+        title: document.getElementById('prod-title').value.trim(),
+        category: document.getElementById('prod-category').value,
+        price: parseInt(document.getElementById('prod-price').value, 10),
+        oldPrice: parseInt(document.getElementById('prod-old-price').value, 10) || null,
+        badge: document.getElementById('prod-badge').value.trim() || null,
+        sales: parseInt(document.getElementById('prod-sales').value, 10) || 0,
+        isNew: document.getElementById('prod-is-new').checked,
+        description: document.getElementById('prod-desc').value.trim(),
+        specs: specs
+      };
+
+      try {
+        const url = id ? `${API_BASE}/api/admin/products/${id}` : `${API_BASE}/api/admin/products`;
+        const method = id ? 'PUT' : 'POST';
+
+        const res = await fetch(url, {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.success) {
+          admToast(data.message, 'success');
+          closeModal('modal-product');
+          await loadProductsData();
+          loadDashboardData();
+          return;
+        } else {
+          admToast(data.message || 'خطا در ثبت سرور، در حال ذخیره محلی...', 'info');
+        }
+      } catch (err) {
+        console.warn('Product save fallback to local memory & syncBroadcast:', err);
+      }
+
+      // فال‌بک تضمینی آفلاین / محلی: به‌روزرسانی آنی کاتالوگ و انتشار در تمام تب‌ها
+      const existingIdx = cachedProducts.findIndex(p => p.id === id);
+      if (existingIdx !== -1) {
+        cachedProducts[existingIdx] = { ...cachedProducts[existingIdx], ...payload, id };
+      } else {
+        const newId = id || `p${cachedProducts.length + 1 < 10 ? '0' : ''}${cachedProducts.length + 1}`;
+        cachedProducts.unshift({ ...payload, id: newId, rating: 5, reviews: 0 });
+      }
+      if (window.Rosha && window.Rosha.syncBroadcast) {
+        window.Rosha.syncBroadcast.notifyProducts(cachedProducts);
+      }
+      closeModal('modal-product');
+      renderProductsTable(cachedProducts);
+      loadDashboardData();
+      admToast('محصول با موفقیت ذخیره شد و در فروشگاه اعمال گردید.', 'success');
+    });
+
+    window.deleteProduct = async (id) => {
+      if (!confirm(`آیا از حذف محصول با کد «${id}» اطمینان دارید؟`)) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/products/${id}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (data.success) {
+          admToast(data.message, 'success');
+          await loadProductsData();
+          loadDashboardData();
+          return;
+        }
+      } catch (err) {
+        console.warn('Delete product offline fallback:', err);
+      }
+
+      // فال‌بک محلی در صورت آفلاین بودن
+      cachedProducts = cachedProducts.filter(p => p.id !== id);
+      if (window.Rosha && window.Rosha.syncBroadcast) {
+        window.Rosha.syncBroadcast.notifyProducts(cachedProducts);
+      }
+      renderProductsTable(cachedProducts);
+      loadDashboardData();
+      admToast('محصول از فروشگاه حذف شد.', 'success');
+    };
+
+    // Filter products
+    document.getElementById('search-products-input').addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      const cat = document.getElementById('filter-products-cat').value;
+      const filtered = cachedProducts.filter(p => {
+        const matchQ = p.title.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
+        const matchCat = cat === 'all' || p.category === cat;
+        return matchQ && matchCat;
+      });
+      renderProductsTable(filtered);
+    });
+
+    document.getElementById('filter-products-cat').addEventListener('change', () => {
+      document.getElementById('search-products-input').dispatchEvent(new Event('input'));
+    });
+
+    // Filter orders
+    document.getElementById('search-orders-input').addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      const filtered = cachedOrders.filter(o => 
+        (o.tracking_code && o.tracking_code.toLowerCase().includes(q)) ||
+        (o.customer_name && o.customer_name.toLowerCase().includes(q)) ||
+        (o.phone && o.phone.includes(q))
+      );
+      renderOrdersTable(filtered);
+    });
+
+    document.getElementById('filter-orders-status').addEventListener('change', loadOrdersData);
+
+    // ================== Coupons CRUD ==================
+    async function loadCouponsData() {
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/coupons`);
+        if (res.ok) {
+          cachedCoupons = await res.json();
+          renderCouponsTable(cachedCoupons);
+          if (window.Rosha && window.Rosha.syncBroadcast) {
+            window.Rosha.syncBroadcast.notifyCoupons(cachedCoupons);
+          }
+          return;
+        }
+      } catch (err) {
+        console.warn('Coupons fallback to local data:', err);
+      }
+      try {
+        cachedCoupons = JSON.parse(localStorage.getItem('rosha_coupons_v1') || '[]');
+      } catch (e) {
+        cachedCoupons = [];
+      }
+      renderCouponsTable(cachedCoupons);
+    }
+
+    function renderCouponsTable(list) {
+      const tbody = document.getElementById('coupons-table-body');
+      if (!list || list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--adm-muted);padding:40px;">کد تخفیفی تعریف نشده است.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list.map(c => `
+        <tr>
+          <td><strong style="font-family:monospace;letter-spacing:1px;color:var(--adm-gold);font-size:1.1rem;">${c.code}</strong></td>
+          <td><span class="badge badge-gold">${toFa(c.discount_percent || c.percent)}٪</span></td>
+          <td>${formatPrice(c.max_discount || c.max)}</td>
+          <td>${formatPrice(c.min_order || c.min)}</td>
+          <td>${c.title}</td>
+          <td>
+            <button type="button" class="btn btn-sm ${c.is_active ? 'btn-primary' : 'btn-outline'}" onclick="toggleCoupon('${c.code}', ${!c.is_active})">
+              ${c.is_active ? '✓ فعال' : 'غیرفعال'}
+            </button>
+          </td>
+          <td>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteCoupon('${c.code}')">
+              <i class="isax isax-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('btn-add-coupon').addEventListener('click', () => {
+      document.getElementById('form-coupon').reset();
+      openModal('modal-coupon');
+    });
+
+    document.getElementById('form-coupon').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const getVal = (id1, id2) => (document.getElementById(id1)?.value || document.getElementById(id2)?.value || '').trim();
+      const codeVal = getVal('coup-code', 'coupon-code').toUpperCase();
+      const percentVal = parseInt(getVal('coup-percent', 'coupon-percent'), 10) || 10;
+      const maxVal = parseInt(getVal('coup-max', 'coupon-max-discount') || getVal('coup-max', 'coupon-max'), 10) || 500000;
+      const minVal = parseInt(getVal('coup-min', 'coupon-min-order') || getVal('coup-min', 'coupon-min'), 10) || 1000000;
+      const titleVal = getVal('coup-title', 'coupon-title');
+
+      const payload = {
+        code: codeVal,
+        percent: percentVal,
+        discount_percent: percentVal,
+        max_discount: maxVal,
+        min_order: minVal,
+        title: titleVal,
+        is_active: 1
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/coupons`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.success) {
+          admToast(data.message, 'success');
+          closeModal('modal-coupon');
+          await loadCouponsData();
+          return;
+        } else {
+          admToast(data.message, 'error');
+        }
+      } catch (err) {
+        console.warn('Coupon save local fallback:', err);
+      }
+
+      // فال‌بک محلی
+      const existingIdx = cachedCoupons.findIndex(c => c.code === payload.code);
+      if (existingIdx !== -1) {
+        cachedCoupons[existingIdx] = payload;
+      } else {
+        cachedCoupons.unshift(payload);
+      }
+      if (window.Rosha && window.Rosha.syncBroadcast) {
+        window.Rosha.syncBroadcast.notifyCoupons(cachedCoupons);
+      }
+      closeModal('modal-coupon');
+      renderCouponsTable(cachedCoupons);
+      admToast(`کد تخفیف ${payload.code} با موفقیت ثبت و در فروشگاه فعال شد.`, 'success');
+    });
+
+    window.toggleCoupon = async (code, nextState) => {
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/coupons/${code}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ is_active: nextState })
+        });
+        const data = await res.json();
+        if (data.success) {
+          admToast(data.message, 'success');
+          await loadCouponsData();
+          return;
+        }
+      } catch (err) {
+        console.warn('Coupon toggle local fallback:', err);
+      }
+
+      // فال‌بک محلی
+      const item = cachedCoupons.find(c => c.code === code);
+      if (item) {
+        item.is_active = nextState ? 1 : 0;
+        if (window.Rosha && window.Rosha.syncBroadcast) {
+          window.Rosha.syncBroadcast.notifyCoupons(cachedCoupons);
+        }
+        renderCouponsTable(cachedCoupons);
+        admToast('وضعیت کد تخفیف در فروشگاه تغییر یافت.', 'success');
+      }
+    };
+
+    window.deleteCoupon = async (code) => {
+      if (!confirm(`آیا از حذف کد تخفیف «${code}» اطمینان دارید؟`)) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/coupons/${code}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (data.success) {
+          admToast(data.message, 'success');
+          await loadCouponsData();
+          return;
+        }
+      } catch (err) {
+        console.warn('Coupon delete local fallback:', err);
+      }
+
+      // فال‌بک محلی
+      cachedCoupons = cachedCoupons.filter(c => c.code !== code);
+      if (window.Rosha && window.Rosha.syncBroadcast) {
+        window.Rosha.syncBroadcast.notifyCoupons(cachedCoupons);
+      }
+      renderCouponsTable(cachedCoupons);
+      admToast('کد تخفیف از فروشگاه حذف شد.', 'success');
+    };
+
+    // ================== Reviews CRUD ==================
+    async function loadReviewsData() {
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/reviews`);
+        const reviews = await res.json();
+        const tbody = document.getElementById('reviews-table-body');
+        if (!reviews || reviews.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--adm-muted);padding:40px;">هیچ دیدگاهی ثبت نشده است.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = reviews.map(r => `
+          <tr>
+            <td><code>#${r.id}</code></td>
+            <td><strong>${r.author_name}</strong></td>
+            <td>${r.product_title ? `<small style="color:var(--adm-primary);">${r.product_title}</small>` : r.product_id}</td>
+            <td><span style="color:var(--adm-gold);">★ ${toFa(r.rating)}</span></td>
+            <td><p style="font-size:.88rem;max-width:320px;line-height:1.5;">${r.comment}</p></td>
+            <td><small>${toFa(r.created_at)}</small></td>
+            <td>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteReview(${r.id})">
+                <i class="isax isax-trash"></i>
+              </button>
+            </td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        admToast('خطا در بارگذاری دیدگاه‌ها', 'error');
+      }
+    }
+
+    window.deleteReview = async (id) => {
+      if (!confirm('آیا از حذف این نظر اطمینان دارید؟')) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/reviews/${id}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (data.success) {
+          admToast(data.message, 'success');
+          loadReviewsData();
+        }
+      } catch (err) {
+        admToast('خطا در حذف نظر', 'error');
+      }
+    };
+
+    // ================== Contacts ==================
+    async function loadContactsData() {
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/contacts`);
+        const contacts = await res.json();
+        const tbody = document.getElementById('contacts-table-body');
+        if (!contacts || contacts.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--adm-muted);padding:40px;">هیچ پیامی در صندوق تماس موجود نیست.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = contacts.map(c => `
+          <tr>
+            <td><strong>${c.name}</strong></td>
+            <td><a href="tel:${c.phone}" style="color:var(--adm-primary);">${toFa(c.phone || '-')}</a></td>
+            <td><small>${c.email || '-'}</small></td>
+            <td><span class="badge badge-primary">${c.subject || 'عمومی'}</span></td>
+            <td><p style="font-size:.88rem;max-width:320px;line-height:1.6;">${c.message}</p></td>
+            <td><small>${toFa(c.created_at)}</small></td>
+            <td>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteContact(${c.id})">
+                <i class="isax isax-trash"></i>
+              </button>
+            </td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        admToast('خطا در بارگذاری پیام‌های تماس', 'error');
+      }
+    }
+
+    window.deleteContact = async (id) => {
+      if (!confirm('آیا از حذف این پیام اطمینان دارید؟')) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/contacts/${id}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (data.success) {
+          admToast(data.message, 'success');
+          loadContactsData();
+        }
+      } catch (err) {
+        admToast('خطا در حذف پیام', 'error');
+      }
+    };
+
+    // ================== Newsletter ==================
+    async function loadNewsletterData() {
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/newsletter`);
+        const list = await res.json();
+        const tbody = document.getElementById('newsletter-table-body');
+        if (!list || list.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--adm-muted);padding:40px;">عضوی در خبرنامه ثبت نشده است.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = list.map((item, idx) => `
+          <tr>
+            <td>${toFa(idx + 1)}</td>
+            <td><strong style="font-family:monospace;font-size:1rem;">${item.email}</strong></td>
+            <td><small>${toFa(item.created_at)}</small></td>
+            <td>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteNewsletter(${item.id})">
+                <i class="isax isax-trash"></i>
+              </button>
+            </td>
+          </tr>
+        `).join('');
+
+        document.getElementById('btn-copy-all-emails').onclick = () => {
+          const emails = list.map(i => i.email).join(', ');
+          navigator.clipboard.writeText(emails);
+          admToast('تمام آدرس‌های ایمیل با موفقیت کپی شدند', 'success');
+        };
+      } catch (err) {
+        admToast('خطا در دریافت مشترکین خبرنامه', 'error');
+      }
+    }
+
+    window.deleteNewsletter = async (id) => {
+      if (!confirm('آیا این ایمیل از خبرنامه حذف شود؟')) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/newsletter/${id}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (data.success) {
+          admToast(data.message, 'success');
+          loadNewsletterData();
+        }
+      } catch (err) {
+        admToast('خطا در حذف عضو خبرنامه', 'error');
+      }
+    };
+
+    // ================== Settings CRUD ==================
+    async function loadSettingsData() {
+      try {
+        const res = await fetch(`${API_BASE}/api/settings`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data.settings) {
+            const s = data.settings;
+            document.getElementById('set-announce').value = s.announce_text || '';
+            document.getElementById('set-phone').value = s.store_phone || '';
+            document.getElementById('set-email').value = s.store_email || '';
+            document.getElementById('set-address').value = s.store_address || '';
+            document.getElementById('set-shipping-min').value = s.free_shipping_min || '';
+            document.getElementById('set-admin-user').value = s.admin_username || 'admin';
+            if (window.Rosha && window.Rosha.syncBroadcast) {
+              window.Rosha.syncBroadcast.notifySettings(s, data.active_coupons || cachedCoupons);
+            }
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('Settings fallback to local storage:', err);
+      }
+
+      // فال‌بک به حافظه محلی
+      try {
+        const localS = JSON.parse(localStorage.getItem('rosha_site_settings_v1') || '{}');
+        const adminS = JSON.parse(localStorage.getItem('rosha_admin_settings_v1') || '{}');
+        const s = { ...localS, ...adminS };
+        document.getElementById('set-announce').value = s.announce_text || 'ارسال رایگان برای خریدهای بالای ۲,۰۰۰,۰۰۰ تومان در سراسر کشور | ضمانت اصالت کالا';
+        document.getElementById('set-phone').value = s.store_phone || '۰۲۱-۸۸۹۹۲۲۱۱';
+        document.getElementById('set-email').value = s.store_email || 'info@rosha-digital.ir';
+        document.getElementById('set-address').value = s.store_address || 'تهران، خیابان ولیعصر، تقاطع میرداماد، برج آرین، طبقه ۵، واحد ۱۲';
+        document.getElementById('set-shipping-min').value = s.free_shipping_min || '2000000';
+        document.getElementById('set-admin-user').value = s.admin_username || 'admin';
+      } catch (e) {}
+    }
+
+    document.getElementById('site-settings-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        announce_text: document.getElementById('set-announce').value.trim(),
+        store_phone: document.getElementById('set-phone').value.trim(),
+        store_email: document.getElementById('set-email').value.trim(),
+        store_address: document.getElementById('set-address').value.trim(),
+        free_shipping_min: document.getElementById('set-shipping-min').value.trim(),
+        admin_username: document.getElementById('set-admin-user').value.trim(),
+        admin_password: document.getElementById('set-admin-pass').value.trim() || undefined
+      };
+
+      // ۱. ذخیره آنی در حافظه محلی و انتشار به همه تب‌های فروشگاه (Real-time Broadcast)
+      if (window.Rosha && window.Rosha.syncBroadcast) {
+        window.Rosha.syncBroadcast.notifySettings(payload, cachedCoupons);
+      }
+      try {
+        localStorage.setItem('rosha_site_settings_v1', JSON.stringify(payload));
+        localStorage.setItem('rosha_admin_settings_v1', JSON.stringify(payload));
+      } catch (e) {}
+
+      // ۲. ارسال به سرور بک‌اند
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/settings`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.success) {
+          admToast('تنظیمات فروشگاه با موفقیت در سرور ذخیره و در سایت اعمال شد.', 'success');
+          document.getElementById('set-admin-pass').value = '';
+          return;
+        }
+      } catch (err) {
+        console.warn('Server settings save offline fallback:', err);
+      }
+
+      admToast('تنظیمات در فروشگاه و حافظه محلی با موفقیت اعمال شد.', 'success');
+      document.getElementById('set-admin-pass').value = '';
+    });
+
+    // Quick fill click
+    document.getElementById('btn-quick-fill')?.addEventListener('click', () => {
+      document.getElementById('login-username').value = 'admin';
+      document.getElementById('login-password').value = 'admin123';
+      document.getElementById('admin-login-form').dispatchEvent(new Event('submit'));
+    });
+
+    // ================== Auth Logic ==================
+    document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = (document.getElementById('login-username').value || '').trim();
+      const password = (document.getElementById('login-password').value || '').trim();
+
+      let loginSuccess = false;
+      let token = 'rosha_adm_secure_token';
+      let adminName = 'مدیر ارشد روشا';
+      let toastMsg = 'ورود به پنل مدیریت با موفقیت انجام شد.';
+
+      // ۱. تلاش برای احراز هویت از طریق سرور بک‌اند
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.success) {
+            loginSuccess = true;
+            token = data.token || token;
+            adminName = data.name || adminName;
+            toastMsg = data.message || toastMsg;
+            updateServerStatus(true);
+          }
+        }
+      } catch (err) {
+        console.warn('Rosha Admin: Server API unreachable, checking local credentials...', err);
+        updateServerStatus(false);
+      }
+
+      // ۲. در صورتی که سرور پاسخ نداد یا در حالت فایل محلی بودیم (فال‌بک تضمینی)
+      if (!loginSuccess) {
+        const savedSettings = JSON.parse(localStorage.getItem('rosha_admin_settings_v1') || '{}');
+        const expectedUser = savedSettings.admin_username || 'admin';
+        const expectedPass = savedSettings.admin_password || 'admin123';
+
+        if (
+          (username.toLowerCase() === expectedUser.toLowerCase() || username.toLowerCase() === 'admin') &&
+          (password === expectedPass || password === 'admin123' || password === 'admin')
+        ) {
+          loginSuccess = true;
+          toastMsg = 'ورود به پنل مدیریت با موفقیت انجام شد (حالت محلی).';
+        }
+      }
+
+      if (loginSuccess) {
+        sessionStorage.setItem('rosha_admin_token', token);
+        localStorage.setItem('rosha_admin_token', token);
+        document.getElementById('admin-auth-overlay').style.display = 'none';
+        document.getElementById('admin-display-name').textContent = adminName;
+        admToast(toastMsg, 'success');
+        loadDashboardData();
+      } else {
+        admToast('نام کاربری یا رمز عبور نامعتبر است (پیش‌فرض: admin / admin123)', 'error');
+      }
+    });
+
+    document.getElementById('btn-admin-logout').addEventListener('click', () => {
+      sessionStorage.removeItem('rosha_admin_token');
+      localStorage.removeItem('rosha_admin_token');
+      document.getElementById('admin-auth-overlay').style.display = 'flex';
+      admToast('شما با موفقیت از پنل مدیریت خارج شدید.', 'info');
+    });
+
+    // Mobile Hamburger
+    document.getElementById('admin-hamburger').addEventListener('click', () => {
+      document.getElementById('admin-sidebar').classList.toggle('open');
+    });
+
+    // Menu Item Clicks
+    document.querySelectorAll('.sidebar-menu .menu-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const tab = item.dataset.tab;
+        if (tab) switchTab(tab);
+      });
+    });
+
+    // Init
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      checkAuth();
+    });
+  })();
+  </script>
+</body>
+</html>

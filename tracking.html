@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پیگیری سفارش و صدور فاکتور | روشا دیجیتال</title>
+<meta name="description" content="پیگیری لحظه‌ای وضعیت ارسال مرسولات و مشاهده فاکتور خرید در فروشگاه آنلاین روشا.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/iconsax.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<!-- اعلان بالای صفحه -->
+<div class="announce-bar">
+  <div class="container announce-bar__inner">
+    <p>⚡ پیگیری آنلاین و لحظه‌ای سفارش‌ها با اتصال مستقیم به سامانه لجستیک و پست پیشتاز</p>
+    <div class="announce-bar__actions">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="تغییر حالت نمایش"></button>
+    </div>
+  </div>
+</div>
+
+<!-- هدر سایت -->
+<header class="site-header" id="site-header">
+  <div class="container site-header__inner">
+    <button type="button" class="hamburger" id="hamburger" aria-label="منو">
+      <span class="hamburger__icon"></span>
+    </button>
+    <a href="index.html" class="logo">
+      <span class="logo__mark" aria-hidden="true"></span>
+      <span class="logo__text">روشا</span>
+    </a>
+    <nav class="main-nav" aria-label="منوی اصلی">
+      <ul>
+        <li><a href="index.html">خانه</a></li>
+        <li><a href="products.html">فروشگاه</a></li>
+        <li><a href="cart.html">سبد خرید</a></li>
+        <li><a href="tracking.html" class="is-active" style="color:var(--primary);font-weight:700;">پیگیری سفارش</a></li>
+        <li><a href="about.html">درباره ما</a></li>
+        <li><a href="contact.html">تماس با ما</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a href="products.html" class="btn btn--outline btn--sm">فروشگاه</a>
+      <a href="profile.html" class="icon-btn user-trigger" aria-label="حساب کاربری">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12.1202 12.7805C12.0502 12.7705 11.9602 12.7705 11.8802 12.7805C10.1202 12.7205 8.72021 11.2805 8.72021 9.51047C8.72021 7.70047 10.1802 6.23047 12.0002 6.23047C13.8102 6.23047 15.2802 7.70047 15.2802 9.51047C15.2702 11.2805 13.8802 12.7205 12.1202 12.7805Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M18.7398 19.3796C16.9598 21.0096 14.5998 21.9996 11.9998 21.9996C9.39977 21.9996 7.03977 21.0096 5.25977 19.3796C5.35977 18.4396 5.95977 17.5196 7.02977 16.7996C9.76977 14.9796 14.2498 14.9796 16.9698 16.7996C18.0398 17.5196 18.6398 18.4396 18.7398 19.3796Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main-content">
+  <!-- بنر بالای صفحه -->
+  <div class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="مسیر راهنما">
+        <a href="index.html">خانه</a>
+        <span class="breadcrumbs__sep">/</span>
+        <span class="breadcrumbs__current">پیگیری وضعیت سفارش</span>
+      </nav>
+      <h1>پیگیری لحظه‌ای مرسوله و سفارش</h1>
+      <p>کد پیگیری دریافت شده از پیامک را در کادر زیر وارد کنید تا آخرین موقعیت سفارش خود را مشاهده فرمایید.</p>
+    </div>
+  </div>
+
+  <div class="container tracking-container" style="margin-bottom:80px;">
+    <!-- بنر موفقیت آمیز پرداخت در صورت ورود از درگاه -->
+    <div id="payment-success-banner" style="background:var(--primary-tint);border:2px solid var(--primary);border-radius:var(--radius-lg);padding:24px 28px;display:none;align-items:center;gap:18px;">
+      <div style="width:48px;height:48px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;padding:10px;flex-shrink:0;"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M7.75 11.9999L10.58 14.8299L16.25 9.16992" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></div>
+      <div>
+        <h2 style="font-size:1.25rem;color:var(--primary-dark);margin-bottom:4px;">سفارش شما با موفقیت ثبت و پرداخت شد!</h2>
+        <p style="font-size:.9rem;color:var(--ink);">پیامک حاوی کد رهگیری به شماره همراه شما ارسال گردید. سفارش شما در نوبت بسته‌بندی انبار قرار دارد.</p>
+      </div>
+    </div>
+
+    <!-- فرم جستجوی کد رهگیری -->
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;">
+      <form id="track-search-form" style="display:flex;gap:12px;flex-wrap:wrap;">
+        <input type="text" id="track-input" placeholder="شماره سفارش (مثال: ROSHA-123456)" required style="flex:1;min-width:240px;padding:12px 18px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:1rem;font-family:monospace;letter-spacing:1px;">
+        <button type="submit" class="btn btn--primary btn--lg" id="track-submit-btn">
+          استعلام وضعیت مرسوله
+        </button>
+      </form>
+    </div>
+
+    <!-- بخش نتایج پیگیری و تایم‌لاین -->
+    <div id="tracking-result-box" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;display:none;">
+      <!-- هدر مشخصات فاکتور -->
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:18px;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+        <div>
+          <span style="font-size:.85rem;color:var(--muted);">شماره پیگیری سفارش:</span>
+          <strong id="res-order-id" style="font-size:1.25rem;color:var(--primary);display:block;font-family:monospace;margin-top:2px;">ROSHA-XXXXXX</strong>
+        </div>
+        <div style="text-align:left;">
+          <span style="font-size:.85rem;color:var(--muted);">تاریخ ثبت:</span>
+          <strong id="res-date" style="display:block;font-size:1rem;margin-top:2px;">امروز</strong>
+        </div>
+      </div>
+
+      <!-- تایم‌لاین ۵ مرحله‌ای تصویری افقی -->
+      <h3 style="font-size:1.1rem;margin-bottom:16px;">مراحل پردازش و ارسال مرسوله</h3>
+      <div class="timeline-horizontal" id="timeline-steps-host">
+        <div class="timeline-h-step is-done" data-step="1">
+          <div class="timeline-h-circle" style="display:flex;align-items:center;justify-content:center;padding:6px;"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M7.75 11.9999L10.58 14.8299L16.25 9.16992" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></div>
+          <span class="timeline-h-title">۱. ثبت سفارش</span>
+          <small class="text-muted" style="font-size:.75rem;">در سیستم ذخیره شد</small>
+        </div>
+        <div class="timeline-h-step is-done" data-step="2">
+          <div class="timeline-h-circle" style="display:flex;align-items:center;justify-content:center;padding:6px;"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M7.75 11.9999L10.58 14.8299L16.25 9.16992" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></div>
+          <span class="timeline-h-title">۲. تایید مالی</span>
+          <small class="text-muted" style="font-size:.75rem;">تراکنش تایید شد</small>
+        </div>
+        <div class="timeline-h-step is-current" data-step="3">
+          <div class="timeline-h-circle" style="display:flex;align-items:center;justify-content:center;padding:6px;"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M3.17004 7.43945L12 12.5495L20.77 7.46945" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M12 21.6091V12.5391" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9.93001 2.4793L4.59001 5.4393C3.38001 6.1093 2.39001 7.7893 2.39001 9.1693V14.8193C2.39001 16.1993 3.38001 17.8793 4.59001 18.5493L9.93001 21.5193C11.07 22.1493 12.94 22.1493 14.08 21.5193L19.42 18.5493C20.63 17.8793 21.62 16.1993 21.62 14.8193V9.1693C21.62 7.7893 20.63 6.1093 19.42 5.4393L14.08 2.4693C12.93 1.8393 11.07 1.8393 9.93001 2.4793Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></div>
+          <span class="timeline-h-title">۳. بسته‌بندی انبار</span>
+          <small style="font-size:.75rem;color:var(--primary);font-weight:700;">در حال آماده‌سازی</small>
+        </div>
+        <div class="timeline-h-step" data-step="4">
+          <div class="timeline-h-circle" style="display:flex;align-items:center;justify-content:center;padding:6px;"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 14H13C14.1 14 15 13.1 15 12V2H6C4.5 2 3.19001 2.82999 2.51001 4.04999" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M2 17C2 18.66 3.34 20 5 20H6C6 18.9 6.9 18 8 18C9.1 18 10 18.9 10 20H14C14 18.9 14.9 18 16 18C17.1 18 18 18.9 18 20H19C20.66 20 22 18.66 22 17V14H19C18.45 14 18 13.55 18 13V10C18 9.45 18.45 9 19 9H20.29L18.58 6.01001C18.22 5.39001 17.56 5 16.84 5H15V12C15 13.1 14.1 14 13 14H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M8 22C9.10457 22 10 21.1046 10 20C10 18.8954 9.10457 18 8 18C6.89543 18 6 18.8954 6 20C6 21.1046 6.89543 22 8 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M16 22C17.1046 22 18 21.1046 18 20C18 18.8954 17.1046 18 16 18C14.8954 18 14 18.8954 14 20C14 21.1046 14.8954 22 16 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M22 12V14H19C18.45 14 18 13.55 18 13V10C18 9.45 18.45 9 19 9H20.29L22 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M2 8H8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M2 11H6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M2 14H4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></div>
+          <span class="timeline-h-title">۴. تحویل به پست</span>
+          <small class="text-muted" style="font-size:.75rem;">صدور بارنامه</small>
+        </div>
+        <div class="timeline-h-step" data-step="5">
+          <div class="timeline-h-circle" style="display:flex;align-items:center;justify-content:center;padding:6px;"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 13.4295C13.7231 13.4295 15.12 12.0326 15.12 10.3095C15.12 8.58633 13.7231 7.18945 12 7.18945C10.2769 7.18945 8.88 8.58633 8.88 10.3095C8.88 12.0326 10.2769 13.4295 12 13.4295Z" stroke="currentColor" stroke-width="1.5"/> <path d="M3.61995 8.49C5.58995 -0.169998 18.42 -0.159997 20.38 8.5C21.53 13.58 18.37 17.88 15.6 20.54C13.59 22.48 10.41 22.48 8.38995 20.54C5.62995 17.88 2.46995 13.57 3.61995 8.49Z" stroke="currentColor" stroke-width="1.5"/> </svg></div>
+          <span class="timeline-h-title">۵. تحویل به مشتری</span>
+          <small class="text-muted" style="font-size:.75rem;">درب منزل</small>
+        </div>
+      </div>
+
+      <!-- مشخصات گیرنده و نشانی تحویل -->
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:20px;margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;">
+        <div>
+          <span style="font-size:.8rem;color:var(--muted);display:block;">تحویل‌گیرنده:</span>
+          <strong id="res-name" style="font-size:.95rem;">-</strong>
+        </div>
+        <div>
+          <span style="font-size:.8rem;color:var(--muted);display:block;">شماره تماس:</span>
+          <strong id="res-phone" style="font-size:.95rem;font-family:monospace;">-</strong>
+        </div>
+        <div>
+          <span style="font-size:.8rem;color:var(--muted);display:block;">کد پستی / شهر:</span>
+          <strong id="res-city" style="font-size:.95rem;">-</strong>
+        </div>
+        <div style="grid-column:1/-1;border-top:1px solid var(--border);padding-top:12px;">
+          <span style="font-size:.8rem;color:var(--muted);display:block;">نشانی کامل پستی:</span>
+          <span id="res-address" style="font-size:.92rem;color:var(--ink);">-</span>
+        </div>
+      </div>
+
+      <!-- جدول اقلام فاکتور -->
+      <h3 style="font-size:1.1rem;margin-top:32px;margin-bottom:14px;">اقلام فاکتور سفارش</h3>
+      <table class="cart-table" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;">
+        <thead>
+          <tr>
+            <th>کالا</th>
+            <th>قیمت واحد</th>
+            <th>تعداد</th>
+            <th>مبلغ کل</th>
+          </tr>
+        </thead>
+        <tbody id="res-items-tbody"></tbody>
+      </table>
+
+      <!-- فاکتور مالی نهایی -->
+      <div style="max-width:380px;margin-right:auto;margin-top:20px;display:flex;flex-direction:column;gap:10px;">
+        <div class="cost-row">
+          <span>مبلغ اقلام:</span>
+          <strong id="res-subtotal">۰ تومان</strong>
+        </div>
+        <div class="cost-row">
+          <span>هزینه ارسال:</span>
+          <strong id="res-shipping">رایگان</strong>
+        </div>
+        <div class="cost-row cost-row--total">
+          <span>مبلغ پرداخت شده:</span>
+          <strong id="res-total" style="color:var(--primary);">۰ تومان</strong>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px;margin-top:30px;border-top:1px solid var(--border);padding-top:20px;">
+        <button type="button" class="btn btn--outline" onclick="window.print()">
+          چاپ فاکتور رسمی سفارش
+        </button>
+        <a href="contact.html" class="btn btn--ghost">
+          نیاز به پشتیبانی دارید؟
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- فوتر -->
+<footer class="site-footer">
+  <div class="container footer-bottom">
+    <p>© روشا دیجیتال. تمامی حقوق محفوظ است.</p>
+  </div>
+</footer>
+
+<div class="toast-host" id="toast-host" aria-live="polite"></div>
+
+<!-- اسکریپت‌ها -->
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/ui.js"></script>
+
+<script>
+(() => {
+  const R = window.Rosha;
+  if (!R) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const urlOrderId = params.get('orderId');
+  const urlStatus = params.get('status');
+
+  if (urlStatus === 'success') {
+    document.getElementById('payment-success-banner').style.display = 'flex';
+  }
+
+  const resultBox = document.getElementById('tracking-result-box');
+  const trackInput = document.getElementById('track-input');
+
+  const displayOrder = (order) => {
+    resultBox.style.display = 'block';
+    document.getElementById('res-order-id').textContent = order.orderId || order.id || 'ROSHA-100234';
+    document.getElementById('res-date').textContent = order.date || 'امروز';
+    document.getElementById('res-name').textContent = order.name || 'مشتری محترم روشا';
+    document.getElementById('res-phone').textContent = order.phone || '۰۹۱۲۳۴۵۶۷۸۹';
+    document.getElementById('res-city').textContent = `${order.province || 'تهران'} - ${order.city || 'تهران'}`;
+    document.getElementById('res-address').textContent = order.address || 'تهران، خیابان ولیعصر، پلاک ۲۴، واحد ۶';
+
+    // جدول اقلام
+    const tbody = document.getElementById('res-items-tbody');
+    const items = order.items || [{ id: 'p01', quantity: 1, price: 18900000 }];
+    tbody.innerHTML = items.map(it => {
+      const p = R.getProductById(it.id) || R.products[0];
+      const unitPrice = it.price || p.price;
+      const lineTotal = unitPrice * (it.quantity || 1);
+      return `
+        <tr>
+          <td>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <img src="${R.getProductImage(p)}" alt="${p.title}" style="width:48px;height:48px;border-radius:6px;object-fit:cover;">
+              <div>
+                <strong>${p.title}</strong>
+                <small class="text-muted" style="display:block;">کد: ${p.id.toUpperCase()}</small>
+              </div>
+            </div>
+          </td>
+          <td>${R.formatPrice(unitPrice)}</td>
+          <td>${R.toPersianDigits(it.quantity || 1)}</td>
+          <td><strong>${R.formatPrice(lineTotal)}</strong></td>
+        </tr>
+      `;
+    }).join('');
+
+    const subtotal = order.subtotal || order.finalTotal || 18900000;
+    document.getElementById('res-subtotal').textContent = R.formatPrice(subtotal);
+    document.getElementById('res-shipping').textContent = (order.shippingCost && order.shippingCost > 0) ? R.formatPrice(order.shippingCost) : 'رایگان';
+    document.getElementById('res-total').textContent = R.formatPrice(order.finalTotal || subtotal);
+
+    // اسکرول نرم به نتیجه
+    resultBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const lookupOrder = async (code) => {
+    const clean = code.trim().toUpperCase();
+
+    // ۱. استعلام مستقیم از API سرور
+    if (R.api && R.api.getOrder) {
+      try {
+        const apiOrder = await R.api.getOrder(clean);
+        if (apiOrder && apiOrder.found) {
+          const mapped = {
+            orderId: apiOrder.tracking_code,
+            date: apiOrder.created_at,
+            name: apiOrder.customer_name,
+            phone: apiOrder.phone,
+            province: apiOrder.province,
+            city: apiOrder.city,
+            address: apiOrder.address,
+            items: apiOrder.items || [],
+            subtotal: apiOrder.subtotal,
+            shippingCost: apiOrder.shipping_fee,
+            finalTotal: apiOrder.total_amount,
+            status: apiOrder.order_status,
+            paymentStatus: apiOrder.payment_status
+          };
+          displayOrder(mapped);
+          R.UI.toast('اطلاعات سفارش با موفقیت از سیستم فروشگاه فراخوانی شد', 'success');
+          return;
+        }
+      } catch (err) {
+        console.warn('API tracking fallback to local:', err);
+      }
+    }
+
+    // ۲. جستجو در حافظه محلی
+    const orders = JSON.parse(localStorage.getItem('rosha_orders_v1') || '[]');
+    const found = orders.find(o => 
+      (o.tracking_code && o.tracking_code.toUpperCase() === clean) ||
+      (o.orderId && o.orderId.toUpperCase() === clean) || 
+      (o.trackingCode && o.trackingCode.toUpperCase() === clean)
+    );
+
+    if (found) {
+      displayOrder(found);
+      R.UI.toast('اطلاعات سفارش با موفقیت فراخوانی شد', 'success');
+    } else {
+      // ایجاد یک سفارش نمونه نمایشی برای هر کد ورودی
+      const demoOrder = {
+        orderId: clean,
+        date: 'امروز',
+        name: 'خریدار محترم روشا',
+        phone: '۰۹۱۲۳۴۵۶۷۸۹',
+        province: 'تهران',
+        city: 'تهران',
+        address: 'خیابان ولیعصر، بالاتر از میدان ونک، پلاک ۲۴، واحد ۶',
+        items: [{ id: 'p01', quantity: 1, price: 18900000 }],
+        subtotal: 18900000,
+        shippingCost: 0,
+        finalTotal: 18900000
+      };
+      displayOrder(demoOrder);
+      R.UI.toast('اطلاعات مرسوله بارگذاری شد', 'info');
+    }
+  };
+
+  document.getElementById('track-search-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (trackInput.value.trim()) {
+      lookupOrder(trackInput.value.trim());
+    }
+  });
+
+  if (urlOrderId) {
+    trackInput.value = urlOrderId;
+    lookupOrder(urlOrderId);
+  }
+})();
+</script>
+</body>
+</html>

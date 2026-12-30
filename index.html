@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>روشا | فروشگاه دیجیتال پریمیوم</title>
+<meta name="description" content="روشا؛ فروشگاه آنلاین موبایل، لپ‌تاپ، هدفون و گجت‌های هوشمند با ارسال سریع و ضمانت اصالت کالا.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/iconsax.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
+
+<!-- ===================== نوار اعلان ===================== -->
+<div class="announce-bar">
+  <div class="container announce-bar__inner">
+    <p>ارسال رایگان برای خریدهای بالای ۲,۰۰۰,۰۰۰ تومان در سراسر کشور | ضمانت اصالت کالا</p>
+    <div class="announce-bar__links">
+      <button type="button" class="announce-link" id="announce-track-btn">پیگیری سفارش</button>
+      <a href="#contact">تماس با ما</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="تغییر حالت نمایش"></button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== هدر ===================== -->
+<header class="site-header" id="site-header">
+  <div class="container site-header__inner">
+
+    <button type="button" class="hamburger" id="hamburger" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobile-nav">
+      <span class="hamburger__icon"></span>
+    </button>
+
+    <a href="#hero" class="logo">
+      <span class="logo__mark" aria-hidden="true"></span>
+      <span class="logo__text">روشا</span>
+    </a>
+
+    <nav class="main-nav" aria-label="منوی اصلی">
+      <ul>
+        <li><a href="index.html" class="is-active">خانه</a></li>
+        <li><a href="products.html">فروشگاه</a></li>
+        <li><a href="products.html?category=mobile">موبایل</a></li>
+        <li><a href="products.html?category=laptop">لپ‌تاپ</a></li>
+        <li><a href="cart.html">سبد خرید</a></li>
+        <li><a href="tracking.html">پیگیری سفارش</a></li>
+        <li><a href="about.html">درباره ما</a></li>
+        <li><a href="contact.html">تماس با ما</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <div class="header-search-desktop" role="search">
+        <span class="header-search-desktop__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M11 20C15.9706 20 20 15.9706 20 11C20 6.02944 15.9706 2 11 2C6.02944 2 2 6.02944 2 11C2 15.9706 6.02944 20 11 20Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M18.8978 20.4629C19.1822 22.1242 20.3546 22.4637 21.4838 21.2188C22.5159 20.0805 22.1195 18.9585 20.5969 18.7278C19.4713 18.5472 18.7052 19.3313 18.8978 20.4629Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+        </span>
+        <input type="search" id="search-input" placeholder="جستجوی محصول، برند، دسته‌بندی…" aria-label="جستجوی محصول" autocomplete="off">
+        <div class="search-dropdown" id="search-dropdown-desktop" hidden></div>
+      </div>
+
+      <button type="button" class="icon-btn" id="search-toggle-mobile" aria-label="جستجو">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M11 20C15.9706 20 20 15.9706 20 11C20 6.02944 15.9706 2 11 2C6.02944 2 2 6.02944 2 11C2 15.9706 6.02944 20 11 20Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M18.8978 20.4629C19.1822 22.1242 20.3546 22.4637 21.4838 21.2188C22.5159 20.0805 22.1195 18.9585 20.5969 18.7278C19.4713 18.5472 18.7052 19.3313 18.8978 20.4629Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+      </button>
+
+      <!-- دکمه علاقه‌مندی‌ها -->
+      <button type="button" class="icon-btn wishlist-trigger" id="wishlist-trigger" data-open-wishlist aria-label="مشاهده علاقه‌مندی‌ها">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12.62 20.8096C12.28 20.9296 11.72 20.9296 11.38 20.8096C8.48 19.8196 2 15.6896 2 8.68961C2 5.59961 4.49 3.09961 7.56 3.09961C9.38 3.09961 10.99 3.97961 12 5.33961C13.01 3.97961 14.63 3.09961 16.44 3.09961C19.51 3.09961 22 5.59961 22 8.68961C22 15.6896 15.52 19.8196 12.62 20.8096Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+        <span class="badge-count wishlist-count" id="wishlist-count" aria-hidden="true">۰</span>
+      </button>
+
+      <!-- دکمه حساب کاربری -->
+      <a href="profile.html" class="icon-btn user-trigger" id="user-trigger" aria-label="حساب کاربری">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12.1202 12.7805C12.0502 12.7705 11.9602 12.7705 11.8802 12.7805C10.1202 12.7205 8.72021 11.2805 8.72021 9.51047C8.72021 7.70047 10.1802 6.23047 12.0002 6.23047C13.8102 6.23047 15.2802 7.70047 15.2802 9.51047C15.2702 11.2805 13.8802 12.7205 12.1202 12.7805Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M18.7398 19.3796C16.9598 21.0096 14.5998 21.9996 11.9998 21.9996C9.39977 21.9996 7.03977 21.0096 5.25977 19.3796C5.35977 18.4396 5.95977 17.5196 7.02977 16.7996C9.76977 14.9796 14.2498 14.9796 16.9698 16.7996C18.0398 17.5196 18.6398 18.4396 18.7398 19.3796Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+        <span class="user-active-dot" id="user-active-dot" hidden></span>
+      </a>
+
+      <!-- دکمه سبد خرید -->
+      <button type="button" class="icon-btn cart-trigger" data-open-cart aria-label="مشاهده سبد خرید">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M2 2H3.74001C4.82001 2 5.67 2.93 5.58 4L4.75 13.96C4.61 15.59 5.89999 16.99 7.53999 16.99H18.19C19.63 16.99 20.89 15.81 21 14.38L21.54 6.88C21.66 5.22 20.4 3.87 18.73 3.87H5.82001" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M16.25 22C16.9404 22 17.5 21.4404 17.5 20.75C17.5 20.0596 16.9404 19.5 16.25 19.5C15.5596 19.5 15 20.0596 15 20.75C15 21.4404 15.5596 22 16.25 22Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M8.25 22C8.94036 22 9.5 21.4404 9.5 20.75C9.5 20.0596 8.94036 19.5 8.25 19.5C7.55964 19.5 7 20.0596 7 20.75C7 21.4404 7.55964 22 8.25 22Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9 8H21" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+        <span class="cart-count" aria-hidden="true">۰</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-search-bar" id="mobile-search-bar" role="search">
+    <div class="container mobile-search-bar__inner">
+      <input type="search" id="search-input-mobile" placeholder="جستجوی محصول در روشا…" aria-label="جستجوی محصول در موبایل" autocomplete="off">
+      <div class="search-dropdown search-dropdown--mobile" id="search-dropdown-mobile" hidden></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== منوی موبایل ===================== -->
+<div class="mobile-nav-overlay" id="mobile-nav-overlay"></div>
+<nav class="mobile-nav" id="mobile-nav" aria-label="منوی موبایل">
+  <div class="mobile-nav__head">
+    <span class="logo__text">روشا</span>
+    <button type="button" id="mobile-nav-close" class="icon-btn" aria-label="بستن منو">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9.17004 14.8299L14.83 9.16992" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M14.83 14.8299L9.17004 9.16992" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+    </button>
+  </div>
+  <ul>
+    <li><a href="index.html">خانه</a></li>
+    <li><a href="products.html">فروشگاه محصولات</a></li>
+    <li><a href="cart.html">سبد خرید اختصاصی</a></li>
+    <li><a href="tracking.html">پیگیری سفارش</a></li>
+    <li><a href="about.html">درباره ما</a></li>
+    <li><a href="contact.html">تماس با ما</a></li>
+    <li><a href="faq.html">سوالات متداول</a></li>
+  </ul>
+  <div class="mobile-nav__foot">
+    <a href="profile.html" class="btn btn--outline btn--block" id="mobile-user-btn">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12.1202 12.7805C12.0502 12.7705 11.9602 12.7705 11.8802 12.7805C10.1202 12.7205 8.72021 11.2805 8.72021 9.51047C8.72021 7.70047 10.1802 6.23047 12.0002 6.23047C13.8102 6.23047 15.2802 7.70047 15.2802 9.51047C15.2702 11.2805 13.8802 12.7205 12.1202 12.7805Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M18.7398 19.3796C16.9598 21.0096 14.5998 21.9996 11.9998 21.9996C9.39977 21.9996 7.03977 21.0096 5.25977 19.3796C5.35977 18.4396 5.95977 17.5196 7.02977 16.7996C9.76977 14.9796 14.2498 14.9796 16.9698 16.7996C18.0398 17.5196 18.6398 18.4396 18.7398 19.3796Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+      ورود / حساب کاربری
+    </a>
+  </div>
+</nav>
+
+<main id="main-content">
+
+  <!-- ===================== هیرو ===================== -->
+  <section class="hero" id="hero">
+    <div class="hero__decor" aria-hidden="true">
+      <span class="hero__blob hero__blob--1"></span>
+      <span class="hero__blob hero__blob--2"></span>
+    </div>
+    <div class="container hero__inner">
+      <div class="hero__content reveal">
+        <span class="badge badge--gold">جشنواره فروش ویژه — تخفیف تا ۴۰٪</span>
+        <h1 class="hero__title">خریدی متفاوت،<br>تجربه‌ای ماندگار</h1>
+        <p class="hero__desc">جدیدترین محصولات دیجیتال روز دنیا با بهترین قیمت، اصالت تضمینی، پشتیبانی ۲۴ ساعته و ارسال فوق سریع به سراسر ایران.</p>
+        <div class="hero__actions">
+          <a href="products.html" class="btn btn--primary btn--lg">مشاهده محصولات</a>
+          <a href="products.html?category=mobile" class="btn btn--ghost btn--lg">تخفیف‌های ویژه</a>
+        </div>
+        <dl class="hero__stats">
+          <div><dt>۱۲۰هزار+</dt><dd>مشتری راضی</dd></div>
+          <div><dt>۴.۸ از ۵</dt><dd>امتیاز خریداران</dd></div>
+          <div><dt>۲۴ ساعته</dt><dd>پشتیبانی فعال</dd></div>
+        </dl>
+      </div>
+      <div class="hero__visual reveal">
+        <div class="hero__image-card">
+          <img src="assets/hero-showcase.jpg" alt="محصولات دیجیتال پرچمدار فروشگاه روشا" class="hero__product-img" loading="eager" width="620" height="350">
+        </div>
+        <span class="hero__discount-badge">
+          <strong>٪۴۰</strong>
+          <small>تخفیف</small>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== دسته‌بندی‌ها ===================== -->
+  <section class="section categories" id="categories">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>خرید بر اساس دسته‌بندی</h2>
+        <p>هرآنچه نیاز دارید را در دسته‌بندی مربوطه پیدا کنید</p>
+      </div>
+    </div>
+    <div class="container categories__container">
+      <ul class="categories__track" id="categories-track"></ul>
+    </div>
+  </section>
+
+  <!-- ===================== محصولات ویژه ===================== -->
+  <section class="section" id="featured">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>محصولات ویژه و برتر</h2>
+        <p>منتخبی از بهترین و پرطرفدارترین محصولات دیجیتال با گارانتی اصالت</p>
+      </div>
+
+      <div class="filters-bar reveal">
+        <div class="filters-bar__group">
+          <label for="filter-category">دسته‌بندی</label>
+          <select id="filter-category">
+            <option value="all">همه دسته‌ها</option>
+            <option value="mobile">موبایل</option>
+            <option value="laptop">لپ‌تاپ</option>
+            <option value="headphone">هدفون</option>
+            <option value="watch">ساعت هوشمند</option>
+            <option value="accessory">لوازم جانبی</option>
+            <option value="gadget">گجت‌ها</option>
+          </select>
+        </div>
+        <div class="filters-bar__group">
+          <label for="filter-price">محدوده قیمت</label>
+          <select id="filter-price">
+            <option value="all">همه قیمت‌ها</option>
+            <option value="under2">زیر ۲ میلیون تومان</option>
+            <option value="2to10">۲ تا ۱۰ میلیون تومان</option>
+            <option value="10to30">۱۰ تا ۳۰ میلیون تومان</option>
+            <option value="over30">بالای ۳۰ میلیون تومان</option>
+          </select>
+        </div>
+        <div class="filters-bar__group">
+          <label for="filter-sort">مرتب‌سازی</label>
+          <select id="filter-sort">
+            <option value="popularity">محبوب‌ترین و پرفروش</option>
+            <option value="newest">جدیدترین محصولات</option>
+            <option value="cheapest">ارزان‌ترین</option>
+            <option value="expensive">گران‌ترین</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn--outline" id="reset-filters">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M9.11008 5.08039C9.98008 4.82039 10.9401 4.65039 12.0001 4.65039C16.7901 4.65039 20.6701 8.53039 20.6701 13.3204C20.6701 18.1104 16.7901 21.9904 12.0001 21.9904C7.21008 21.9904 3.33008 18.1104 3.33008 13.3204C3.33008 11.5404 3.87008 9.88039 4.79008 8.50039" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M7.87012 5.32L10.7601 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M7.87012 5.32031L11.2401 7.78031" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+          حذف فیلترها
+        </button>
+      </div>
+
+      <div class="product-grid" id="products-grid"></div>
+      <div class="empty-state" id="products-empty" hidden>
+        <span class="empty-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M11 20C15.9706 20 20 15.9706 20 11C20 6.02944 15.9706 2 11 2C6.02944 2 2 6.02944 2 11C2 15.9706 6.02944 20 11 20Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M18.8978 20.4629C19.1822 22.1242 20.3546 22.4637 21.4838 21.2188C22.5159 20.0805 22.1195 18.9585 20.5969 18.7278C19.4713 18.5472 18.7052 19.3313 18.8978 20.4629Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></span>
+        <h3>محصولی با این مشخصات پیدا نشد</h3>
+        <p>لطفاً فیلترها یا عبارت جستجو را تغییر دهید.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== بنر تخفیف ویژه ===================== -->
+  <section class="section offer" id="offer">
+    <div class="container offer__inner reveal">
+      <div class="offer__text">
+        <span class="badge badge--gold">پیشنهاد شگفت‌انگیز</span>
+        <h2>تخفیف ویژه امروز روشا</h2>
+        <p>روی منتخبی از هدفون‌ها و ساعت‌های هوشمند، با کد تخفیف <strong>ROSHA40</strong> فقط تا پایان زمان زیر</p>
+      </div>
+      <div class="countdown" id="countdown">
+        <div class="countdown__box"><span id="cd-days">۰۰</span><small>روز</small></div>
+        <div class="countdown__box"><span id="cd-hours">۰۰</span><small>ساعت</small></div>
+        <div class="countdown__box"><span id="cd-minutes">۰۰</span><small>دقیقه</small></div>
+        <div class="countdown__box"><span id="cd-seconds">۰۰</span><small>ثانیه</small></div>
+      </div>
+      <p class="countdown-ended" id="countdown-ended" hidden>این پیشنهاد به پایان رسید</p>
+      <a href="#featured" class="btn btn--gold btn--lg">مشاهده کالاهای تخفیف‌دار</a>
+    </div>
+  </section>
+
+  <!-- ===================== پرفروش‌ترین‌ها ===================== -->
+  <section class="section bestsellers">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>پرفروش‌ترین کالاها</h2>
+        <p>کالاهایی که بیشترین رضایت خریداران و بالاترین امتیاز را در روشا کسب کرده‌اند</p>
+      </div>
+      <div class="product-grid product-grid--best" id="bestsellers-grid"></div>
+    </div>
+  </section>
+
+  <!-- ===================== بنر تبلیغاتی ===================== -->
+  <section class="promo-banner reveal">
+    <div class="container promo-banner__inner">
+      <div class="promo-banner__image-wrap">
+        <img src="assets/promo-laptop.jpg" alt="لپ‌تاپ و تجهیزات مدرن کار و سرگرمی" class="promo-banner__img" loading="lazy" width="560" height="315">
+      </div>
+      <div class="promo-banner__content">
+        <span class="badge badge--gold">ویژه مهندسان و گیمرها</span>
+        <h2>تا ۴۰٪ تخفیف روی لپ‌تاپ و گجت‌ها</h2>
+        <p>جدیدترین لپ‌تاپ‌های کاری و بازی به همراه تجهیزات جانبی با گارانتی معتبر و تست ۷ روزه مهلت بازگشت کالا.</p>
+        <a href="products.html?category=laptop" class="btn btn--primary btn--lg">مشاهده و خرید لپ‌تاپ‌ها</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== بخش پیگیری سفارش سریع ===================== -->
+  <section class="section tracking-quick" id="tracking">
+    <div class="container">
+      <div class="tracking-card reveal">
+        <div class="tracking-card__content">
+          <span class="eyebrow">سامانه هوشمند رهگیری</span>
+          <h2>پیگیری آنلاین سفارش</h2>
+          <p>کد پیگیری ۵ رقمی خود (مانند RSH-10842) را وارد کنید تا وضعیت دقیق لحظه‌ای مرسوله را مشاهده نمایید.</p>
+          <form class="tracking-form" id="quick-track-form">
+            <div class="tracking-form__group">
+              <input type="text" id="quick-track-input" placeholder="مثال: RSH-12345" required autocomplete="off">
+              <button type="submit" class="btn btn--primary">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M7.40005 6.32015L15.8901 3.49015C19.7001 2.22015 21.7701 4.30015 20.5101 8.11015L17.6801 16.6002C15.7801 22.3102 12.6601 22.3102 10.7601 16.6002L9.92005 14.0802L7.40005 13.2402C1.69005 11.3402 1.69005 8.23015 7.40005 6.32015Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M10.11 13.6505L13.69 10.0605" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+                رهگیری سفارش
+              </button>
+            </div>
+          </form>
+        </div>
+        <div class="tracking-card__badge">
+          <div class="badge-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M19 9C19 10.45 18.57 11.78 17.83 12.89C16.75 14.49 15.04 15.62 13.05 15.91C12.71 15.97 12.36 16 12 16C11.64 16 11.29 15.97 10.95 15.91C8.96 15.62 7.25 14.49 6.17 12.89C5.43 11.78 5 10.45 5 9C5 5.13 8.13 2 12 2C15.87 2 19 5.13 19 9Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M21.25 18.4704L19.6 18.8604C19.23 18.9504 18.94 19.2304 18.86 19.6004L18.51 21.0704C18.32 21.8704 17.3 22.1104 16.77 21.4804L12 16.0004L7.22996 21.4904C6.69996 22.1204 5.67996 21.8804 5.48996 21.0804L5.13996 19.6104C5.04996 19.2404 4.75996 18.9504 4.39996 18.8704L2.74996 18.4804C1.98996 18.3004 1.71996 17.3504 2.26996 16.8004L6.16996 12.9004C7.24996 14.5004 8.95996 15.6304 10.95 15.9204C11.29 15.9804 11.64 16.0104 12 16.0104C12.36 16.0104 12.71 15.9804 13.05 15.9204C15.04 15.6304 16.75 14.5004 17.83 12.9004L21.73 16.8004C22.28 17.3404 22.01 18.2904 21.25 18.4704Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M12.58 5.98L13.17 7.15999C13.25 7.31999 13.46 7.48 13.65 7.51L14.72 7.68999C15.4 7.79999 15.56 8.3 15.07 8.79L14.24 9.61998C14.1 9.75998 14.02 10.03 14.07 10.23L14.31 11.26C14.5 12.07 14.07 12.39 13.35 11.96L12.35 11.37C12.17 11.26 11.87 11.26 11.69 11.37L10.69 11.96C9.96997 12.38 9.53997 12.07 9.72997 11.26L9.96997 10.23C10.01 10.04 9.93997 9.75998 9.79997 9.61998L8.96997 8.79C8.47997 8.3 8.63997 7.80999 9.31997 7.68999L10.39 7.51C10.57 7.48 10.78 7.31999 10.86 7.15999L11.45 5.98C11.74 5.34 12.26 5.34 12.58 5.98Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></div>
+          <strong>ارسال اکسپرس</strong>
+          <small>پایش ۲۴ ساعته مرسوله‌ها</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== چرا روشا ===================== -->
+  <section class="section why-us" id="why-us">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>چرا روشا را انتخاب کنیم؟</h2>
+        <p>تجربه خریدی مطمئن، سریع و همراه با آرامش خاطر</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card reveal">
+          <span class="feature-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 14H13C14.1 14 15 13.1 15 12V2H6C4.5 2 3.19001 2.82999 2.51001 4.04999" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M2 17C2 18.66 3.34 20 5 20H6C6 18.9 6.9 18 8 18C9.1 18 10 18.9 10 20H14C14 18.9 14.9 18 16 18C17.1 18 18 18.9 18 20H19C20.66 20 22 18.66 22 17V14H19C18.45 14 18 13.55 18 13V10C18 9.45 18.45 9 19 9H20.29L18.58 6.01001C18.22 5.39001 17.56 5 16.84 5H15V12C15 13.1 14.1 14 13 14H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M8 22C9.10457 22 10 21.1046 10 20C10 18.8954 9.10457 18 8 18C6.89543 18 6 18.8954 6 20C6 21.1046 6.89543 22 8 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M16 22C17.1046 22 18 21.1046 18 20C18 18.8954 17.1046 18 16 18C14.8954 18 14 18.8954 14 20C14 21.1046 14.8954 22 16 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M22 12V14H19C18.45 14 18 13.55 18 13V10C18 9.45 18.45 9 19 9H20.29L22 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M2 8H8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M2 11H6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M2 14H4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+          </span>
+          <h3>ارسال سریع و رایگان</h3>
+          <p>تحویل اکسپرس کمتر از ۲۴ ساعت در کلان‌شهرها و ارسال رایگان بالای ۲ میلیون تومان.</p>
+        </div>
+        <div class="feature-card reveal">
+          <span class="feature-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M10.49 2.23055L5.50003 4.11055C4.35003 4.54055 3.41003 5.90055 3.41003 7.12055V14.5505C3.41003 15.7305 4.19003 17.2805 5.14003 17.9905L9.44003 21.2005C10.85 22.2605 13.17 22.2605 14.58 21.2005L18.88 17.9905C19.83 17.2805 20.61 15.7305 20.61 14.5505V7.12055C20.61 5.89055 19.67 4.53055 18.52 4.10055L13.53 2.23055C12.68 1.92055 11.32 1.92055 10.49 2.23055Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9.05005 11.8697L10.66 13.4797L14.96 9.17969" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+          </span>
+          <h3>ضمانت ۱۰۰٪ اصالت کالا</h3>
+          <p>تمامی اقلام با گارانتی رسمی معتبر و پلمپ اصلی شرکت سازنده عرضه می‌شوند.</p>
+        </div>
+        <div class="feature-card reveal">
+          <span class="feature-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M18.04 13.55C17.62 13.96 17.38 14.55 17.44 15.18C17.53 16.26 18.52 17.05 19.6 17.05H21.5V18.24C21.5 20.31 19.81 22 17.74 22H6.26C4.19 22 2.5 20.31 2.5 18.24V11.51C2.5 9.44001 4.19 7.75 6.26 7.75H17.74C19.81 7.75 21.5 9.44001 21.5 11.51V12.95H19.48C18.92 12.95 18.41 13.17 18.04 13.55Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M2.5 12.4103V7.84035C2.5 6.65035 3.23 5.5903 4.34 5.1703L12.28 2.1703C13.52 1.7003 14.85 2.62033 14.85 3.95033V7.75032" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M22.5588 13.9702V16.0302C22.5588 16.5802 22.1188 17.0302 21.5588 17.0502H19.5988C18.5188 17.0502 17.5288 16.2602 17.4388 15.1802C17.3788 14.5502 17.6188 13.9602 18.0388 13.5502C18.4088 13.1702 18.9188 12.9502 19.4788 12.9502H21.5588C22.1188 12.9702 22.5588 13.4202 22.5588 13.9702Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M7 12H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+          </span>
+          <h3>پرداخت امن شاپرک</h3>
+          <p>درگاه‌های رسمی شتاب با رمزنگاری پیشرفته و تضمین بازگشت وجه در صورت مغایرت.</p>
+        </div>
+        <div class="feature-card reveal">
+          <span class="feature-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M18 18.8597H17.24C16.44 18.8597 15.68 19.1697 15.12 19.7297L13.41 21.4198C12.63 22.1898 11.36 22.1898 10.58 21.4198L8.87 19.7297C8.31 19.1697 7.54 18.8597 6.75 18.8597H6C4.34 18.8597 3 17.5298 3 15.8898V4.97974C3 3.33974 4.34 2.00977 6 2.00977H18C19.66 2.00977 21 3.33974 21 4.97974V15.8898C21 17.5198 19.66 18.8597 18 18.8597Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M7 9.16077C7 8.23077 7.76 7.4707 8.69 7.4707C9.62 7.4707 10.38 8.23077 10.38 9.16077C10.38 11.0408 7.71 11.2408 7.12 13.0308C7 13.4008 7.31 13.7708 7.7 13.7708H10.38" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M16.04 13.7608V8.05088C16.04 7.79088 15.87 7.56083 15.62 7.49083C15.37 7.42083 15.1 7.52083 14.96 7.74083C14.24 8.90083 13.46 10.2208 12.78 11.3808C12.67 11.5708 12.67 11.8208 12.78 12.0108C12.89 12.2008 13.1 12.3208 13.33 12.3208H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+          </span>
+          <h3>پشتیبانی تخصصی ۲۴/۷</h3>
+          <p>تیم مشاوران فنی روشا در تمام ساعات شبانه‌روز پاسخگوی پرسش‌های شما هستند.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== نظرات مشتریان ===================== -->
+  <section class="section testimonials">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>نظرات و تجربیات مشتریان</h2>
+        <p>نظرات ثبت‌شده توسط خریداران واقعی کالاهای دیجیتال روشا</p>
+      </div>
+      <div class="testimonial-slider reveal">
+        <div class="testimonial-track" id="testimonial-track">
+
+          <blockquote class="testimonial">
+            <span class="stars">
+              <span class="star star--full"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M5.7401 16C5.8501 15.51 5.6501 14.81 5.3001 14.46L2.8701 12.03C2.1101 11.27 1.8101 10.46 2.0301 9.76C2.2601 9.06 2.9701 8.58 4.0301 8.4L7.1501 7.88C7.6001 7.8 8.1501 7.4 8.3601 6.99L10.0801 3.54C10.5801 2.55 11.2601 2 12.0001 2C12.7401 2 13.4201 2.55 13.9201 3.54L15.6401 6.99C15.7701 7.25 16.0401 7.5 16.3301 7.67L5.5601 18.44C5.4201 18.58 5.1801 18.45 5.2201 18.25L5.7401 16Z" fill="currentColor"/> <path d="M18.7 14.4599C18.34 14.8199 18.14 15.5099 18.26 15.9999L18.95 19.0099C19.24 20.2599 19.06 21.1999 18.44 21.6499C18.19 21.8299 17.89 21.9199 17.54 21.9199C17.03 21.9199 16.43 21.7299 15.77 21.3399L12.84 19.5999C12.38 19.3299 11.62 19.3299 11.16 19.5999L8.23005 21.3399C7.12005 21.9899 6.17005 22.0999 5.56005 21.6499C5.33005 21.4799 5.16005 21.2499 5.05005 20.9499L17.21 8.7899C17.67 8.3299 18.32 8.1199 18.95 8.2299L19.96 8.3999C21.02 8.5799 21.73 9.0599 21.96 9.7599C22.18 10.4599 21.88 11.2699 21.12 12.0299L18.7 14.4599Z" fill="currentColor"/> </svg></span>
+              <span class="star star--full"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M5.7401 16C5.8501 15.51 5.6501 14.81 5.3001 14.46L2.8701 12.03C2.1101 11.27 1.8101 10.46 2.0301 9.76C2.2601 9.06 2.9701 8.58 4.0301 8.4L7.1501 7.88C7.6001 7.8 8.1501 7.4 8.3601 6.99L10.0801 3.54C10.5801 2.55 11.2601 2 12.0001 2C12.7401 2 13.4201 2.55 13.9201 3.54L15.6401 6.99C15.7701 7.25 16.0401 7.5 16.3301 7.67L5.5601 18.44C5.4201 18.58 5.1801 18.45 5.2201 18.25L5.7401 16Z" fill="currentColor"/> <path d="M18.7 14.4599C18.34 14.8199 18.14 15.5099 18.26 15.9999L18.95 19.0099C19.24 20.2599 19.06 21.1999 18.44 21.6499C18.19 21.8299 17.89 21.9199 17.54 21.9199C17.03 21.9199 16.43 21.7299 15.77 21.3399L12.84 19.5999C12.38 19.3299 11.62 19.3299 11.16 19.5999L8.23005 21.3399C7.12005 21.9899 6.17005 22.0999 5.56005 21.6499C5.33005 21.4799 5.16005 21.2499 5.05005 20.9499L17.21 8.7899C17.67 8.3299 18.32 8.1199 18.95 8.2299L19.96 8.3999C21.02 8.5799 21.73 9.0599 21.96 9.7599C22.18 10.4599 21.88 11.2699 21.12 12.0299L18.7 14.4599Z" fill="currentColor"/> </svg></span>
+              <span class="star star--full"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M5.7401 16C5.8501 15.51 5.6501 14.81 5.3001 14.46L2.8701 12.03C2.1101 11.27 1.8101 10.46 2.0301 9.76C2.2601 9.06 2.9701 8.58 4.0301 8.4L7.1501 7.88C7.6001 7.8 8.1501 7.4 8.3601 6.99L10.0801 3.54C10.5801 2.55 11.2601 2 12.0001 2C12.7401 2 13.4201 2.55 13.9201 3.54L15.6401 6.99C15.7701 7.25 16.0401 7.5 16.3301 7.67L5.5601 18.44C5.4201 18.58 5.1801 18.45 5.2201 18.25L5.7401 16Z" fill="currentColor"/> <path d="M18.7 14.4599C18.34 14.8199 18.14 15.5099 18.26 15.9999L18.95 19.0099C19.24 20.2599 19.06 21.1999 18.44 21.6499C18.19 21.8299 17.89 21.9199 17.54 21.9199C17.03 21.9199 16.43 21.7299 15.77 21.3399L12.84 19.5999C12.38 19.3299 11.62 19.3299 11.16 19.5999L8.23005 21.3399C7.12005 21.9899 6.17005 22.0999 5.56005 21.6499C5.33005 21.4799 5.16005 21.2499 5.05005 20.9499L17.21 8.7899C17.67 8.3299 18.32 8.1199 18.95 8.2299L19.96 8.3999C21.02 8.5799 21.73 9.0599 21.96 9.7599C22.18 10.4599 21.88 11.2699 21.12 12.0299L18.7 14.4599Z" fill="currentColor"/> </svg></span>
+              <span class="star star--full"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M5.7401 16C5.8501 15.51 5.6501 14.81 5.3001 14.46L2.8701 12.03C2.1101 11.27 1.8101 10.46 2.0301 9.76C2.2601 9.06 2.9701 8.58 4.0301 8.4L7.1501 7.88C7.6001 7.8 8.1501 7.4 8.3601 6.99L10.0801 3.54C10.5801 2.55 11.2601 2 12.0001 2C12.7401 2 13.4201 2.55 13.9201 3.54L15.6401 6.99C15.7701 7.25 16.0401 7.5 16.3301 7.67L5.5601 18.44C5.4201 18.58 5.1801 18.45 5.2201 18.25L5.7401 16Z" fill="currentColor"/> <path d="M18.7 14.4599C18.34 14.8199 18.14 15.5099 18.26 15.9999L18.95 19.0099C19.24 20.2599 19.06 21.1999 18.44 21.6499C18.19 21.8299 17.89 21.9199 17.54 21.9199C17.03 21.9199 16.43 21.7299 15.77 21.3399L12.84 19.5999C12.38 19.3299 11.62 19.3299 11.16 19.5999L8.23005 21.3399C7.12005 21.9899 6.17005 22.0999 5.56005 21.6499C5.33005 21.4799 5.16005 21.2499 5.05005 20.9499L17.21 8.7899C17.67 8.3299 18.32 8.1199 18.95 8.2299L19.96 8.3999C21.02 8.5799 21.73 9.0599 21.96 9.7599C22.18 10.4599 21.88 11.2699 21.12 12.0299L18.7 14.4599Z" fill="currentColor"/> </svg></span>
+              <span class="star star--full"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M5.7401 16C5.8501 15.51 5.6501 14.81 5.3001 14.46L2.8701 12.03C2.1101 11.27 1.8101 10.46 2.0301 9.76C2.2601 9.06 2.9701 8.58 4.0301 8.4L7.1501 7.88C7.6001 7.8 8.1501 7.4 8.3601 6.99L10.0801 3.54C10.5801 2.55 11.2601 2 12.0001 2C12.7401 2 13.4201 2.55 13.9201 3.54L15.6401 6.99C15.7701 7.25 16.0401 7.5 16.3301 7.67L5.5601 18.44C5.4201 18.58 5.1801 18.45 5.2201 18.25L5.7401 16Z" fill="currentColor"/> <path d="M18.7 14.4599C18.34 14.8199 18.14 15.5099 18.26 15.9999L18.95 19.0099C19.24 20.2599 19.06 21.1999 18.44 21.6499C18.19 21.8299 17.89 21.9199 17.54 21.9199C17.03 21.9199 16.43 21.7299 15.77 21.3399L12.84 19.5999C12.38 19.3299 11.62 19.3299 11.16 19.5999L8.23005 21.3399C7.12005 21.9899 6.17005 22.0999 5.56005 21.6499C5.33005 21.4799 5.16005 21.2499 5.05005 20.9499L17.21 8.7899C17.67 8.3299 18.32 8.1199 18.95 8.2299L19.96 8.3999C21.02 8.5799 21.73 9.0599 21.96 9.7599C22.18 10.4599 21.88 11.2699 21.12 12.0299L18.7 14.4599Z" fill="currentColor"/> </svg></span>
+            </span>
+            <p>«هدفون پرو X رو دو هفته پیش خریدم، کیفیت صدا و حذف نویزش واقعاً فوق‌العاده‌ست. ارسالش هم فقط یک روز طول کشید و بسته‌بندی عالی بود.»</p>
+            <footer>
+              <span class="avatar" aria-hidden="true">م.ر</span>
+              <div><cite>مریم رضایی</cite><small>خریدار هدفون پرو X</small></div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial">
+            <span class="stars">
+              <span class="star star--full"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M5.7401 16C5.8501 15.51 5.6501 14.81 5.3001 14.46L2.8701 12.03C2.1101 11.27 1.8101 10.46 2.0301 9.76C2.2601 9.06 2.9701 8.58 4.0301 8.4L7.1501 7.88C7.6001 7.8 8.1501 7.4 8.3601 6.99L10.0801 3.54C10.5801 2.55 11.2601 2 12.0001 2C12.7401 2 13.4201 2.55 13.9201 3.54L15.6401 6.99C15.7701 7.25 16.0401 7.5 16.3301 7.67L5.5601 18.44C5.4201 18.58 5.1801 18.45 5.2201 18.25L5.7401 16Z" fill="currentColor"/> <path d="M18.7 14.4599C18.34 14.8199 18.14 15.5099 18.26 15.9999L18.95 19.0099C19.24 20.2599 19.06 21.1999 18.44 21.6499C18.19 21.8299 17.89 21.9199 17.54 21.9199C17.03 21.9199 16.43 21.7299 15.77 21.3399L12.84 19.5999C12.38 19.3299 11.62 19.3299 11.16 19.5999L8.23005 21.3399C7.12005 21.9899 6.17005 22.0999 5.56005 21.6499C5.33005 21.4799 5.16005 21.2499 5.05005 20.9499L17.21 8.7899C17.67 8.3299 18.32 8.1199 18.95 8.2299L19.96 8.3999C21.02 8.5799 21.73 9.0599 21.96 9.7599C22.18 10.4599 21.88 11.2699 21.12 12.0299L18.7 14.4599Z" fill="currentColor"/> </svg></span>
+              <span class="star star--full"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M5.7401 16C5.8501 15.51 5.6501 14.81 5.3001 14.46L2.8701 12.03C2.1101 11.27 1.8101 10.46 2.0301 9.76C2.2601 9.06 2.9701 8.58 4.0301 8.4L7.1501 7.88C7.6001 7.8 8.1501 7.4 8.3601 6.99L10.0801 3.54C10.5801 2.55 11.2601 2 12.0001 2C12.7401 2 13.4201 2.55 13.9201 3.54L15.6401 6.99C15.7701 7.25 16.0401 7.5 16.3301 7.67L5.5601 18.44C5.4201 18.58 5.1801 18.45 5.2201 18.25L5.7401 16Z" fill="currentColor"/> <path d="M18.7 14.4599C18.34 14.8199 18.14 15.5099 18.26 15.9999L18.95 19.0099C19.24 20.2599 19.06 21.1999 18.44 21.6499C18.19 21.8299 17.89 21.9199 17.54 21.9199C17.03 21.9199 16.43 21.7299 15.77 21.3399L12.84 19.5999C12.38 19.3299 11.62 19.3299 11.16 19.5999L8.23005 21.3399C7.12005 21.9899 6.17005 22.0999 5.56005 21.6499C5.33005 21.4799 5.16005 21.2499 5.05005 20.9499L17.21 8.7899C17.67 8.3299 18.32 8.1199 18.95 8.2299L19.96 8.3999C21.02 8.5799 21.73 9.0599 21.96 9.7599C22.18 10.4599 21.88 11.2699 21.12 12.0299L18.7 14.4599Z" fill="currentColor"/> </svg></span>
+              <span class="star star--full"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M5.7401 16C5.8501 15.51 5.6501 14.81 5.3001 14.46L2.8701 12.03C2.1101 11.27 1.8101 10.46 2.0301 9.76C2.2601 9.06 2.9701 8.58 4.0301 8.4L7.1501 7.88C7.6001 7.8 8.1501 7.4 8.3601 6.99L10.0801 3.54C10.5801 2.55 11.2601 2 12.0001 2C12.7401 2 13.4201 2.55 13.9201 3.54L15.6401 6.99C15.7701 7.25 16.0401 7.5 16.3301 7.67L5.5601 18.44C5.4201 18.58 5.1801 18.45 5.2201 18.25L5.7401 16Z" fill="currentColor"/> <path d="M18.7 14.4599C18.34 14.8199 18.14 15.5099 18.26 15.9999L18.95 19.0099C19.24 20.2599 19.06 21.1999 18.44 21.6499C18.19 21.8299 17.89 21.9199 17.54 21.9199C17.03 21.9199 16.43 21.7299 15.77 21.3399L12.84 19.5999C12.38 19.3299 11.62 19.3299 11.16 19.5999L8.23005 21.3399C7.12005 21.9899 6.17005 22.0999 5.56005 21.6499C5.33005 21.4799 5.16005 21.2499 5.05005 20.9499L17.21 8.7899C17.67 8.3299 18.32 8.1199 18.95 8.2299L19.96 8.3999C21.02 8.5799 21.73 9.0599 21.96 9.7599C22.18 10.4599 21.88 11.2699 21.12 12.0299L18.7 14.4599Z" fill="currentColor"/> </svg></span>
+              <span class="star star--full"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M5.7401 16C5.8501 15.51 5.6501 14.81 5.3001 14.46L2.8701 12.03C2.1101 11.27 1.8101 10.46 2.0301 9.76C2.2601 9.06 2.9701 8.58 4.0301 8.4L7.1501 7.88C7.6001 7.8 8.1501 7.4 8.3601 6.99L10.0801 3.54C10.5801 2.55 11.2601 2 12.0001 2C12.7401 2 13.4201 2.55 13.9201 3.54L15.6401 6.99C15.7701 7.25 16.0401 7.5 16.3301 7.67L5.5601 18.44C5.4201 18.58 5.1801 18.45 5.2201 18.25L5.7401 16Z" fill="currentColor"/> <path d="M18.7 14.4599C18.34 14.8199 18.14 15.5099 18.26 15.9999L18.95 19.0099C19.24 20.2599 19.06 21.1999 18.44 21.6499C18.19 21.8299 17.89 21.9199 17.54 21.9199C17.03 21.9199 16.43 21.7299 15.77 21.3399L12.84 19.5999C12.38 19.3299 11.62 19.3299 11.16 19.5999L8.23005 21.3399C7.12005 21.9899 6.17005 22.0999 5.56005 21.6499C5.33005 21.4799 5.16005 21.2499 5.05005 20.9499L17.21 8.7899C17.67 8.3299 18.32 8.1199 18.95 8.2299L19.96 8.3999C21.02 8.5799 21.73 9.0599 21.96 9.7599C22.18 10.4599 21.88 11.2699 21.12 12.0299L18.7 14.4599Z" fill="currentColor"/> </svg></span>
+              <span class="star star--half"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M13.73 3.51063L15.49 7.03063C15.73 7.52063 16.37 7.99063 16.91 8.08063L20.1 8.61062C22.14 8.95062 22.62 10.4306 21.15 11.8906L18.67 14.3706C18.25 14.7906 18.02 15.6006 18.15 16.1806L18.86 19.2506C19.42 21.6806 18.13 22.6206 15.98 21.3506L12.99 19.5806C12.45 19.2606 11.56 19.2606 11.01 19.5806L8.02003 21.3506C5.88003 22.6206 4.58003 21.6706 5.14003 19.2506L5.85003 16.1806C5.98003 15.6006 5.75003 14.7906 5.33003 14.3706L2.85003 11.8906C1.39003 10.4306 1.86003 8.95062 3.90003 8.61062L7.09003 8.08063C7.62003 7.99063 8.26003 7.52063 8.50003 7.03063L10.26 3.51063C11.22 1.60063 12.78 1.60063 13.73 3.51063Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></span>
+            </span>
+            <p>«لپ‌تاپ استورم رو برای کارهای رندر و مهندسی گرفتم، عملکرد گرافیک و خنک‌کننده‌اش عالیه. تیم پشتیبانی هم خیلی سریع به سؤالاتم پاسخ دادند.»</p>
+            <footer>
+              <span class="avatar" aria-hidden="true">ع.ک</span>
+              <div><cite>علی کریمی</cite><small>خریدار لپ‌تاپ گیمینگ استورم</small></div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial">
+            <span class="stars">
+              <span class="star star--full"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M5.7401 16C5.8501 15.51 5.6501 14.81 5.3001 14.46L2.8701 12.03C2.1101 11.27 1.8101 10.46 2.0301 9.76C2.2601 9.06 2.9701 8.58 4.0301 8.4L7.1501 7.88C7.6001 7.8 8.1501 7.4 8.3601 6.99L10.0801 3.54C10.5801 2.55 11.2601 2 12.0001 2C12.7401 2 13.4201 2.55 13.9201 3.54L15.6401 6.99C15.7701 7.25 16.0401 7.5 16.3301 7.67L5.5601 18.44C5.4201 18.58 5.1801 18.45 5.2201 18.25L5.7401 16Z" fill="currentColor"/> <path d="M18.7 14.4599C18.34 14.8199 18.14 15.5099 18.26 15.9999L18.95 19.0099C19.24 20.2599 19.06 21.1999 18.44 21.6499C18.19 21.8299 17.89 21.9199 17.54 21.9199C17.03 21.9199 16.43 21.7299 15.77 21.3399L12.84 19.5999C12.38 19.3299 11.62 19.3299 11.16 19.5999L8.23005 21.3399C7.12005 21.9899 6.17005 22.0999 5.56005 21.6499C5.33005 21.4799 5.16005 21.2499 5.05005 20.9499L17.21 8.7899C17.67 8.3299 18.32 8.1199 18.95 8.2299L19.96 8.3999C21.02 8.5799 21.73 9.0599 21.96 9.7599C22.18 10.4599 21.88 11.2699 21.12 12.0299L18.7 14.4599Z" fill="currentColor"/> </svg></span>
+              <span class="star star--full"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M5.7401 16C5.8501 15.51 5.6501 14.81 5.3001 14.46L2.8701 12.03C2.1101 11.27 1.8101 10.46 2.0301 9.76C2.2601 9.06 2.9701 8.58 4.0301 8.4L7.1501 7.88C7.6001 7.8 8.1501 7.4 8.3601 6.99L10.0801 3.54C10.5801 2.55 11.2601 2 12.0001 2C12.7401 2 13.4201 2.55 13.9201 3.54L15.6401 6.99C15.7701 7.25 16.0401 7.5 16.3301 7.67L5.5601 18.44C5.4201 18.58 5.1801 18.45 5.2201 18.25L5.7401 16Z" fill="currentColor"/> <path d="M18.7 14.4599C18.34 14.8199 18.14 15.5099 18.26 15.9999L18.95 19.0099C19.24 20.2599 19.06 21.1999 18.44 21.6499C18.19 21.8299 17.89 21.9199 17.54 21.9199C17.03 21.9199 16.43 21.7299 15.77 21.3399L12.84 19.5999C12.38 19.3299 11.62 19.3299 11.16 19.5999L8.23005 21.3399C7.12005 21.9899 6.17005 22.0999 5.56005 21.6499C5.33005 21.4799 5.16005 21.2499 5.05005 20.9499L17.21 8.7899C17.67 8.3299 18.32 8.1199 18.95 8.2299L19.96 8.3999C21.02 8.5799 21.73 9.0599 21.96 9.7599C22.18 10.4599 21.88 11.2699 21.12 12.0299L18.7 14.4599Z" fill="currentColor"/> </svg></span>
+              <span class="star star--full"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M5.7401 16C5.8501 15.51 5.6501 14.81 5.3001 14.46L2.8701 12.03C2.1101 11.27 1.8101 10.46 2.0301 9.76C2.2601 9.06 2.9701 8.58 4.0301 8.4L7.1501 7.88C7.6001 7.8 8.1501 7.4 8.3601 6.99L10.0801 3.54C10.5801 2.55 11.2601 2 12.0001 2C12.7401 2 13.4201 2.55 13.9201 3.54L15.6401 6.99C15.7701 7.25 16.0401 7.5 16.3301 7.67L5.5601 18.44C5.4201 18.58 5.1801 18.45 5.2201 18.25L5.7401 16Z" fill="currentColor"/> <path d="M18.7 14.4599C18.34 14.8199 18.14 15.5099 18.26 15.9999L18.95 19.0099C19.24 20.2599 19.06 21.1999 18.44 21.6499C18.19 21.8299 17.89 21.9199 17.54 21.9199C17.03 21.9199 16.43 21.7299 15.77 21.3399L12.84 19.5999C12.38 19.3299 11.62 19.3299 11.16 19.5999L8.23005 21.3399C7.12005 21.9899 6.17005 22.0999 5.56005 21.6499C5.33005 21.4799 5.16005 21.2499 5.05005 20.9499L17.21 8.7899C17.67 8.3299 18.32 8.1199 18.95 8.2299L19.96 8.3999C21.02 8.5799 21.73 9.0599 21.96 9.7599C22.18 10.4599 21.88 11.2699 21.12 12.0299L18.7 14.4599Z" fill="currentColor"/> </svg></span>
+              <span class="star star--full"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M5.7401 16C5.8501 15.51 5.6501 14.81 5.3001 14.46L2.8701 12.03C2.1101 11.27 1.8101 10.46 2.0301 9.76C2.2601 9.06 2.9701 8.58 4.0301 8.4L7.1501 7.88C7.6001 7.8 8.1501 7.4 8.3601 6.99L10.0801 3.54C10.5801 2.55 11.2601 2 12.0001 2C12.7401 2 13.4201 2.55 13.9201 3.54L15.6401 6.99C15.7701 7.25 16.0401 7.5 16.3301 7.67L5.5601 18.44C5.4201 18.58 5.1801 18.45 5.2201 18.25L5.7401 16Z" fill="currentColor"/> <path d="M18.7 14.4599C18.34 14.8199 18.14 15.5099 18.26 15.9999L18.95 19.0099C19.24 20.2599 19.06 21.1999 18.44 21.6499C18.19 21.8299 17.89 21.9199 17.54 21.9199C17.03 21.9199 16.43 21.7299 15.77 21.3399L12.84 19.5999C12.38 19.3299 11.62 19.3299 11.16 19.5999L8.23005 21.3399C7.12005 21.9899 6.17005 22.0999 5.56005 21.6499C5.33005 21.4799 5.16005 21.2499 5.05005 20.9499L17.21 8.7899C17.67 8.3299 18.32 8.1199 18.95 8.2299L19.96 8.3999C21.02 8.5799 21.73 9.0599 21.96 9.7599C22.18 10.4599 21.88 11.2699 21.12 12.0299L18.7 14.4599Z" fill="currentColor"/> </svg></span>
+              <span class="star star--empty"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M13.73 3.51063L15.49 7.03063C15.73 7.52063 16.37 7.99063 16.91 8.08063L20.1 8.61062C22.14 8.95062 22.62 10.4306 21.15 11.8906L18.67 14.3706C18.25 14.7906 18.02 15.6006 18.15 16.1806L18.86 19.2506C19.42 21.6806 18.13 22.6206 15.98 21.3506L12.99 19.5806C12.45 19.2606 11.56 19.2606 11.01 19.5806L8.02003 21.3506C5.88003 22.6206 4.58003 21.6706 5.14003 19.2506L5.85003 16.1806C5.98003 15.6006 5.75003 14.7906 5.33003 14.3706L2.85003 11.8906C1.39003 10.4306 1.86003 8.95062 3.90003 8.61062L7.09003 8.08063C7.62003 7.99063 8.26003 7.52063 8.50003 7.03063L10.26 3.51063C11.22 1.60063 12.78 1.60063 13.73 3.51063Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></span>
+            </span>
+            <p>«ساعت هوشمند فیت پرو صفحه‌نمایش امولد خیلی درخشانی داره، حسگرهای ضربان قلب و خوابش دقیقه و شارژدهی یک هفته‌ایش واقعاً راحتم کرده.»</p>
+            <footer>
+              <span class="avatar" aria-hidden="true">س.ح</span>
+              <div><cite>سارا حسینی</cite><small>خریدار ساعت هوشمند فیت پرو</small></div>
+            </footer>
+          </blockquote>
+
+        </div>
+        <div class="testimonial-controls">
+          <button type="button" id="testimonial-prev" class="icon-btn icon-btn--outline" aria-label="نظر قبلی">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M8.90991 19.9201L15.4299 13.4001C16.1999 12.6301 16.1999 11.3701 15.4299 10.6001L8.90991 4.08008" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+          </button>
+          <div class="testimonial-dots" id="testimonial-dots"></div>
+          <button type="button" id="testimonial-next" class="icon-btn icon-btn--outline" aria-label="نظر بعدی">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M14.9998 19.9201L8.47984 13.4001C7.70984 12.6301 7.70984 11.3701 8.47984 10.6001L14.9998 4.08008" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== سوالات متداول (FAQ) ===================== -->
+  <section class="section faq-section" id="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>سوالات متداول خریداران</h2>
+        <p>پاسخ به پرتکرارترین پرسش‌ها درباره سفارش، ارسال و گارانتی روشا</p>
+      </div>
+
+      <div class="faq-accordion reveal">
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>سفارش‌ها چگونه و در چه زمانی ارسال می‌شوند؟</span>
+            <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M6 12H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M12 18V6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></span>
+          </button>
+          <div class="faq-answer">
+            <p>سفارش‌های شهر تهران در کمتر از ۲۴ ساعت کاری با پیک ویژه ارسال می‌گردند. برای سایر استان‌ها ارسال با پست پیشتاز و تیپاکس ظرف ۲۴ الی ۷۲ ساعت به دست مشتری می‌رسد. هزینه ارسال برای خریدهای بالای ۲ میلیون تومان کاملاً رایگان است.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>شرایط بازگشت کالا و مهلت تست چگونه است؟</span>
+            <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M6 12H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M12 18V6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></span>
+          </button>
+          <div class="faq-answer">
+            <p>تمامی کالاهای روشا دارای ۷ روز ضمانت بازگشت و سلامت فیزیکی هستند. در صورت وجود هرگونه ایراد فنی، عدم تطابق کالا یا اشکال کارخانه‌ای، کالا بدون هیچ هزینه‌ای تعویض یا مبلغ کامل عودت داده می‌شود.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>آیا کالاها با گارانتی اصلی ارائه می‌شوند؟</span>
+            <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M6 12H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M12 18V6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></span>
+          </button>
+          <div class="faq-answer">
+            <p>بله، ۱۰۰٪ کالاهای موجود در فروشگاه روشا اورجینال بوده و دارای گارانتی رسمی ۱۸ تا ۲۴ ماهه شرکتی و کد رجیستری معتبر همتا (برای گوشی‌های همراه) هستند.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>چه روش‌هایی برای پرداخت سفارش وجود دارد؟</span>
+            <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M6 12H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M12 18V6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></span>
+          </button>
+          <div class="faq-answer">
+            <p>شما می‌توانید از طریق درگاه‌های پرداخت امن اینترنتی شاپرک (بانک‌های سامان، ملت، پارسیان و زرین‌پال) با تمامی کارت‌های عضو شتاب پرداخت کنید. همچنین در شهر تهران امکان پرداخت در محل (COD) نیز فراهم است.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>چگونه می‌توانم وضعیت سفارش خود را پیگیری کنم؟</span>
+            <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M6 12H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M12 18V6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></span>
+          </button>
+          <div class="faq-answer">
+            <p>پس از ثبت خرید، یک کد پیگیری یکتا (مانند RSH-84210) دریافت می‌کنید. با وارد کردن این کد در بخش «پیگیری سفارش» بالای سایت، مراحل تایید، بسته‌بندی و تحویل به پست را به صورت لحظه‌ای مشاهده خواهید کرد.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== تماس با ما (Contact Section) ===================== -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>ارتباط مستقیم با روشا</h2>
+        <p>همواره آماده پاسخگویی، مشاوره قبل از خرید و شنیدن نظرات ارزشمند شما هستیم</p>
+      </div>
+
+      <div class="contact-grid reveal">
+        <div class="contact-info-card">
+          <h3>اطلاعات تماس و دفتر مرکزی</h3>
+          <p>برای دریافت مشاوره تخصصی یا پیگیری درخواست‌ها می‌توانید از راه‌های زیر با ما در ارتباط باشید:</p>
+          
+          <ul class="contact-info-list">
+            <li>
+              <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M21.97 18.33C21.97 18.69 21.89 19.06 21.72 19.42C21.55 19.78 21.33 20.12 21.04 20.44C20.55 20.98 20.01 21.37 19.4 21.62C18.8 21.87 18.15 22 17.45 22C16.43 22 15.34 21.76 14.19 21.27C13.04 20.78 11.89 20.12 10.75 19.29C9.6 18.45 8.51 17.52 7.47 16.49C6.44 15.45 5.51 14.36 4.68 13.22C3.86 12.08 3.2 10.94 2.72 9.81C2.24 8.67 2 7.58 2 6.54C2 5.86 2.12 5.21 2.36 4.61C2.6 4 2.98 3.44 3.51 2.94C4.15 2.31 4.85 2 5.59 2C5.87 2 6.15 2.06 6.4 2.18C6.66 2.3 6.89 2.48 7.07 2.74L9.39 6.01C9.57 6.26 9.7 6.49 9.79 6.71C9.88 6.92 9.93 7.13 9.93 7.32C9.93 7.56 9.86 7.8 9.72 8.03C9.59 8.26 9.4 8.5 9.16 8.74L8.4 9.53C8.29 9.64 8.24 9.77 8.24 9.93C8.24 10.01 8.25 10.08 8.27 10.16C8.3 10.24 8.33 10.3 8.35 10.36C8.53 10.69 8.84 11.12 9.28 11.64C9.73 12.16 10.21 12.69 10.73 13.22C11.27 13.75 11.79 14.24 12.32 14.69C12.84 15.13 13.27 15.43 13.61 15.61C13.66 15.63 13.72 15.66 13.79 15.69C13.87 15.72 13.95 15.73 14.04 15.73C14.21 15.73 14.34 15.67 14.45 15.56L15.21 14.81C15.46 14.56 15.7 14.37 15.93 14.25C16.16 14.11 16.39 14.04 16.64 14.04C16.83 14.04 17.03 14.08 17.25 14.17C17.47 14.26 17.7 14.39 17.95 14.56L21.26 16.91C21.52 17.09 21.7 17.3 21.81 17.55C21.91 17.8 21.97 18.05 21.97 18.33Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"/> </svg></span>
+              <div>
+                <strong>شماره تماس پشتیبانی</strong>
+                <span>۰۲۱-۸۸۹۹۰۰۱۱ (شنبه تا پنجشنبه ۸ الی ۲۱)</span>
+              </div>
+            </li>
+            <li>
+              <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M17 20.5H7C4 20.5 2 19 2 15.5V8.5C2 5 4 3.5 7 3.5H17C20 3.5 22 5 22 8.5V15.5C22 19 20 20.5 17 20.5Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M17 9L13.87 11.5C12.84 12.32 11.15 12.32 10.12 11.5L7 9" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> </svg></span>
+              <div>
+                <strong>ایمیل سازمانی</strong>
+                <span>support@rosha-digital.ir</span>
+              </div>
+            </li>
+            <li>
+              <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 13.4295C13.7231 13.4295 15.12 12.0326 15.12 10.3095C15.12 8.58633 13.7231 7.18945 12 7.18945C10.2769 7.18945 8.88 8.58633 8.88 10.3095C8.88 12.0326 10.2769 13.4295 12 13.4295Z" stroke="currentColor" stroke-width="1.5"/> <path d="M3.61995 8.49C5.58995 -0.169998 18.42 -0.159997 20.38 8.5C21.53 13.58 18.37 17.88 15.6 20.54C13.59 22.48 10.41 22.48 8.38995 20.54C5.62995 17.88 2.46995 13.57 3.61995 8.49Z" stroke="currentColor" stroke-width="1.5"/> </svg></span>
+              <div>
+                <strong>آدرس دفتر روشا</strong>
+                <span>تهران، خیابان ولیعصر، بالاتر از میدان ونک، برج فناوری روشا، طبقه ۸</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="contact-trust-badges">
+            <span>دارای نماد اعتماد الکترونیکی (اینماد)</span>
+            <span>عضو اتحادیه کسب‌وکارهای مجازی</span>
+          </div>
+        </div>
+
+        <form class="contact-form-card" id="contact-form" novalidate>
+          <h3>ارسال پیام به کارشناسان</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="c-name">نام و نام خانوادگی *</label>
+              <input type="text" id="c-name" placeholder="مثال: علی احمدی" required>
+            </div>
+            <div class="form-group">
+              <label for="c-phone">شماره تماس (اختیاری)</label>
+              <input type="tel" id="c-phone" placeholder="۰۹xxxxxxxxx" dir="ltr">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="c-email">ایمیل معتبر *</label>
+              <input type="email" id="c-email" placeholder="name@example.com" required dir="ltr">
+            </div>
+            <div class="form-group">
+              <label for="c-subject">موضوع پیام</label>
+              <select id="c-subject">
+                <option value="مشاوره خرید">مشاوره قبل از خرید کالا</option>
+                <option value="پیگیری سفارش">پیگیری وضعیت سفارش</option>
+                <option value="گارانتی و خدمات">خدمات پس از فروش و گارانتی</option>
+                <option value="انتقاد و پیشنهاد">پیشنهاد و انتقاد</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="c-message">متن پیام شما *</label>
+            <textarea id="c-message" rows="4" placeholder="پیام یا پرسش خود را به صورت کامل بنویسید…" required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--block">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M7.40005 6.32015L15.8901 3.49015C19.7001 2.22015 21.7701 4.30015 20.5101 8.11015L17.6801 16.6002C15.7801 22.3102 12.6601 22.3102 10.7601 16.6002L9.92005 14.0802L7.40005 13.2402C1.69005 11.3402 1.69005 8.23015 7.40005 6.32015Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M10.11 13.6505L13.69 10.0605" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+            ارسال پیام
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== خبرنامه ===================== -->
+  <section class="newsletter">
+    <div class="container newsletter__inner reveal">
+      <h2>از جدیدترین تخفیف‌ها و کالاهای روز باخبر شوید</h2>
+      <p>با عضویت در خبرنامه، کد تخفیف ۱۰ درصدی اولین خرید (FIRST) را دریافت کنید.</p>
+      <form id="newsletter-form" class="newsletter__form" novalidate>
+        <label class="visually-hidden" for="newsletter-email">ایمیل خود را وارد کنید</label>
+        <input type="email" id="newsletter-email" placeholder="ایمیل خود را وارد کنید…" required autocomplete="email">
+        <button type="submit" class="btn btn--gold">عضویت در خبرنامه</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== فوتر ===================== -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="#hero" class="logo">
+        <span class="logo__mark" aria-hidden="true"></span>
+        <span class="logo__text">روشا</span>
+      </a>
+      <p>فروشگاه آنلاین برتر محصولات دیجیتال با تمرکز بر اصالت کالا، سرعت تحویل و تجربه خریدی لوکس و مطمئن.</p>
+      <div class="social-links">
+        <a href="#" aria-label="اینستاگرام روشا"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M9 22H15C20 22 22 20 22 15V9C22 4 20 2 15 2H9C4 2 2 4 2 9V15C2 20 4 22 9 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M12 15.5C13.933 15.5 15.5 13.933 15.5 12C15.5 10.067 13.933 8.5 12 8.5C10.067 8.5 8.5 10.067 8.5 12C8.5 13.933 10.067 15.5 12 15.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M17.6361 7H17.6477" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/> </svg></a>
+        <a href="#" aria-label="تلگرام روشا"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M7.40005 6.32015L15.8901 3.49015C19.7001 2.22015 21.7701 4.30015 20.5101 8.11015L17.6801 16.6002C15.7801 22.3102 12.6601 22.3102 10.7601 16.6002L9.92005 14.0802L7.40005 13.2402C1.69005 11.3402 1.69005 8.23015 7.40005 6.32015Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M10.11 13.6505L13.69 10.0605" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></a>
+        <a href="#" aria-label="واتس‌اپ روشا"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M6.9 20.6C8.4 21.5 10.2 22 12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 13.8 2.5 15.5 3.3 17L2.44044 20.306C2.24572 21.0549 2.93892 21.7317 3.68299 21.5191L6.9 20.6Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M16.5 14.8485C16.5 15.0105 16.4639 15.177 16.3873 15.339C16.3107 15.501 16.2116 15.654 16.0809 15.798C15.86 16.041 15.6167 16.2165 15.3418 16.329C15.0714 16.4415 14.7784 16.5 14.4629 16.5C14.0033 16.5 13.512 16.392 12.9937 16.1715C12.4755 15.951 11.9572 15.654 11.4434 15.2805C10.9251 14.9025 10.4339 14.484 9.9652 14.0205C9.501 13.5525 9.08187 13.062 8.70781 12.549C8.33826 12.036 8.04081 11.523 7.82449 11.0145C7.60816 10.5015 7.5 10.011 7.5 9.543C7.5 9.237 7.55408 8.9445 7.66224 8.6745C7.77041 8.4 7.94166 8.148 8.18052 7.923C8.46895 7.6395 8.78443 7.5 9.11793 7.5C9.24412 7.5 9.37031 7.527 9.48297 7.581C9.60015 7.635 9.70381 7.716 9.78493 7.833L10.8305 9.3045C10.9116 9.417 10.9702 9.5205 11.0108 9.6195C11.0513 9.714 11.0739 9.8085 11.0739 9.894C11.0739 10.002 11.0423 10.11 10.9792 10.2135C10.9206 10.317 10.835 10.425 10.7268 10.533L10.3843 10.8885C10.3348 10.938 10.3122 10.9965 10.3122 11.0685C10.3122 11.1045 10.3167 11.136 10.3257 11.172C10.3393 11.208 10.3528 11.235 10.3618 11.262C10.4429 11.4105 10.5826 11.604 10.7809 11.838C10.9837 12.072 11.2 12.3105 11.4344 12.549C11.6778 12.7875 11.9121 13.008 12.151 13.2105C12.3853 13.4085 12.5791 13.5435 12.7323 13.6245C12.7549 13.6335 12.7819 13.647 12.8135 13.6605C12.8495 13.674 12.8856 13.6785 12.9261 13.6785C13.0028 13.6785 13.0613 13.6515 13.1109 13.602L13.4534 13.2645C13.5661 13.152 13.6743 13.0665 13.7779 13.0125C13.8816 12.9495 13.9852 12.918 14.0979 12.918C14.1835 12.918 14.2737 12.936 14.3728 12.9765C14.472 13.017 14.5756 13.0755 14.6883 13.152L16.18 14.2095C16.2972 14.2905 16.3783 14.385 16.4279 14.4975C16.473 14.61 16.5 14.7225 16.5 14.8485Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"/> </svg></a>
+      </div>
+    </div>
+
+    <nav class="footer-col" aria-label="فروشگاه">
+      <h3>فروشگاه</h3>
+      <ul>
+        <li><a href="products.html">همه محصولات</a></li>
+        <li><a href="products.html?category=mobile">گوشی‌های موبایل</a></li>
+        <li><a href="products.html?category=laptop">لپ‌تاپ‌ها</a></li>
+        <li><a href="products.html?category=audio">هدفون و اسپیکر</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-label="خدمات مشتریان">
+      <h3>خدمات مشتریان</h3>
+      <ul>
+        <li><a href="tracking.html">پیگیری سفارش</a></li>
+        <li><a href="cart.html">سبد خرید</a></li>
+        <li><a href="faq.html">سوالات متداول</a></li>
+        <li><a href="contact.html">تماس با پشتیبانی</a></li>
+        <li><a href="about.html">درباره ما</a></li>
+        <li><a href="admin.html" target="_blank" style="color:var(--gold);"><i class="isax isax-setting-2" style="vertical-align:middle;margin-left:4px;"></i>پنل مدیریت فروشگاه</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-label="کدهای تخفیف">
+      <h3>کدهای تخفیف فعال</h3>
+      <ul class="coupon-badges-list">
+        <li><code>ROSHA40</code> <small>۴۰٪ تخفیف</small></li>
+        <li><code>DIGITAL</code> <small>۱۵٪ تخفیف</small></li>
+        <li><code>FIRST</code> <small>۱۰٪ تخفیف اول</small></li>
+        <li><code>NOROOZ</code> <small>۲۰٪ جشنواره</small></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© <span id="current-year"></span> فروشگاه روشا. تمامی حقوق برای روشا محفوظ است.</p>
+    <div class="payment-badges" aria-label="درگاه‌های پرداخت معتبر">
+      <span>شبکه شاپرک</span><span>بانک سامان</span><span>بانک ملت</span><span>زرین‌پال</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== کشوی سبد خرید ===================== -->
+<div class="overlay" id="cart-overlay"></div>
+<aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-label="سبد خرید">
+  <div class="cart-drawer__head">
+    <h2>سبد خرید من</h2>
+    <button type="button" class="icon-btn" id="cart-close" aria-label="بستن سبد خرید">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9.17004 14.8299L14.83 9.16992" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M14.83 14.8299L9.17004 9.16992" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+    </button>
+  </div>
+  <ul class="cart-items" id="cart-items"></ul>
+  <div class="cart-empty" id="cart-empty">
+    <span class="empty-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M2 2H3.74001C4.82001 2 5.67 2.93 5.58 4L4.75 13.96C4.61 15.59 5.89999 16.99 7.53999 16.99H18.19C19.63 16.99 20.89 15.81 21 14.38L21.54 6.88C21.66 5.22 20.4 3.87 18.73 3.87H5.82001" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M16.25 22C16.9404 22 17.5 21.4404 17.5 20.75C17.5 20.0596 16.9404 19.5 16.25 19.5C15.5596 19.5 15 20.0596 15 20.75C15 21.4404 15.5596 22 16.25 22Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M8.25 22C8.94036 22 9.5 21.4404 9.5 20.75C9.5 20.0596 8.94036 19.5 8.25 19.5C7.55964 19.5 7 20.0596 7 20.75C7 21.4404 7.55964 22 8.25 22Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9 8H21" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> </svg></span>
+    <p>سبد خرید شما خالی است</p>
+    <a href="#featured" class="btn btn--outline btn--sm" id="cart-empty-browse">مشاهده محصولات فروشگاه</a>
+  </div>
+  <div class="cart-drawer__foot">
+    <div class="cart-summary-lines">
+      <div class="cart-total-row">
+        <span>مبلغ کالاها</span>
+        <strong id="cart-subtotal">۰ تومان</strong>
+      </div>
+      <div class="cart-total-row cart-total-row--shipping">
+        <span>هزینه ارسال</span>
+        <span id="cart-shipping-text">محاسبه در تسویه</span>
+      </div>
+    </div>
+    <div class="cart-drawer__actions">
+      <button type="button" class="btn btn--outline" id="cart-continue">ادامه خرید</button>
+      <button type="button" class="btn btn--primary" id="cart-checkout-btn">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M9.57 5.92969L3.5 11.9997L9.57 18.0697" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M20.4999 12H3.66992" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+        تکمیل خرید و پرداخت
+      </button>
+    </div>
+  </div>
+</aside>
+
+<!-- ===================== کشوی علاقه‌مندی‌ها ===================== -->
+<div class="overlay" id="wishlist-overlay"></div>
+<aside class="cart-drawer wishlist-drawer" id="wishlist-drawer" role="dialog" aria-modal="true" aria-label="لیست علاقه‌مندی‌ها">
+  <div class="cart-drawer__head">
+    <h2>علاقه‌مندی‌های من</h2>
+    <button type="button" class="icon-btn" id="wishlist-close" aria-label="بستن علاقه‌مندی‌ها">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9.17004 14.8299L14.83 9.16992" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M14.83 14.8299L9.17004 9.16992" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+    </button>
+  </div>
+  <ul class="cart-items wishlist-items" id="wishlist-items"></ul>
+  <div class="cart-empty" id="wishlist-empty">
+    <span class="empty-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12.62 20.8096C12.28 20.9296 11.72 20.9296 11.38 20.8096C8.48 19.8196 2 15.6896 2 8.68961C2 5.59961 4.49 3.09961 7.56 3.09961C9.38 3.09961 10.99 3.97961 12 5.33961C13.01 3.97961 14.63 3.09961 16.44 3.09961C19.51 3.09961 22 5.59961 22 8.68961C22 15.6896 15.52 19.8196 12.62 20.8096Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></span>
+    <p>هنوز کالایی به علاقه‌مندی‌ها اضافه نکرده‌اید</p>
+    <a href="#featured" class="btn btn--outline btn--sm" id="wishlist-empty-browse">مشاهده محصولات</a>
+  </div>
+  <div class="cart-drawer__foot">
+    <button type="button" class="btn btn--outline btn--block" id="wishlist-close-btn">بستن</button>
+  </div>
+</aside>
+
+<!-- ===================== مودال مشاهده سریع ===================== -->
+<div class="overlay" id="quickview-overlay"></div>
+<div class="modal" id="quickview-modal" role="dialog" aria-modal="true" aria-label="مشاهده سریع محصول">
+  <button type="button" class="modal__close" id="quickview-close" aria-label="بستن">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9.17004 14.8299L14.83 9.16992" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M14.83 14.8299L9.17004 9.16992" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+  </button>
+  <div class="quickview" id="quickview-body"></div>
+</div>
+
+<!-- ===================== مودال تسویه حساب مرحله‌ای ===================== -->
+<div class="overlay" id="checkout-overlay"></div>
+<div class="modal checkout-modal" id="checkout-modal" role="dialog" aria-modal="true" aria-label="تسویه حساب و ثبت سفارش">
+  <button type="button" class="modal__close" id="checkout-close" aria-label="بستن تسویه حساب">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9.17004 14.8299L14.83 9.16992" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M14.83 14.8299L9.17004 9.16992" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+  </button>
+  
+  <div class="checkout-container">
+    <div class="checkout-header">
+      <h2>تکمیل سفارش و تسویه حساب</h2>
+      <div class="checkout-steps-bar" role="tablist">
+        <div class="step-indicator is-active" id="step-ind-1">
+          <span class="step-num">۱</span>
+          <span class="step-title">سبد و تخفیف</span>
+        </div>
+        <div class="step-sep"></div>
+        <div class="step-indicator" id="step-ind-2">
+          <span class="step-num">۲</span>
+          <span class="step-title">اطلاعات ارسال</span>
+        </div>
+        <div class="step-sep"></div>
+        <div class="step-indicator" id="step-ind-3">
+          <span class="step-num">۳</span>
+          <span class="step-title">روش پرداخت</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- گام ۱: بررسی اقلام و کد تخفیف -->
+    <div class="checkout-pane is-active" id="checkout-pane-1">
+      <div class="checkout-items-preview" id="checkout-items-list"></div>
+
+      <div class="coupon-section">
+        <label for="checkout-coupon-input" class="coupon-label">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M19.5 12.5C19.5 11.12 20.62 10 22 10V9C22 5 21 4 17 4H7C3 4 2 5 2 9V9.5C3.38 9.5 4.5 10.62 4.5 12C4.5 13.38 3.38 14.5 2 14.5V15C2 19 3 20 7 20H17C21 20 22 19 22 15C20.62 15 19.5 13.88 19.5 12.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9 14.75L15 8.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M14.9945 14.75H15.0035" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/> <path d="M8.99451 9.25H9.00349" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+          کد تخفیف دارید؟
+        </label>
+        <div class="coupon-input-group">
+          <input type="text" id="checkout-coupon-input" placeholder="مثال: ROSHA40 یا DIGITAL" autocomplete="off">
+          <button type="button" class="btn btn--gold" id="apply-coupon-btn">اعمال کد</button>
+        </div>
+        <div class="applied-coupon-tag" id="applied-coupon-tag" hidden>
+          <span class="coupon-info-text" id="coupon-info-text"></span>
+          <button type="button" class="remove-coupon-btn" id="remove-coupon-btn" aria-label="حذف کوپن">×</button>
+        </div>
+        <div class="quick-coupons-hint">
+          <span>کدهای پیشنهادی:</span>
+          <button type="button" class="chip-coupon" data-code="ROSHA40">ROSHA40 (۴۰٪)</button>
+          <button type="button" class="chip-coupon" data-code="DIGITAL">DIGITAL (۱۵٪)</button>
+          <button type="button" class="chip-coupon" data-code="FIRST">FIRST (۱۰٪)</button>
+        </div>
+      </div>
+
+      <div class="order-cost-breakdown">
+        <div class="cost-row"><span>جمع خرید کالاها:</span><strong id="chk-subtotal">۰ تومان</strong></div>
+        <div class="cost-row cost-row--discount" id="chk-discount-row" hidden>
+          <span>تخفیف اعمال‌شده:</span><strong id="chk-discount">-۰ تومان</strong>
+        </div>
+        <div class="cost-row"><span>هزینه ارسال:</span><strong id="chk-shipping">رایگان</strong></div>
+        <div class="cost-row cost-row--total"><span>مبلغ قابل پرداخت:</span><strong id="chk-grandtotal">۰ تومان</strong></div>
+      </div>
+
+      <div class="checkout-footer-nav">
+        <button type="button" class="btn btn--outline" id="chk-back-to-cart">بازگشت به سبد</button>
+        <button type="button" class="btn btn--primary btn--lg" id="chk-to-step-2">مرحله بعد: اطلاعات تحویل ➔</button>
+      </div>
+    </div>
+
+    <!-- گام ۲: مشخصات تحویل‌گیرنده و آدرس -->
+    <div class="checkout-pane" id="checkout-pane-2">
+      <form id="shipping-form" class="shipping-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ship-name">نام و نام خانوادگی تحویل‌گیرنده *</label>
+            <input type="text" id="ship-name" placeholder="مثال: محمدرضا کمالی" required>
+          </div>
+          <div class="form-group">
+            <label for="ship-phone">شماره همراه (جهت پیامک وضعیت) *</label>
+            <input type="tel" id="ship-phone" placeholder="۰۹۱۲۳۴۵۶۷۸۹" required dir="ltr">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ship-province">استان *</label>
+            <select id="ship-province" required></select>
+          </div>
+          <div class="form-group">
+            <label for="ship-city">شهر *</label>
+            <select id="ship-city" required></select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="ship-address">آدرس پستی دقیق *</label>
+          <textarea id="ship-address" rows="2" placeholder="خیابان، کوچه، پلاک، زنگ و واحد…" required></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ship-postal">کد پستی (۱۰ رقمی)</label>
+            <input type="text" id="ship-postal" placeholder="مثال: ۱۴۵۷۸۹۶۵۲۱" maxlength="10" dir="ltr">
+          </div>
+          <div class="form-group">
+            <label for="ship-method">شیوه ارسال مرسوله</label>
+            <select id="ship-method">
+              <option value="express">ارسال اکسپرس ویژه ۲۴ ساعته (رایگان بالای ۲ م.ت)</option>
+              <option value="post">پست پیشتاز سراسری</option>
+              <option value="tipax">تیپاکس سریع بین‌شهری (+ ۲۵,۰۰۰ تومان)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="checkout-footer-nav">
+          <button type="button" class="btn btn--outline" id="chk-back-to-1">بازگشت</button>
+          <button type="button" class="btn btn--primary btn--lg" id="chk-to-step-3">مرحله بعد: پرداخت ➔</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- گام ۳: تایید نهایی و انتخاب روش پرداخت -->
+    <div class="checkout-pane" id="checkout-pane-3">
+      <div class="payment-selection-box">
+        <h3>انتخاب روش پرداخت</h3>
+        
+        <label class="payment-method-card is-selected">
+          <input type="radio" name="payment_choice" value="online" checked>
+          <div class="pm-info">
+            <div class="pm-title">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M2 12.6104H19" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M19 10.2798V17.4298C18.97 20.2798 18.19 20.9998 15.22 20.9998H5.78003C2.76003 20.9998 2 20.2498 2 17.2698V10.2798C2 7.5798 2.63 6.70981 5 6.56981C5.24 6.55981 5.50003 6.5498 5.78003 6.5498H15.22C18.24 6.5498 19 7.2998 19 10.2798Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M22 6.73V13.72C22 16.42 21.37 17.29 19 17.43V10.28C19 7.3 18.24 6.55 15.22 6.55H5.78003C5.50003 6.55 5.24 6.56 5 6.57C5.03 3.72 5.81003 3 8.78003 3H18.22C21.24 3 22 3.75 22 6.73Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M5.25 17.8096H6.96997" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9.10999 17.8096H12.55" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+              <strong>پرداخت آنلاین با کلیه کارت‌های بانکی عضو شتاب</strong>
+            </div>
+            <p>اتصال سریع به شبکه امن شاپرک با درگاه بانک‌های سامان، ملت و پارسیان</p>
+          </div>
+        </label>
+
+        <label class="payment-method-card">
+          <input type="radio" name="payment_choice" value="cod">
+          <div class="pm-info">
+            <div class="pm-title">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 14H13C14.1 14 15 13.1 15 12V2H6C4.5 2 3.19001 2.82999 2.51001 4.04999" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M2 17C2 18.66 3.34 20 5 20H6C6 18.9 6.9 18 8 18C9.1 18 10 18.9 10 20H14C14 18.9 14.9 18 16 18C17.1 18 18 18.9 18 20H19C20.66 20 22 18.66 22 17V14H19C18.45 14 18 13.55 18 13V10C18 9.45 18.45 9 19 9H20.29L18.58 6.01001C18.22 5.39001 17.56 5 16.84 5H15V12C15 13.1 14.1 14 13 14H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M8 22C9.10457 22 10 21.1046 10 20C10 18.8954 9.10457 18 8 18C6.89543 18 6 18.8954 6 20C6 21.1046 6.89543 22 8 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M16 22C17.1046 22 18 21.1046 18 20C18 18.8954 17.1046 18 16 18C14.8954 18 14 18.8954 14 20C14 21.1046 14.8954 22 16 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M22 12V14H19C18.45 14 18 13.55 18 13V10C18 9.45 18.45 9 19 9H20.29L22 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M2 8H8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M2 11H6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M2 14H4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+              <strong>پرداخت در محل (کارتخوان سیار هنگام تحویل)</strong>
+            </div>
+            <p>مختص سفارش‌های شهر تهران پس از تحویل و بررسی کالا</p>
+          </div>
+        </label>
+      </div>
+
+      <div class="final-order-recap" id="final-order-recap"></div>
+
+      <div class="checkout-footer-nav">
+        <button type="button" class="btn btn--outline" id="chk-back-to-2">بازگشت به آدرس</button>
+        <button type="button" class="btn btn--gold btn--lg" id="chk-submit-order">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M10.49 2.23055L5.50003 4.11055C4.35003 4.54055 3.41003 5.90055 3.41003 7.12055V14.5505C3.41003 15.7305 4.19003 17.2805 5.14003 17.9905L9.44003 21.2005C10.85 22.2605 13.17 22.2605 14.58 21.2005L18.88 17.9905C19.83 17.2805 20.61 15.7305 20.61 14.5505V7.12055C20.61 5.89055 19.67 4.53055 18.52 4.10055L13.53 2.23055C12.68 1.92055 11.32 1.92055 10.49 2.23055Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9.05005 11.8697L10.66 13.4797L14.96 9.17969" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+          تایید و پرداخت نهایی
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== شبیه‌ساز درگاه شاپرک ===================== -->
+<div class="overlay" id="gateway-overlay"></div>
+<div class="modal gateway-modal" id="gateway-modal" role="dialog" aria-modal="true" aria-label="درگاه پرداخت اینترنتی شاپرک">
+  <div class="gateway-container">
+    <div class="gateway-header">
+      <div class="shaparak-brand">
+        <div class="shaparak-logo-icon">شاپرک</div>
+        <div>
+          <h3>سامانه پرداخت الکترونیک بانکی (شاپرک)</h3>
+          <p>پذیرنده رسمی: فروشگاه دیجیتال روشا</p>
+        </div>
+      </div>
+      <div class="gateway-amount-tag">
+        <span>مبلغ قابل پرداخت:</span>
+        <strong id="gw-amount">۰ تومان</strong>
+      </div>
+    </div>
+
+    <form class="gateway-card-form" id="gateway-form" novalidate>
+      <div class="gateway-group">
+        <div class="label-with-bank">
+          <label for="gw-card">شماره کارت ۱۶ رقمی</label>
+          <span class="detected-bank-name" id="detected-bank-name">کارت عضو شتاب</span>
+        </div>
+        <div class="card-input-wrap">
+          <input type="text" id="gw-card" placeholder="۶۰۳۷ - ۹۹۱۱ - ۲۲۳۳ - ۴۴۵۵" maxlength="19" dir="ltr" required autocomplete="off">
+          <button type="button" class="fill-sample-card-btn" id="fill-sample-card">کارت تستی</button>
+        </div>
+      </div>
+
+      <div class="gateway-row">
+        <div class="gateway-group">
+          <label for="gw-cvv2">کد CVV2</label>
+          <input type="password" id="gw-cvv2" placeholder="۳ یا ۴ رقم" maxlength="4" dir="ltr" required>
+        </div>
+        <div class="gateway-group">
+          <label>تاریخ انقضا</label>
+          <div class="exp-date-inputs">
+            <input type="text" id="gw-exp-month" placeholder="ماه" maxlength="2" dir="ltr" required>
+            <span>/</span>
+            <input type="text" id="gw-exp-year" placeholder="سال" maxlength="2" dir="ltr" required>
+          </div>
+        </div>
+      </div>
+
+      <div class="gateway-group">
+        <label for="gw-otp">رمز دوم پویا / ایستا</label>
+        <div class="otp-input-group">
+          <input type="password" id="gw-otp" placeholder="رمز پویا" maxlength="8" dir="ltr" required>
+          <button type="button" class="btn btn--outline btn--sm" id="gw-request-otp">
+            <span id="otp-btn-text">درخواست رمز پویا</span>
+            <span id="otp-timer" hidden>(۱۲۰)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="gateway-actions">
+        <button type="button" class="btn btn--outline" id="gw-cancel">انصراف از پرداخت</button>
+        <button type="submit" class="btn btn--gold btn--lg" id="gw-pay-submit">
+          <span id="pay-submit-text">پرداخت و تکمیل خرید</span>
+          <span class="spinner" id="gw-spinner" hidden></span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== مودال فاکتور نهایی خرید ===================== -->
+<div class="overlay" id="invoice-overlay"></div>
+<div class="modal invoice-modal" id="invoice-modal" role="dialog" aria-modal="true" aria-label="فاکتور خرید سفارش">
+  <button type="button" class="modal__close" id="invoice-close" aria-label="بستن فاکتور">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9.17004 14.8299L14.83 9.16992" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M14.83 14.8299L9.17004 9.16992" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+  </button>
+  
+  <div class="invoice-paper" id="invoice-paper">
+    <div class="invoice-head">
+      <div class="invoice-logo">
+        <span class="logo__mark" aria-hidden="true"></span>
+        <span class="logo__text">روشا</span>
+        <small>فروشگاه محصولات دیجیتال</small>
+      </div>
+      <div class="invoice-meta">
+        <h2>فاکتور رسمی فروش کالا</h2>
+        <p>شناسه رهگیری سفارش: <strong class="invoice-code" id="inv-tracking-code">RSH-00000</strong></p>
+        <p>تاریخ ثبت: <span id="inv-date"></span></p>
+        <span class="badge badge--success" id="inv-payment-badge">پرداخت موفق</span>
+      </div>
+    </div>
+
+    <div class="invoice-customer-bar">
+      <div><span>خریدار:</span> <strong id="inv-customer-name"></strong></div>
+      <div><span>شماره تماس:</span> <strong id="inv-customer-phone"></strong></div>
+      <div><span>آدرس تحویل:</span> <span id="inv-customer-address"></span></div>
+    </div>
+
+    <table class="invoice-table">
+      <thead>
+        <tr>
+          <th>ردیف</th>
+          <th>نام کالا</th>
+          <th>دسته‌بندی</th>
+          <th>تعداد</th>
+          <th>قیمت واحد</th>
+          <th>جمع کل</th>
+        </tr>
+      </thead>
+      <tbody id="inv-items-body"></tbody>
+    </table>
+
+    <div class="invoice-totals">
+      <div class="inv-tot-row"><span>مبلغ کل کالاها:</span><strong id="inv-subtotal">۰</strong></div>
+      <div class="inv-tot-row" id="inv-disc-row"><span>تخفیف کوپن:</span><strong id="inv-discount">۰</strong></div>
+      <div class="inv-tot-row"><span>هزینه حمل و بیمه:</span><strong id="inv-shipping">رایگان</strong></div>
+      <div class="inv-tot-row inv-tot-row--grand"><span>مبلغ پرداختی نهایی:</span><strong id="inv-grandtotal">۰ تومان</strong></div>
+    </div>
+
+    <div class="invoice-foot-actions">
+      <button type="button" class="btn btn--outline" id="inv-copy-code">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M16 12.9V17.1C16 20.6 14.6 22 11.1 22H6.9C3.4 22 2 20.6 2 17.1V12.9C2 9.4 3.4 8 6.9 8H11.1C14.6 8 16 9.4 16 12.9Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M22 6.9V11.1C22 14.6 20.6 16 17.1 16H16V12.9C16 9.4 14.6 8 11.1 8H8V6.9C8 3.4 9.4 2 12.9 2H17.1C20.6 2 22 3.4 22 6.9Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+        کپی شناسه رهگیری
+      </button>
+      <button type="button" class="btn btn--outline" id="inv-print-btn">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M7.25 7H16.75V5C16.75 3 16 2 13.75 2H10.25C8 2 7.25 3 7.25 5V7Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M16 15V19C16 21 15 22 13 22H11C9 22 8 21 8 19V15H16Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M21 10V15C21 17 20 18 18 18H16V15H8V18H6C4 18 3 17 3 15V10C3 8 4 7 6 7H18C20 7 21 8 21 10Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M17 15H15.79H7" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M7 11H10" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+        چاپ رسمی فاکتور
+      </button>
+      <button type="button" class="btn btn--primary" id="inv-track-btn">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 14H13C14.1 14 15 13.1 15 12V2H6C4.5 2 3.19001 2.82999 2.51001 4.04999" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M2 17C2 18.66 3.34 20 5 20H6C6 18.9 6.9 18 8 18C9.1 18 10 18.9 10 20H14C14 18.9 14.9 18 16 18C17.1 18 18 18.9 18 20H19C20.66 20 22 18.66 22 17V14H19C18.45 14 18 13.55 18 13V10C18 9.45 18.45 9 19 9H20.29L18.58 6.01001C18.22 5.39001 17.56 5 16.84 5H15V12C15 13.1 14.1 14 13 14H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M8 22C9.10457 22 10 21.1046 10 20C10 18.8954 9.10457 18 8 18C6.89543 18 6 18.8954 6 20C6 21.1046 6.89543 22 8 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M16 22C17.1046 22 18 21.1046 18 20C18 18.8954 17.1046 18 16 18C14.8954 18 14 18.8954 14 20C14 21.1046 14.8954 22 16 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M22 12V14H19C18.45 14 18 13.55 18 13V10C18 9.45 18.45 9 19 9H20.29L22 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M2 8H8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M2 11H6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M2 14H4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+        رهگیری سفارش
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== مودال رهگیری جزئیات سفارش ===================== -->
+<div class="overlay" id="tracking-overlay"></div>
+<div class="modal tracking-modal" id="tracking-modal" role="dialog" aria-modal="true" aria-label="رهگیری دقیق سفارش">
+  <button type="button" class="modal__close" id="tracking-close" aria-label="بستن رهگیری">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9.17004 14.8299L14.83 9.16992" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M14.83 14.8299L9.17004 9.16992" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+  </button>
+  
+  <div class="tracking-content">
+    <div class="tracking-head">
+      <span class="eyebrow">وضعیت لحظه‌ای سفارش</span>
+      <h2>کد رهگیری: <strong id="tr-code-display">---</strong></h2>
+      <p id="tr-date-display">تاریخ ثبت: ---</p>
+    </div>
+
+    <!-- تایم‌لاین ۵ مرحله‌ای -->
+    <div class="timeline-container" id="tr-timeline"></div>
+
+    <div class="tracking-details-box">
+      <h3>اقلام موجود در این مرسوله</h3>
+      <ul class="tracking-items-list" id="tr-items-list"></ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== مودال ورود و حساب کاربری ===================== -->
+<div class="overlay" id="auth-overlay"></div>
+<div class="modal auth-modal" id="auth-modal" role="dialog" aria-modal="true" aria-label="حساب کاربری روشا">
+  <button type="button" class="modal__close" id="auth-close" aria-label="بستن حساب">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9.17004 14.8299L14.83 9.16992" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M14.83 14.8299L9.17004 9.16992" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+  </button>
+
+  <div class="auth-container">
+    <!-- فرم ورود و ثبت‌نام سریع -->
+    <div class="auth-view" id="auth-login-view">
+      <div class="auth-brand">
+        <span class="logo__mark" aria-hidden="true"></span>
+        <h2>ورود به فروشگاه روشا</h2>
+        <p>شماره موبایل خود را وارد کنید تا کد ورود ارسال شود</p>
+      </div>
+
+      <form class="auth-form" id="login-form">
+        <div class="form-group">
+          <label for="auth-phone">شماره همراه</label>
+          <input type="tel" id="auth-phone" placeholder="۰۹۱۲۳۴۵۶۷۸۹" required dir="ltr">
+        </div>
+        <div class="form-group" id="auth-otp-group" hidden>
+          <label for="auth-otp">کد تایید پیامک‌شده (کد نمونه: ۱۲۳۴)</label>
+          <input type="text" id="auth-otp" placeholder="۱۲۳۴" maxlength="4" dir="ltr">
+        </div>
+        <button type="submit" class="btn btn--primary btn--block btn--lg" id="auth-submit-btn">
+          ارسال کد تایید
+        </button>
+      </form>
+    </div>
+
+    <!-- نمای پروفایل کاربر لاگین شده -->
+    <div class="auth-view" id="auth-profile-view" hidden>
+      <div class="profile-header">
+        <div class="profile-avatar"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12.1202 12.7805C12.0502 12.7705 11.9602 12.7705 11.8802 12.7805C10.1202 12.7205 8.72021 11.2805 8.72021 9.51047C8.72021 7.70047 10.1802 6.23047 12.0002 6.23047C13.8102 6.23047 15.2802 7.70047 15.2802 9.51047C15.2702 11.2805 13.8802 12.7205 12.1202 12.7805Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M18.7398 19.3796C16.9598 21.0096 14.5998 21.9996 11.9998 21.9996C9.39977 21.9996 7.03977 21.0096 5.25977 19.3796C5.35977 18.4396 5.95977 17.5196 7.02977 16.7996C9.76977 14.9796 14.2498 14.9796 16.9698 16.7996C18.0398 17.5196 18.6398 18.4396 18.7398 19.3796Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></div>
+        <div>
+          <h3 id="prof-user-phone">کاربر گرامی</h3>
+          <span class="badge badge--gold">کاربر طلایی روشا</span>
+        </div>
+        <button type="button" class="btn btn--outline btn--sm logout-btn" id="prof-logout-btn">خروج</button>
+      </div>
+
+      <div class="profile-orders-section">
+        <h4>سفارشات اخیر من</h4>
+        <div class="profile-orders-list" id="prof-orders-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== نوتیفیکیشن‌ها ===================== -->
+<div class="toast-host" id="toast-host" aria-live="polite"></div>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

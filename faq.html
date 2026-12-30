@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سوالات متداول خریداران | روشا دیجیتال</title>
+<meta name="description" content="پاسخ به پرتکرارترین پرسش‌های کاربران درباره نحوه ثبت سفارش، شرایط گارانتی، ارسال و استرداد وجه در روشا.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/iconsax.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<!-- اعلان بالای صفحه -->
+<div class="announce-bar">
+  <div class="container announce-bar__inner">
+    <p>⚡ پاسخ به تمامی سوالات رایج پیرامون سفارش، ارسال و گارانتی طلایی روشا</p>
+    <div class="announce-bar__actions">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="تغییر حالت نمایش"></button>
+    </div>
+  </div>
+</div>
+
+<!-- هدر سایت -->
+<header class="site-header" id="site-header">
+  <div class="container site-header__inner">
+    <button type="button" class="hamburger" id="hamburger" aria-label="منو">
+      <span class="hamburger__icon"></span>
+    </button>
+    <a href="index.html" class="logo">
+      <span class="logo__mark" aria-hidden="true"></span>
+      <span class="logo__text">روشا</span>
+    </a>
+    <nav class="main-nav" aria-label="منوی اصلی">
+      <ul>
+        <li><a href="index.html">خانه</a></li>
+        <li><a href="products.html">فروشگاه</a></li>
+        <li><a href="cart.html">سبد خرید</a></li>
+        <li><a href="tracking.html">پیگیری سفارش</a></li>
+        <li><a href="about.html">درباره ما</a></li>
+        <li><a href="faq.html" class="is-active" style="color:var(--primary);font-weight:700;">سوالات متداول</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a href="products.html" class="btn btn--outline btn--sm">فروشگاه</a>
+      <a href="profile.html" class="icon-btn user-trigger" aria-label="حساب کاربری">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12.1202 12.7805C12.0502 12.7705 11.9602 12.7705 11.8802 12.7805C10.1202 12.7205 8.72021 11.2805 8.72021 9.51047C8.72021 7.70047 10.1802 6.23047 12.0002 6.23047C13.8102 6.23047 15.2802 7.70047 15.2802 9.51047C15.2702 11.2805 13.8802 12.7205 12.1202 12.7805Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M18.7398 19.3796C16.9598 21.0096 14.5998 21.9996 11.9998 21.9996C9.39977 21.9996 7.03977 21.0096 5.25977 19.3796C5.35977 18.4396 5.95977 17.5196 7.02977 16.7996C9.76977 14.9796 14.2498 14.9796 16.9698 16.7996C18.0398 17.5196 18.6398 18.4396 18.7398 19.3796Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main-content">
+  <!-- بنر بالای صفحه -->
+  <div class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="مسیر راهنما">
+        <a href="index.html">خانه</a>
+        <span class="breadcrumbs__sep">/</span>
+        <span class="breadcrumbs__current">سوالات متداول</span>
+      </nav>
+      <h1>پاسخ به سوالات پرتکرار خریداران</h1>
+      <p>در این بخش پاسخ مهم‌ترین پرسش‌های شما درباره سفارش، نحوه پرداخت، شرایط گارانتی و ارسال آماده شده است.</p>
+    </div>
+  </div>
+
+  <div class="container" style="margin-bottom:80px;">
+    <!-- جستجو در سوالات -->
+    <div style="max-width:620px;margin:0 auto 36px;">
+      <input type="search" id="faq-search-input" placeholder="جستجوی موضوع یا کلمه کلیدی در سوالات…" style="width:100%;padding:14px 20px;border:1.5px solid var(--border);border-radius:var(--radius-md);font-size:1rem;background:var(--surface);">
+    </div>
+
+    <!-- لیست آکاردئونی سوالات -->
+    <div class="faq-list" id="faq-accordion-list">
+      <div class="faq-item is-open">
+        <button type="button" class="faq-question">
+          <span>آیا کلیه کالاهای موجود در روشا دارای گارانتی اصالت هستند؟</span>
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M19.9201 8.9502L13.4001 15.4702C12.6301 16.2402 11.3701 16.2402 10.6001 15.4702L4.08008 8.9502" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+        </button>
+        <div class="faq-answer">
+          بله، تمامی محصولات عرضه شده در فروشگاه اینترنتی روشا دارای ۱۰۰٪ ضمانت اصالت فیزیکی، شناسه معتبر و ۱۸ ماه گارانتی رسمی شرکت روشا سرویس می‌باشند. همچنین در صورت هرگونه عدم تطابق، مهلت بازگشت ۷ روزه کالا بدون قید و شرط برای شما محفوظ است.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-question">
+          <span>مدت زمان تحویل سفارش‌ها چقدر است؟</span>
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M19.9201 8.9502L13.4001 15.4702C12.6301 16.2402 11.3701 16.2402 10.6001 15.4702L4.08008 8.9502" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+        </button>
+        <div class="faq-answer">
+          سفارش‌های شهر تهران در صورت ثبت قبل از ساعت ۱۶، در همان روز و ظرف مدت حداکثر ۴ ساعت با پیک اختصاصی روشا تحویل می‌گردند. برای سایر استان‌ها و شهرها، سفارش‌ها توسط پست پیشتاز جمهوری اسلامی ظرف مدت ۲۴ الی ۴۸ ساعت کاری تحویل خریدار خواهند شد.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-question">
+          <span>آیا امکان پرداخت در محل (COD) وجود دارد؟</span>
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M19.9201 8.9502L13.4001 15.4702C12.6301 16.2402 11.3701 16.2402 10.6001 15.4702L4.08008 8.9502" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+        </button>
+        <div class="faq-answer">
+          بله، برای مشتریان محترم در شهرهای تهران و کرج، امکان پرداخت وجه سفارش از طریق دستگاه کارتخوان سیار هنگام تحویل کالا وجود دارد. برای سایر استان‌ها پرداخت آنلاین از طریق درگاه امن شاپرک امکان‌پذیر است.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-question">
+          <span>چگونه می‌توانم وضعیت سفارش خود را به صورت لحظه‌ای پیگیری کنم؟</span>
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M19.9201 8.9502L13.4001 15.4702C12.6301 16.2402 11.3701 16.2402 10.6001 15.4702L4.08008 8.9502" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+        </button>
+        <div class="faq-answer">
+          بلافاصله پس از تکمیل خرید، یک کد اختصاصی (مانند ROSHA-123456) به شماره همراه شما پیامک می‌شود. با وارد کردن این کد در بخش «پیگیری سفارش»، وضعیت ۵ مرحله‌ای مرسوله و موقعیت پستی به طور زنده برای شما به نمایش درمی‌آید.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-question">
+          <span>شرایط استفاده از مهلت تست ۷ روزه و مرجوعی کالا چگونه است؟</span>
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M19.9201 8.9502L13.4001 15.4702C12.6301 16.2402 11.3701 16.2402 10.6001 15.4702L4.08008 8.9502" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+        </button>
+        <div class="faq-answer">
+          خریداران محترم تا ۷ روز پس از دریافت سفارش می‌توانند در صورت وجود هرگونه ایراد فنی، عدم تطابق کالا یا حتی انصراف از خرید، هماهنگی‌های لازم را با پشتیبانی انجام دهند تا کالا بدون هزینه بازپس گرفته شده و وجه پرداختی ظرف ۲۴ ساعت عودت گردد.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-question">
+          <span>چگونه از کدهای تخفیف روشا استفاده کنم؟</span>
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M19.9201 8.9502L13.4001 15.4702C12.6301 16.2402 11.3701 16.2402 10.6001 15.4702L4.08008 8.9502" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+        </button>
+        <div class="faq-answer">
+          در صفحه سبد خرید، کادری جهت درج کد تخفیف تعبیه شده است. کدهایی مانند ROSHA40 (۴۰٪ تخفیف) یا DIGITAL (۱۵٪ تخفیف) را در این کادر وارد نموده و دکمه اعمال را بزنید تا تخفیف مستقیماً از فاکتور شما کسر گردد.
+        </div>
+      </div>
+    </div>
+
+    <!-- باکس ارتباط بیشتر در صورت عدم پاسخ -->
+    <div style="background:var(--surface-2);border-radius:var(--radius-lg);padding:36px;text-align:center;margin-top:50px;border:1px solid var(--border);">
+      <h3 style="font-size:1.25rem;margin-bottom:8px;">پاسخ سوال خود را نیافتید؟</h3>
+      <p class="text-muted" style="max-width:500px;margin:0 auto 20px;">کارشناسان پشتیبانی روشا به صورت ۲۴ ساعته در خدمت شما هستند.</p>
+      <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;">
+        <a href="contact.html" class="btn btn--primary">ارسال پیام به پشتیبانی</a>
+        <a href="tel:02188884500" class="btn btn--outline">تماس تلفنی: ۰۲۱-۸۸۸۸۴۵۰۰</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- فوتر -->
+<footer class="site-footer">
+  <div class="container footer-bottom">
+    <p>© روشا دیجیتال. تمامی حقوق محفوظ است.</p>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/ui.js"></script>
+
+<script>
+(() => {
+  // مدیریت آکاردئون
+  const items = document.querySelectorAll('.faq-item');
+  items.forEach(item => {
+    item.querySelector('.faq-question').addEventListener('click', () => {
+      const wasOpen = item.classList.contains('is-open');
+      items.forEach(i => i.classList.remove('is-open'));
+      if (!wasOpen) item.classList.add('is-open');
+    });
+  });
+
+  // جستجوی زنده در سوالات
+  const searchInput = document.getElementById('faq-search-input');
+  searchInput.addEventListener('input', () => {
+    const term = searchInput.value.trim().toLowerCase();
+    items.forEach(item => {
+      const q = item.querySelector('.faq-question').textContent.toLowerCase();
+      const a = item.querySelector('.faq-answer').textContent.toLowerCase();
+      const match = !term || q.includes(term) || a.includes(term);
+      item.style.display = match ? 'block' : 'none';
+      if (term && match) item.classList.add('is-open');
+    });
+  });
+})();
+</script>
+</body>
+</html>

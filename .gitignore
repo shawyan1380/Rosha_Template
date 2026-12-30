@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Local SQLite database (auto-generated and seeded by index.py)
+rosha_store.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Scratch / temporary dev scripts
+scratch/
+
+# Environment & IDE
+.env
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
